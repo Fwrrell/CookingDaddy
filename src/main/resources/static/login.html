@@ -1,26 +1,98 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8"/>
-    <title>Document</title>
-    <link href="./assets/css/login.css" rel="stylesheet"/>
+    <meta charset="UTF-8" />
+    <title>CookingDaddy - Login</title>
+
+    <!-- Styling CSS -->
+    <link href="./assets/css/globals.css" rel="stylesheet" />
+    <link href="./assets/css/login.css" rel="stylesheet" />
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
-    <form>
-      <h1>Login</h1>
-
-      <div>
-        <label for="email">Email</label>
-        <input name="email" type="text"/>
+    <div class="grid-container">
+      <div class="visual-content">
+        <div class="headline-content">
+          <h1>Masak apa, Hari ini?</h1>
+          <p>Masuk ke dapur CookingDaddy & temukan resep baru hari ini.</p>
+        </div>
+        <div class="background-element"></div>
       </div>
-      <div>
-        <label for="password">Password</label>
-        <input name="password" type="password"/>
+      <div class="login-content items-center w-full">
+        <div class="card">
+          <!--TODO: ganti ini-->
+          <div class="brand-logo">Logo</div>
+
+          <div class="headline-login">Masuk ke Akunmu! 👋🏻</div>
+          <div class="headline-desc text-sm">
+            Akses banyak resep & bagikan kreasi dapurmu.
+          </div>
+
+          <form class="form-container" action="#" method="POST">
+            <div class="form-items">
+              <input
+                id="username-input"
+                name="username"
+                type="text"
+                placeholder="Username atau Email"
+                required
+              />
+
+              <div class="password-wrapper">
+                <input
+                  id="password-input"
+                  name="password"
+                  type="password"
+                  placeholder="Password"
+                  required
+                />
+                <!--TODO: bikin button ini fungsi biar bisa liat password nya-->
+                <button
+                  type="button"
+                  class="toggle-password"
+                  id="toggle-password"
+                  aria-label="Tampilkan password"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-eye preview-icon"
+                  >
+                    <path
+                      d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
+                    />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!--TODO: abis implement backend nya, jangan lupa integrate ke /explore-->
+            <button type="submit" class="btn-submit">Masuk</button>
+
+            <div class="card-footer">
+              Belum punya akun?
+              <!--TODO: bikin modal buat register-->
+              <!--Konsep nya modal di page login ini aja, terus nanti pas submit redirect ke /explore-->
+              <a href="#" class="register-link">Daftar di sini</a>
+            </div>
+          </form>
+        </div>
       </div>
-
-      <button type="submit">Login</button>
-
-      <p>Don't have an account? <a href="">Create an account</a></p>
-    </form>
+    </div>
   </body>
 </html>

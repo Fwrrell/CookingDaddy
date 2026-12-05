@@ -1,0 +1,185 @@
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  min-height: 100vh;
+  padding: 0 48px;
+}
+
+.visual-content {
+  position: relative;
+  grid-column: span 7 / span 7;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.headline-content {
+  position: relative;
+  max-width: 420px;
+}
+
+.headline-content h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 4em;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--accent-dark);
+  margin: 0 0 18px 0;
+  letter-spacing: -0.02em;
+}
+
+.headline-content p {
+  font-size: 1em;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0;
+  max-width: 320px;
+}
+
+.login-content {
+  grid-column: span 5 / span 5;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- khusus login (timap yang global)--- */
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+}
+
+.brand-logo {
+  margin-bottom: 20px;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.headline-login {
+  font-weight: 700;
+  font-size: 1.5em;
+  text-align: center;
+  color: var(--accent-dark);
+}
+
+.headline-desc {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.form-container {
+  margin-top: 28px;
+  width: 100%;
+}
+
+.form-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.form-items input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  font-size: 14px;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.form-items input::placeholder {
+  color: var(--text-muted);
+}
+
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-wrapper input {
+  padding-right: 46px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition-normal);
+}
+
+.toggle-password:hover {
+  color: var(--text-primary);
+}
+
+.btn-submit {
+  margin-top: 28px;
+  width: 100%;
+  height: 48px;
+  border: none;
+  border-radius: 9999px;
+  background-color: #f8d57e;
+  color: var(--accent-dark);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-submit:active {
+  transform: scale(0.985);
+}
+
+.card-footer {
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.register-link {
+  color: var(--accent-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-link:hover {
+  text-decoration: underline;
+}
