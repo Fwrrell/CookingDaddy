@@ -49,15 +49,18 @@ CREATE TABLE Bookmarks (
 );
 
 CREATE TABLE Reviews (
+      ID SERIAL PRIMARY KEY,
       UserID INT REFERENCES Users (ID) NOT NULL,
       RecipeID INT REFERENCES Recipes (ID) NOT NULL,
       Comment varchar(250) NOT NULL
 );
 
 CREATE TABLE Replies (
+     ID SERIAL PRIMARY KEY,
      UserID INT REFERENCES Users (ID) NOT NULL,
      RecipeID INT REFERENCES Recipes (ID) NOT NULL,
-     Comment varchar(250) NOT NULL
+     Comment varchar(250) NOT NULL,
+    ReviewID INT REFERENCES Reviews(ID) NOT NULL
 );
 
 CREATE TABLE Votes (
