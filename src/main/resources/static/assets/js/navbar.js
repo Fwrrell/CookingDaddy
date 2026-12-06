@@ -6,7 +6,7 @@ class Navbar extends HTMLElement {
           <!-- Logo -->
           <div class="profile items-center"></div>
           <div class="list-menu flex text-base">
-            <a class="pill" href="">
+            <a class="pill" href="Home.html">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="16"
@@ -44,14 +44,16 @@ class Navbar extends HTMLElement {
                 /></svg
               >Explore</a
             >
-            <a class="pill" href="login.html">Login</a>
-            <a class="pill" href="">Register</a>
+            <a class="pill" href="Recipe.html">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-text preview-icon"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M8 11h8"/><path d="M8 7h6"/></svg>
+              Recipe
+            </a>
           </div>
         </div>
         <div class="right-side">
           <!-- Profile -->
-          <div class="profile"></div>
-          <div class="profile-data">
+          <div class="list-menu flex text-base">
+            <a class="pill" href="login.html">Login / Register</a>
           </div>
         </div>
       </nav>
