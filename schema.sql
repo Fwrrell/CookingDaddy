@@ -229,23 +229,23 @@ VALUES
     (2, 6, 'Kuah kaldu kuningnya gurih dan wangi rempah. Cocok banget buat menu sarapan akhir pekan.');
 
 
-INSERT INTO Replies (UserID, RecipeID, Comment)
+INSERT INTO Replies (UserID, RecipeID,ReviewID, Comment)
 VALUES 
     -- User 2 (pembuat resep 1) membalas ulasan di Nasi Goreng Kampung Spesial
-    (2, 1, 'Terima kasih sudah mencoba resepnya! Senang banget kalau cocok di lidah keluarga.'),
-    (2, 1, 'Sama-sama kak, boleh banget ditambah irisan pete atau bakso biar makin spesial.'),
+    (2, 1, 2,'Terima kasih sudah mencoba resepnya! Senang banget kalau cocok di lidah keluarga.'),
+    (2, 1,1,'Sama-sama kak, boleh banget ditambah irisan pete atau bakso biar makin spesial.'),
 
     -- User 2 (pembuat resep 2) membalas ulasan di Ayam Bakar Madu
-    (2, 2, 'Betul kak, kuncinya memang di api kecil pas ngungkep biar bumbunya meresap sempurna.'),
+    (2, 2, 3,'Betul kak, kuncinya memang di api kecil pas ngungkep biar bumbunya meresap sempurna.'),
 
     -- User 3 (pembuat resep 3) membalas ulasan di Tumis Kangkung Terasi
-    (3, 3, 'Mantap! Jangan lupa terasinya dibakar sebentar sebelum diulek biar aromanya lebih keluar.'),
+    (3, 3,4, 'Mantap! Jangan lupa terasinya dibakar sebentar sebelum diulek biar aromanya lebih keluar.'),
 
     -- User 4 (pembuat resep 4) membalas ulasan di Pisang Goreng Crispy
-    (4, 4, 'Rahasianya pakai air es dan campuran tepung beras biar kriuknya awet. Makasih review-nya!'),
+    (4, 4, 5,'Rahasianya pakai air es dan campuran tepung beras biar kriuknya awet. Makasih review-nya!'),
 
     -- User 3 (pembuat resep 5) membalas ulasan di Puding Cokelat Vla Vanila
-    (3, 5, 'Terima kasih! Kalau suka lebih creamy, susu cair di vla bisa diganti sebagian pakai whipping cream.');
+    (3, 5, 6,'Terima kasih! Kalau suka lebih creamy, susu cair di vla bisa diganti sebagian pakai whipping cream.');
 
 
 INSERT INTO Votes (UserID, RecipeID, Vote)
