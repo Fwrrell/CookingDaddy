@@ -12,7 +12,7 @@ import org.springframework.stereotype.Repository;
 public class JdbcBookmarkRepository {
     @Autowired 
     JdbcTemplate jdbcTemplate;
-    private Recipe mapRowToRecipe(ResultSet resultSet, int rowNum) throws SQLException {
+     private Recipe mapRowToRecipe(ResultSet resultSet, int rowNum) throws SQLException {
 
         return new Recipe(
                 resultSet.getInt("ID"),
@@ -20,14 +20,17 @@ public class JdbcBookmarkRepository {
                 resultSet.getString("imagepath"),
                 resultSet.getString("Description"),
                 resultSet.getString("Ingredients"),
-                resultSet.getString("instruction"),
+                resultSet.getString("Instructions"),
                 resultSet.getString("duration"),
-                resultSet.getInt("UserID"));
+                resultSet.getInt("UserID"),
+                resultSet.getString("authorname")
+            );
     }
 
     public int addbookmark(int userID,int recipeID){
         String sql="""
-                INSERT INTO Bookmarks(?,?)
+                INSERT INTO Bookmarks (UserID ,RecipeID) VALUES
+                (?,?)
                 """;
                 return jdbcTemplate.update(sql, userID,recipeID);
     }
@@ -57,9 +60,10 @@ public class JdbcBookmarkRepository {
       //tampilkan semua list bookmark dari user
         public List<Recipe> showallbookmark(int userID){
             String sql="""
-                    SELECT r.ID, r.Title, r.ImagePath, r.Description, r.Ingredients, r.Instructions, r.Duration, r.UserID
+                    SELECT r.*, u.Username authorname
                 FROM Recipes r
                 JOIN Bookmarks b ON r.ID = b.RecipeID
+                JOIN Users u ON u.ID=r.UserID
                 WHERE b.UserID = ?
                     """;
                   List<Recipe> simpan=  jdbcTemplate.query(sql, this::mapRowToRecipe,userID);

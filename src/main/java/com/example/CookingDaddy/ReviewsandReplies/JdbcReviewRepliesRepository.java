@@ -7,10 +7,11 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Repository;
 
 
 
-
+@Repository 
 public class JdbcReviewRepliesRepository {
     @Autowired 
     private  JdbcTemplate jdbcTemplate;
@@ -39,7 +40,7 @@ public class JdbcReviewRepliesRepository {
 
     public List<Reviews> showReviewsandRepliesbyID(int RecipeID){
         String ambilreview="""
-            SELECT rv.ID, rv.UserID, u.Username, rv.Comment, rv.CreatedAt
+            SELECT rv.ID, rv.UserID, u.Username, rv.Comment
             FROM Reviews rv
             JOIN Users u ON rv.UserID = u.ID
             WHERE rv.RecipeID = ?
@@ -52,11 +53,11 @@ public class JdbcReviewRepliesRepository {
         }
 
         String ambilReplies = """
-            SELECT rp.RepliesID, rp.UserID, rp.Comment, rp.ReviewID
+            SELECT rp.ID, rp.UserID, rp.Comment, rp.ReviewID
             FROM Replies rp
-            JOIN Reviews rv ON rp.ReviewID = rv.ReviewID
+            JOIN Reviews rv ON rp.ReviewID = rv.ID
             WHERE rv.RecipeID = ?
-            ORDER BY rp.RepliesID ASC
+            ORDER BY rp.ID ASC
             """;
     List<Replies> hasilReplies = jdbcTemplate.query(ambilReplies, this::maprowtoReplies, RecipeID);
 

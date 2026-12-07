@@ -23,9 +23,11 @@ public class JdbcRecipeContentRepository {
                 resultSet.getString("imagepath"),
                 resultSet.getString("Description"),
                 resultSet.getString("Ingredients"),
-                resultSet.getString("instruction"),
+                resultSet.getString("Instructions"),
                 resultSet.getString("duration"),
-                resultSet.getInt("UserID"));
+                resultSet.getInt("UserID"),
+                resultSet.getString("authorname")
+            );
     }
 
     // HALAMAN DETAIL RESEP
@@ -43,7 +45,7 @@ public class JdbcRecipeContentRepository {
     // SAVE NEW RESEP
     Integer save(Recipe recipe) {
         String sql = """
-                INSERT INTO Recipe ( title, imagepath,Description,Ingredients,instruction,duration,UserID) VALUES(?,?,?,?,?,?::INTERVAL,?)
+                INSERT INTO Recipes ( title, imagepath,Description,Ingredients,instruction,duration,UserID) VALUES(?,?,?,?,?,?:CAST(? AS INTERVAL),?)
                 RETURNING ID
                 """;
         return jdbcTemplate.update(sql, recipe.getTitle(), recipe.getImagepath(), recipe.getDescription(),
@@ -55,7 +57,7 @@ public class JdbcRecipeContentRepository {
     public int deletebyIDuserandIDrecipe(int recipeID, int userID) {
         String sql = """
                 DELETE From Recipes
-                WHERE ID=? AND WHERE  UserID=?
+                WHERE ID=? AND  UserID=?
                 """; // user ID nya belom
         return jdbcTemplate.update(sql, recipeID, userID);
 
@@ -63,8 +65,8 @@ public class JdbcRecipeContentRepository {
 
     public int updaterecipe(Recipe recipe) {
         String sql = """
-                    Updates Recipes
-                    SET Title=?
+                    UPDATE Recipes
+                    SET Title=?,
                     ImagePath = ?,
                     Description = ?,
                     Ingredients = ?,
@@ -73,7 +75,7 @@ public class JdbcRecipeContentRepository {
                 WHERE ID = ? AND UserID = ?
                     """;
                 return     jdbcTemplate.update(sql,recipe.getTitle(), recipe.getImagepath(), recipe.getDescription(),
-                recipe.getIngredients(), recipe.getInstruction(), recipe.getDuration(), recipe.getUserID() );
+                recipe.getIngredients(), recipe.getInstruction(), recipe.getDuration(), recipe.getID(),recipe.getUserID() );
     }
 
    

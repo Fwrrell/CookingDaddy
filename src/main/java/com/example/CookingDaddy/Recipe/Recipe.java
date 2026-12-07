@@ -23,4 +23,5 @@ public class Recipe {
     private String duration;
 
     private  Integer UserID;
+    private  String authorname;
 }
