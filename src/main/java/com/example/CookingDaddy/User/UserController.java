@@ -19,12 +19,12 @@ public class UserController {
 
 	@GetMapping("/register")
 	public String registerView() {
-		return "register.html";
+		return "register";
 	}
 
 	@GetMapping("/login")
 	public String loginView() {
-		return "login.html";
+		return "login";
 	}
 
 	@PostMapping("/register")
