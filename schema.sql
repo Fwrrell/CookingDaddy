@@ -39,33 +39,33 @@ CREATE TABLE Recipes (
 );
 
 CREATE TABLE RecipeCategories (
-	RecipeID INT REFERENCES Recipes (ID) NOT NULL,
+	RecipeID INT  NOT NULL REFERENCES Recipes (ID)  ON DELETE CASCADE,
 	CategoryID INT  REFERENCES Categories (ID) NOT NULL
 );
 
 CREATE TABLE Bookmarks (
 	UserID INT REFERENCES Users (ID) NOT NULL,
-      RecipeID INT REFERENCES Recipes (ID) NOT NULL
+    RecipeID INT NOT NULL  REFERENCES Recipes (ID) ON DELETE CASCADE
 );
 
 CREATE TABLE Reviews (
       ID SERIAL PRIMARY KEY,
       UserID INT REFERENCES Users (ID) NOT NULL,
-      RecipeID INT REFERENCES Recipes (ID) NOT NULL,
+      RecipeID INT  NOT NULL REFERENCES Recipes (ID) ON DELETE CASCADE,
       Comment varchar(250) NOT NULL
 );
 
 CREATE TABLE Replies (
      ID SERIAL PRIMARY KEY,
      UserID INT REFERENCES Users (ID) NOT NULL,
-     RecipeID INT REFERENCES Recipes (ID) NOT NULL,
+     RecipeID INT NOT NULL REFERENCES Recipes (ID) ON DELETE CASCADE,
      Comment varchar(250) NOT NULL,
     ReviewID INT REFERENCES Reviews(ID) NOT NULL
 );
 
 CREATE TABLE Votes (
-     UserID INT REFERENCES Users (ID) NOT NULL,
-     RecipeID INT REFERENCES Recipes (ID) NOT NULL,
+     UserID INT   REFERENCES Users (ID) NOT NULL, 
+     RecipeID INT   NOT NULL REFERENCES Recipes (ID)  ON DELETE CASCADE,
      Vote vote NOT NULL
 );
 
