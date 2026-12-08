@@ -55,11 +55,12 @@ public class UserController {
 	@PostMapping("/login")
 	public String login(Model model, @RequestParam String username, @RequestParam String password,
 			HttpSession session) {
-		if (userService.login(username, password) != null) {
-			session.setAttribute("username", username);
-			return "redirect:/dashboard";
+		if (!userService.login(username, password).isPresent()) {
+			model.addAttribute("error", "Username, email, atau password salah");
+			return "login";
 		}
 
-		return "login";
+		session.setAttribute("username", username);
+		return "redirect:/explore";
 	}
 }

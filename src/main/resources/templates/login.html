@@ -5,8 +5,8 @@
     <title>CookingDaddy - Login</title>
 
     <!-- Styling CSS -->
-    <link href="./assets/css/globals.css" rel="stylesheet" />
-    <link href="./assets/css/login.css" rel="stylesheet" />
+    <link th:href="@{/assets/css/globals.css}" rel="stylesheet" />
+    <link th:href="@{/assets/css/login.css}" rel="stylesheet" />
 
     <!-- Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,6 +15,8 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
       rel="stylesheet"
     />
+
+    <script th:src="@{/assets/js/login.js}" defer></script>
   </head>
   <body>
     <div class="grid-container">
@@ -35,7 +37,7 @@
             Akses banyak resep & bagikan kreasi dapurmu.
           </div>
 
-          <form class="form-container" action="#" method="POST">
+          <form class="form-container" th:action="@{/login}" method="POST">
             <div class="form-items">
               <input
                 id="username-input"
@@ -61,6 +63,7 @@
                   aria-label="Tampilkan password"
                 >
                   <svg
+                    id="eye"
                     xmlns="http://www.w3.org/2000/svg"
                     width="20"
                     height="20"
@@ -77,9 +80,30 @@
                     />
                     <circle cx="12" cy="12" r="3" />
                   </svg>
+
+                  <svg
+                    id="eye-off"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-eye-off preview-icon"
+                  >
+                    <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"/>
+                    <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/>
+                    <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/>
+                    <path d="m2 2 20 20"/>
+                  </svg>
                 </button>
               </div>
             </div>
+
+            <div class="error" th:if="${error != null}" th:text="${error}"></div>
 
             <!--TODO: abis implement backend nya, jangan lupa integrate ke /explore-->
             <button type="submit" class="btn-submit">Masuk</button>
