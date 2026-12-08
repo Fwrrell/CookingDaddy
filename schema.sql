@@ -17,7 +17,7 @@ CREATE TABLE Users (
 	Username varchar(20) NOT NULL UNIQUE,
 	Email varchar(30) NOT NULL UNIQUE,
 	Fullname varchar(40) NOT NULL,
-	Password varchar(20) NOT NULL,
+	Password varchar(255) NOT NULL,
 	Role role NOT NULL
 );
 
