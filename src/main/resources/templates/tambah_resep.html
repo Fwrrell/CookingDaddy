@@ -1,0 +1,88 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buat Resep Baru</title>
+    <link rel="stylesheet" href="../static/assets/css/tambah-resep.css">
+
+</head>
+<body>
+
+    <form action="/addrecipe/add" method="post">
+
+        <!-- BAGIAN ATAS: Foto Resep & Info Utama -->
+        <div class="recipe-header">
+            <div class="upload-picture">
+                <label for="recipe-image">
+                    <span>[Opsional] Foto Resep</span>
+                    <small>Foto asli hidangan jadimu</small>
+                </label>
+                <input type="file" id="recipe-image" name="image" >
+            </div>
+
+            <div class="recipe-main-info">
+                <div class="title-resep">
+                    <input type="text" id="isi-resep" name="title" placeholder="[Wajib] Judul: Sup Ayam Favorit" required>
+                </div>
+
+                <div class="description-resep">
+                    <textarea id="description" name="description" rows="3" placeholder="[Opsional] Cerita di balik masakan ini. Apa atau siapa yang menginspirasimu? Apa yang membuatnya istimewa?"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- BAGIAN BAWAH: Bahan-bahan (Kiri) & Langkah (Kanan) -->
+        <div class="recipe-body">
+
+            <!-- Kolom Kiri: Bahan-bahan -->
+            <div class="ingredient-container">
+                <h2>Bahan-bahan</h2>
+
+                <div class="ingredient-list">
+                    <div class="ingredient-item">
+                        <input type="text" name="ingredients" placeholder="1/2 ekor ayam" required>
+                    </div>
+                    <div class="ingredient-item">
+                        <input type="text" name="ingredients" placeholder="2 buah wortel">
+                    </div>
+                </div>
+
+                <div class="container-button">
+                    <button type="button" id="add-ingredient">+ Bahan</button>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Langkah -->
+            <div class="langkah-container">
+                <h2>Langkah</h2>
+
+                <div class="time-cook">
+                    <label for="cook-time">Lama memasak</label>
+                    <input type="text" id="cook-time" name="cookTime" maxlength="50" placeholder="90 minutes (minutes)" required>
+                </div>
+
+                <div class="steps-list">
+                    <div class="step-item">
+                        <span class="step-number">1</span>
+                        <input type="text" name="steps" placeholder="Potong ayam menjadi beberapa bagian, sisihkan." required>
+                       
+                    </div>
+
+                    <div class="step-item">
+                        <span class="step-number">2</span>
+                        <input type="text" name="steps" placeholder="Didihkan air, rebus ayam hingga matang.">
+                    
+                    </div>
+                </div>
+
+                <div class="container-button">
+                    <button type="button" id="add-step">+ Langkah</button>
+                </div>
+            </div>
+
+        </div>
+
+        <button type="submit">Simpan Resep</button>
+    </form>
+
+</body>
+</html>

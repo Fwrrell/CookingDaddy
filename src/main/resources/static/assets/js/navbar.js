@@ -25,7 +25,7 @@ class Navbar extends HTMLElement {
                 /></svg
               >Home
             </a>
-            <a class="pill" href="Explore.html">
+            <a class="pill" href="/explore">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="16"
@@ -53,7 +53,7 @@ class Navbar extends HTMLElement {
         <div class="right-side">
           <!-- Profile -->
           <div class="list-menu flex text-base">
-            <a class="pill" href="login.html">Login / Register</a>
+            <a class="pill" href="/login">Login / Register</a>
           </div>
         </div>
       </nav>
