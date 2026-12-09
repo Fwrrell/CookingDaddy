@@ -40,7 +40,7 @@ public class JdbcReviewRepliesRepository {
 
     public List<Reviews> showReviewsandRepliesbyID(int RecipeID){
         String ambilreview="""
-            SELECT rv.ID, rv.UserID, u.Username, rv.Comment
+            SELECT rv.ID, rv.UserID, rv.RecipeID ,u.Username, rv.Comment
             FROM Reviews rv
             JOIN Users u ON rv.UserID = u.ID
             WHERE rv.RecipeID = ?

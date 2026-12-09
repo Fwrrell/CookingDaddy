@@ -45,10 +45,12 @@ public class JdbcRecipeContentRepository {
     // SAVE NEW RESEP
     Integer save(Recipe recipe) {
         String sql = """
-                INSERT INTO Recipes ( title, imagepath,Description,Ingredients,instruction,duration,UserID) VALUES(?,?,?,?,?,?:CAST(? AS INTERVAL),?)
+                INSERT INTO Recipes ( Title, Imagepath,Description,Ingredients,InstructionS,Duration,UserID) VALUES(?,?,?,?,?,CAST(? AS INTERVAL),u.ID)
+                FROM Users u
+                WHERE u.Username=?
                 RETURNING ID
                 """;
-        return jdbcTemplate.update(sql, recipe.getTitle(), recipe.getImagepath(), recipe.getDescription(),
+        return jdbcTemplate.queryForObject(sql, Integer.class,recipe.getTitle(), recipe.getImagepath(), recipe.getDescription(),
                 recipe.getIngredients(), recipe.getInstruction(), recipe.getDuration(), recipe.getUserID());
 
     }

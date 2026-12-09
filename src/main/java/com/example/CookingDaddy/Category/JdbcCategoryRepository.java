@@ -71,6 +71,6 @@ public class JdbcCategoryRepository {
             JOIN RecipeCategories rc ON c.ID = rc.CategoryID
             WHERE rc.RecipeID = ?
             """;
-          return   jdbcTemplate.query(sql, this::maprowtocategory);
+          return   jdbcTemplate.query(sql, this::maprowtocategory,recipeId);
     }
 }
