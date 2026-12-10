@@ -29,8 +29,9 @@ public class JdbcBookmarkRepository {
 
     public int addbookmark(int userID,int recipeID){
         String sql="""
-                INSERT INTO Bookmarks (UserID ,RecipeID) VALUES
-                (?,?)
+                INSERT INTO Bookmarks (UserID ,RecipeID)
+                VALUES (?,?)
+                ON CONFLICT (UserID,RecipeID) DO NOTHING
                 """;
                 return jdbcTemplate.update(sql, userID,recipeID);
     }
