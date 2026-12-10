@@ -4,13 +4,14 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Locale;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 @Repository
 public class JdbcVoteRepository {
     
-       
+      @Autowired
       private JdbcTemplate jdbctemplate;
       private Vote mapRowToVOte(ResultSet resultSet, int rowNum) throws SQLException {
 

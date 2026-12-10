@@ -31,6 +31,12 @@ public class RecipeController {
     @Autowired
     private JdbcReviewRepliesRepository jdbcReviewRepliesRepository;
 
+    @Autowired
+    private JdbcBookmarkRepository jdbcBookmarkRepository;
+
+    @Autowired
+    private  JdbcVoteRepository jdbcVoteRepository;
+
     @GetMapping("/recipe/{id}")
     public String showrecipepage(@PathVariable("id") int id, Model model, HttpSession session) {
 
@@ -67,12 +73,37 @@ public class RecipeController {
         return "Recipe";
 
     }
+     @PostMapping("/recipe/{id}/bookmark")
+     public String dobookmark(@PathVariable("id") Integer id,HttpSession session){
+      Integer userID=(Integer)session.getAttribute("userID");
+
+      if(userID==null){
+        return "redirect:/login";
+      }
+      Integer hasil=0; //menyimpan baris yg berubah
+      if(jdbcBookmarkRepository.isbookmark(userID, id)){
+            hasil=jdbcBookmarkRepository.deletebookmark(userID, id);
+      }else{
+     
+           hasil=jdbcBookmarkRepository.addbookmark(userID, id);
+      }
+      return  "redirect:/recipe/"+id;
+     }
+
+       @PostMapping("/recipe/{id}/vote")
+     public String dovote(@PathVariable("id") Integer id,@RequestParam("type") String type,HttpSession session){
+      Integer userID=(Integer)session.getAttribute("userID");
+
+     jdbcVoteRepository.saveorupdate(userID, id, type);
+      return  "redirect:/recipe/"+id;
+     }
 
     @GetMapping("/addrecipe")
     public String showtambahresep() {
         return "tambah_resep";
     }
 
+    //untuk menambah resep baru (html tambah-resep)
     @PostMapping("/addrecipe/add")
     public String addnewrecipe(@RequestParam("image") String pathurl, @RequestParam("title") String title,
             @RequestParam(value = "description") String description,
@@ -112,4 +143,5 @@ public class RecipeController {
                 return "redirect:/recipe/"+recipeid;
     }
 
+   
 }

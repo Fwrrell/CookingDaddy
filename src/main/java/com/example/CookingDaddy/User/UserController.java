@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+
+import java.util.Optional;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 
@@ -28,7 +30,8 @@ public class UserController {
 	}
 
 	@PostMapping("/register")
-	public String register(@Valid @ModelAttribute("registrationForm") RegistrationForm form, BindingResult bindingResult) {
+	public String register(@Valid @ModelAttribute("registrationForm") RegistrationForm form,
+			BindingResult bindingResult) {
 		if (bindingResult.hasErrors()) {
 			return "register";
 		}
@@ -55,11 +58,14 @@ public class UserController {
 	@PostMapping("/login")
 	public String login(Model model, @RequestParam String username, @RequestParam String password,
 			HttpSession session) {
-		if (userService.login(username, password) != null) {
-			session.setAttribute("username", username);
-			return "redirect:/dashboard";
+		Optional<User> hasillogin = userService.login(username, password);
+		if (hasillogin.isEmpty()) {
+			model.addAttribute("error", "Username atau password salah.");
+			return "redirect:/login";
 		}
-
-		return "login";
+		User user=hasillogin.get();
+		session.setAttribute("username", user.getUsername());
+		session.setAttribute("userID", user.getId());
+		return "redirect:/dashboard";
 	}
 }

@@ -20,7 +20,8 @@ public class UserService {
 			form.getEmail(),
 			form.getFullname(),
 			passwordEncoder.encode(form.getPassword()),
-			Role.user
+			Role.user,
+			null
 		);
 
 		try {
