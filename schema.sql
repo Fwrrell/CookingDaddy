@@ -45,7 +45,9 @@ CREATE TABLE RecipeCategories (
 
 CREATE TABLE Bookmarks (
 	UserID INT REFERENCES Users (ID) NOT NULL,
-    RecipeID INT NOT NULL  REFERENCES Recipes (ID) ON DELETE CASCADE
+    RecipeID INT NOT NULL  REFERENCES Recipes (ID) ON DELETE CASCADE,
+    PRIMARY KEY(UserID,RecipeID)
+
 );
 
 CREATE TABLE Reviews (
@@ -66,7 +68,9 @@ CREATE TABLE Replies (
 CREATE TABLE Votes (
      UserID INT   REFERENCES Users (ID) NOT NULL, 
      RecipeID INT   NOT NULL REFERENCES Recipes (ID)  ON DELETE CASCADE,
-     Vote vote NOT NULL
+     Vote vote NOT NULL,
+    --  supaya 1 orang hanya bisa melakukan vote / downvote
+     PRIMARY KEY(UserID, RecipeID) 
 );
 
 --dummy data users
