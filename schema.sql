@@ -17,7 +17,7 @@ CREATE TABLE Users (
 	Username varchar(20) NOT NULL UNIQUE,
 	Email varchar(30) NOT NULL UNIQUE,
 	Fullname varchar(40) NOT NULL,
-	Password varchar(20) NOT NULL,
+	Password varchar(60) NOT NULL,
 	Role role NOT NULL
 );
 
@@ -56,11 +56,11 @@ CREATE TABLE Reviews (
 );
 
 CREATE TABLE Replies (
-     ID SERIAL PRIMARY KEY,
-     UserID INT REFERENCES Users (ID) NOT NULL,
-     RecipeID INT REFERENCES Recipes (ID) NOT NULL,
-     Comment varchar(250) NOT NULL,
-    ReviewID INT REFERENCES Reviews(ID) NOT NULL
+	ID SERIAL PRIMARY KEY,
+	UserID INT REFERENCES Users (ID) NOT NULL,
+	RecipeID INT REFERENCES Recipes (ID) NOT NULL,
+	Comment varchar(250) NOT NULL,
+	ReviewID INT REFERENCES Reviews(ID) NOT NULL
 );
 
 CREATE TABLE Votes (
@@ -71,11 +71,10 @@ CREATE TABLE Votes (
 
 --dummy data users
 INSERT INTO Users (Username, Email, Fullname, Password, Role)
-VALUES ('admin', 'admin@gmail.com', 'Admin01', 'Password123', 'admin'),
-('Kendrick', 'hansellkendrick@gmail.com', 'Kendrick Hansell', 'Password123', 'user'),
-('Andra', 'Andra@gmail.com', 'Andra Sang Chef', 'Password123', 'user'),
-('Ivan', 'Ivan@gmail.com', 'Ivan Sang Chef', 'Password123', 'user')
-;
+VALUES ('admin', 'admin@gmail.com', 'Admin01', '$2a$12$6P0DDBDgA3S/JOaEXaDE3eY6yF20bytrEeOPuDBsM8M4qf7qOm1FG', 'admin'),
+('Kendrick', 'hansellkendrick@gmail.com', 'Kendrick Hansell', '$2a$12$6P0DDBDgA3S/JOaEXaDE3eY6yF20bytrEeOPuDBsM8M4qf7qOm1FG', 'user'),
+('Andra', 'Andra@gmail.com', 'Andra Sang Chef', '$2a$12$6P0DDBDgA3S/JOaEXaDE3eY6yF20bytrEeOPuDBsM8M4qf7qOm1FG', 'user'),
+('Ivan', 'Ivan@gmail.com', 'Ivan Sang Chef', '$2a$12$6P0DDBDgA3S/JOaEXaDE3eY6yF20bytrEeOPuDBsM8M4qf7qOm1FG', 'user');
 
 --dummy data categories
 INSERT INTO Categories (Name)
@@ -229,23 +228,23 @@ VALUES
     (2, 6, 'Kuah kaldu kuningnya gurih dan wangi rempah. Cocok banget buat menu sarapan akhir pekan.');
 
 
-INSERT INTO Replies (UserID, RecipeID, Comment)
+INSERT INTO Replies (UserID, RecipeID, Comment, ReviewID)
 VALUES 
     -- User 2 (pembuat resep 1) membalas ulasan di Nasi Goreng Kampung Spesial
-    (2, 1, 'Terima kasih sudah mencoba resepnya! Senang banget kalau cocok di lidah keluarga.'),
-    (2, 1, 'Sama-sama kak, boleh banget ditambah irisan pete atau bakso biar makin spesial.'),
+    (2, 1, 'Terima kasih sudah mencoba resepnya! Senang banget kalau cocok di lidah keluarga.', 1),
+    (2, 1, 'Sama-sama kak, boleh banget ditambah irisan pete atau bakso biar makin spesial.', 1),
 
     -- User 2 (pembuat resep 2) membalas ulasan di Ayam Bakar Madu
-    (2, 2, 'Betul kak, kuncinya memang di api kecil pas ngungkep biar bumbunya meresap sempurna.'),
+    (2, 2, 'Betul kak, kuncinya memang di api kecil pas ngungkep biar bumbunya meresap sempurna.', 1),
 
     -- User 3 (pembuat resep 3) membalas ulasan di Tumis Kangkung Terasi
-    (3, 3, 'Mantap! Jangan lupa terasinya dibakar sebentar sebelum diulek biar aromanya lebih keluar.'),
+    (3, 3, 'Mantap! Jangan lupa terasinya dibakar sebentar sebelum diulek biar aromanya lebih keluar.', 1),
 
     -- User 4 (pembuat resep 4) membalas ulasan di Pisang Goreng Crispy
-    (4, 4, 'Rahasianya pakai air es dan campuran tepung beras biar kriuknya awet. Makasih review-nya!'),
+    (4, 4, 'Rahasianya pakai air es dan campuran tepung beras biar kriuknya awet. Makasih review-nya!', 1),
 
     -- User 3 (pembuat resep 5) membalas ulasan di Puding Cokelat Vla Vanila
-    (3, 5, 'Terima kasih! Kalau suka lebih creamy, susu cair di vla bisa diganti sebagian pakai whipping cream.');
+    (3, 5, 'Terima kasih! Kalau suka lebih creamy, susu cair di vla bisa diganti sebagian pakai whipping cream.', 1);
 
 
 INSERT INTO Votes (UserID, RecipeID, Vote)
@@ -278,5 +277,3 @@ VALUES
     -- Resep 7 (Roti Bakar Keju Cokelat)
     (3, 7, 'upvote'),
     (4, 7, 'downvote');
-
-

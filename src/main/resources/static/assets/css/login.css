@@ -183,3 +183,8 @@ body {
 .register-link:hover {
   text-decoration: underline;
 }
+
+.error {
+	font-size: 14px;
+	margin-top: 14px;
+}

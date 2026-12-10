@@ -299,3 +299,11 @@ input {
 .pointer {
   cursor: pointer;
 }
+
+.error {
+	color: var(--badge-red-text);
+}
+
+.hidden {
+	display: none;
+}
