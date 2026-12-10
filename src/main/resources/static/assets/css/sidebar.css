@@ -1,20 +1,7 @@
-* {
-  box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
-}
-
-body {
-  margin: 0;
-  background-color: #e7e7e9;
-  padding: 16px;
-  height: 100vh;
-  overflow: hidden;
-}
-
 .sidebar {
   height: 100%;
-  background-color: white;
-  border-radius: 24px;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-xl);
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -22,12 +9,13 @@ body {
 }
 
 .search {
-  background-color: #f4f5f7;
+  background-color: var(--bg-subtle);
   border-radius: 14px;
   padding: 10px 14px;
   display: flex;
   align-items: center;
   width: 100%;
+  flex-shrink: 0;
 }
 
 .search input {
@@ -36,14 +24,47 @@ body {
   outline: none;
   width: 100%;
   font-size: 13px;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .search input::placeholder {
-  color: #9ca3af;
+  color: var(--text-muted);
 }
 
-.dropdown-list {
+.category-filter {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.category-header {
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+
+.category-count {
+  background-color: var(--accent-yellow);
+  color: var(--text-primary);
+}
+
+.reset-btn {
+  background: none;
+  border: none;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.reset-btn:hover {
+  color: var(--badge-red-text);
+  background-color: var(--badge-red-bg);
+}
+
+.category-list {
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -51,78 +72,64 @@ body {
   padding-right: 4px;
 }
 
-.dropdown-list::-webkit-scrollbar {
-  display: none;
-}
-
-.dropdown-header {
-  width: 100%;
+.category-item {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 10px 12px;
-  border: none;
-  border-radius: 12px;
-  background-color: transparent;
-  cursor: pointer;
-  color: #374151;
-  font-weight: 500;
-  transition: background-color 0.2s ease;
-}
-
-.dropdown-header:hover {
-  background-color: #f4f5f7;
-}
-
-.dropdown.active .dropdown-header {
-  background-color: #f8d57e;
-  color: #111827;
-  font-weight: 600;
-}
-
-.chevron {
-  transition: transform 0.25s ease;
-  color: #6b7280;
-}
-
-.dropdown.active .chevron {
-  transform: rotate(180deg);
-  color: #111827;
-}
-
-.dropdown-menu {
-  list-style: none;
-  margin: 4px 0 0 0;
-  padding: 0 8px 0 16px;
-  display: none;
-  flex-direction: column;
-}
-
-.dropdown.active .dropdown-menu {
-  display: flex;
-}
-
-.dropdown-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 6px 8px;
-  border-radius: 8px;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
   font-size: 13px;
-  color: #9ca3af;
+  font-weight: 500;
+  color: var(--text-secondary);
   cursor: pointer;
-  transition: color 0.15s ease;
+  user-select: none;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
-.dropdown-item:hover {
-  color: #374151;
+.category-item:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
 }
 
-.dropdown-item.is-selected {
-  color: #111827;
+/* hide checkbox dari browser */
+.category-item input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.checkbox-box {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  border: 1.5px solid #d1d5db;
+  background-color: var(--bg-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.category-item:has(input:checked) {
+  background-color: var(--accent-yellow);
+  color: var(--text-primary);
   font-weight: 600;
 }
 
-.sub-arrow {
-  opacity: 0.7;
+.category-item:has(input:checked) .checkbox-box {
+  background-color: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+
+.checkbox-box svg {
+  color: white;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.category-item:has(input:checked) .checkbox-box svg {
+  opacity: 1;
 }
