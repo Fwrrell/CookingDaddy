@@ -19,9 +19,9 @@ public class JdbcUserRepository implements UserRepository {
         jdbcTemplate.update(sql, user.getUsername(), user.getEmail(), user.getFullname(), user.getPassword(), user.getRole());
     }
 
-    public Optional<User> findByUsername(String username) {
-        String sql = "SELECT * FROM users WHERE username = ?";
-        List<User> results = jdbcTemplate.query(sql, this::mapRowToUser, username);
+    public Optional<User> findByUsernameOrEmail(String identifier) {
+        String sql = "SELECT * FROM users WHERE Username = ? OR Email = ?";
+        List<User> results = jdbcTemplate.query(sql, this::mapRowToUser, identifier, identifier);
         return results.size() == 0 ? Optional.empty() : Optional.of(results.get(0));
     }
 

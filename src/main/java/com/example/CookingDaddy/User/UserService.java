@@ -32,8 +32,9 @@ public class UserService {
 		}
     }
 
-    public Optional<User> login(String username, String password) {
-		Optional<User> user = userRepository.findByUsername(username);
+    public Optional<User> login(String identifier, String password) {
+		Optional<User> user = userRepository.findByUsernameOrEmail(identifier);
+		System.out.println(user);
 
 		if (user.isPresent() && passwordEncoder.matches(password, user.get().getPassword())) {
 			return user;

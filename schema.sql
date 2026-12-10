@@ -75,11 +75,10 @@ CREATE TABLE Votes (
 
 --dummy data users
 INSERT INTO Users (Username, Email, Fullname, Password, Role)
-VALUES ('admin', 'admin@gmail.com', 'Admin01', 'Password123', 'admin'),
-('Kendrick', 'hansellkendrick@gmail.com', 'Kendrick Hansell', 'Password123', 'user'),
-('Andra', 'Andra@gmail.com', 'Andra Sang Chef', 'Password123', 'user'),
-('Ivan', 'Ivan@gmail.com', 'Ivan Sang Chef', 'Password123', 'user')
-;
+VALUES ('admin', 'admin@gmail.com', 'Admin01', '$2a$12$6P0DDBDgA3S/JOaEXaDE3eY6yF20bytrEeOPuDBsM8M4qf7qOm1FG', 'admin'),
+('Kendrick', 'hansellkendrick@gmail.com', 'Kendrick Hansell', '$2a$12$6P0DDBDgA3S/JOaEXaDE3eY6yF20bytrEeOPuDBsM8M4qf7qOm1FG', 'user'),
+('Andra', 'Andra@gmail.com', 'Andra Sang Chef', '$2a$12$6P0DDBDgA3S/JOaEXaDE3eY6yF20bytrEeOPuDBsM8M4qf7qOm1FG', 'user'),
+('Ivan', 'Ivan@gmail.com', 'Ivan Sang Chef', '$2a$12$6P0DDBDgA3S/JOaEXaDE3eY6yF20bytrEeOPuDBsM8M4qf7qOm1FG', 'user');
 
 --dummy data categories
 INSERT INTO Categories (Name)
@@ -282,5 +281,3 @@ VALUES
     -- Resep 7 (Roti Bakar Keju Cokelat)
     (3, 7, 'upvote'),
     (4, 7, 'downvote');
-
-
