@@ -1,275 +1,145 @@
 <!DOCTYPE html>
-<html  xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buat Resep Baru</title>
-    <link rel="stylesheet" th:href="@{/assets/css/tambah-resep.css}">
-     <link rel="stylesheet" th:href="@{/assets/css/sidebar.css}" />
-     <link  rel="stylesheet" th:href="@{/assets/css/globals.css}" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buat Resep Baru</title>
+  <link rel="stylesheet" th:href="@{/assets/css/globals.css}" />
+  <link rel="stylesheet" th:href="@{/assets/css/tambah-resep.css}" />
+  <link rel="stylesheet" th:href="@{/assets/css/category-dropdown.css}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet" />
+
+  <script th:src="@{/assets/js/category.js}" defer></script>
+   <script th:src="@{/assets/js/tambahbahan.js}" defer></script>
+    <script th:src="@{/assets/js/tambahlangkah.js}" defer></script>
 </head>
 
 <body>
-    <main class="add-recipe-layout">
-   <div class="sidebar gap-5">
-          <!-- Search -->
-          <div class="search gap-2">
-            <span class="icon"
-              ><svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-search preview-icon icon-grey"
-              >
-                <path d="m21 21-4.34-4.34" />
-                <circle cx="11" cy="11" r="8" /></svg
-            ></span>
-            <input type="text" placeholder="Search by receipts" />
+  <main class="add-recipe-layout">
+    <form class="add-recipe-form" th:action="@{/addrecipe/add}" method="post">
+
+      <!-- BAGIAN ATAS: Foto Resep & Info Utama -->
+      <div class="recipe-header">
+        <div class="upload-picture">
+          <label for="recipe-image">
+            <span>[Opsional] Foto Resep</span>
+            <small>Foto asli hidangan jadimu</small>
+          </label>
+          <input type="file" id="recipe-image" name="image">
+        </div>
+
+        <div class="recipe-main-info">
+          <div class="title-resep">
+            <input type="text" id="isi-resep" name="title" placeholder="[Wajib] Judul: Sup Ayam Favorit" required>
           </div>
-          <!-- Dropdown -->
-          <div class="dropdown-list gap-2">
-            <!-- Dropdown Category -->
-            <div class="dropdown active">
-              <button class="dropdown-header">
-                <div class="items-center gap-2">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="icon-grey"
-                  >
-                    <circle cx="12" cy="6" r="2" />
-                    <path d="M4 16.5a8 8 0 0 1 16 0Z" />
-                    <path d="M12 12a4.5 4.5 0 0 1 3.2 1.3" />
-                    <path d="M2 20h20" />
-                  </svg>
-                  <span class="text-sm">Meal Type</span>
-                </div>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="chevron"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </button>
 
-              <!-- Dropdown Item -->
-              <ul class="dropdown-menu gap-1">
-                <li class="dropdown-item">
-                  <div class="items-center gap-2">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="lucide lucide-corner-down-right preview-icon"
-                    >
-                      <path d="m15 10 5 5-5 5" />
-                      <path d="M4 4v7a4 4 0 0 0 4 4h12" />
-                    </svg>
-                    <span>Breakfast</span>
-                  </div>
-                </li>
-                <li class="dropdown-item is-selected">
-                  <div class="items-center gap-2">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="lucide lucide-corner-down-right preview-icon"
-                    >
-                      <path d="m15 10 5 5-5 5" />
-                      <path d="M4 4v7a4 4 0 0 0 4 4h12" />
-                    </svg>
-                    <span>Lunch</span>
-                  </div>
-                </li>
-                <li class="dropdown-item">
-                  <div class="items-center gap-2">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="lucide lucide-corner-down-right preview-icon"
-                    >
-                      <path d="m15 10 5 5-5 5" />
-                      <path d="M4 4v7a4 4 0 0 0 4 4h12" />
-                    </svg>
-                    <span>Dinner</span>
-                  </div>
-                </li>
-              </ul>
+          <div class="description-resep">
+            <textarea id="description" name="description" rows="3"
+              placeholder="[Opsional] Cerita di balik masakan ini. Apa atau siapa yang menginspirasimu? Apa yang membuatnya istimewa?"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- BAGIAN BAWAH: Bahan-bahan (Kiri) & Langkah (Kanan) -->
+      <div class="recipe-body">
+
+        <!-- Kolom Kiri: Bahan-bahan -->
+        <div class="ingredient-container">
+          <h2>Bahan-bahan</h2>
+
+          <div class="ingredient-list">
+            <div class="ingredient-item">
+              <input type="text" name="ingredients" placeholder="1/2 ekor ayam" required>
+              <div class="delete-button">
+                <svg id="deletebutton" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash preview-icon"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </div>
             </div>
-
-            <div class="dropdown">
-              <button class="dropdown-header">
-                <div class="items-center gap-2">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="icon-grey"
-                  >
-                    <circle cx="12" cy="12" r="10" />
-                  </svg>
-                  <span class="text-sm">Health Goals</span>
-                </div>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="chevron"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </button>
-
-              <ul class="dropdown-menu gap-1">
-                <li class="dropdown-item"><span>Weight Loss</span></li>
-                <li class="dropdown-item"><span>High Protein</span></li>
-              </ul>
+            <div class="ingredient-item">
+              <input type="text" name="ingredients" placeholder="2 buah wortel">
+              <div class="delete-button">
+                <svg id="deletebutton" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash preview-icon"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </div>
             </div>
+          </div>
+
+          <div class="container-button">
+            <button type="button" id="add-ingredient">+ Bahan</button>
           </div>
         </div>
 
-    <form th:action="@{/addrecipe/add}" method="post">
+        <!-- Kolom Kanan: Langkah -->
+        <div class="langkah-container">
+          <h2>Langkah</h2>
 
-        <!-- BAGIAN ATAS: Foto Resep & Info Utama -->
-        <div class="recipe-header">
-            <div class="upload-picture">
-                <label for="recipe-image">
-                    <span>[Opsional] Foto Resep</span>
-                    <small>Foto asli hidangan jadimu</small>
-                </label>
-                <input type="file" id="recipe-image" name="image">
+          <div class="time-cook">
+            <label for="cook-time">Lama memasak</label>
+            <input type="text" id="cook-time" name="cookTime" maxlength="50" placeholder="90 minutes (minutes)"
+              required>
+          </div>
+
+          <div class="steps-list">
+            <div class="step-item">
+              <span class="step-number">1</span>
+              <input type="text" name="steps" placeholder="Potong ayam menjadi beberapa bagian, sisihkan." required>
+              <div class="delete-button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash preview-icon"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </div>
             </div>
 
-            <div class="recipe-main-info">
-                <div class="title-resep">
-                    <input type="text" id="isi-resep" name="title" placeholder="[Wajib] Judul: Sup Ayam Favorit"
-                        required>
-                </div>
-
-                <div class="description-resep">
-                    <textarea id="description" name="description" rows="3"
-                        placeholder="[Opsional] Cerita di balik masakan ini. Apa atau siapa yang menginspirasimu? Apa yang membuatnya istimewa?"></textarea>
-                </div>
+            <div class="step-item">
+              <span class="step-number">2</span>
+              <input type="text" name="steps" placeholder="Didihkan air, rebus ayam hingga matang.">
+                <div class="delete-button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash preview-icon"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </div>
             </div>
+          </div>
+
+          <div class="container-button">
+            <button type="button" id="add-step">+ Langkah</button>
+          </div>
         </div>
 
-        <!-- BAGIAN BAWAH: Bahan-bahan (Kiri) & Langkah (Kanan) -->
-        <div class="recipe-body">
+      </div>
 
-            <!-- Kolom Kiri: Bahan-bahan -->
-            <div class="ingredient-container">
-                <h2>Bahan-bahan</h2>
-
-                <div class="ingredient-list">
-                    <div class="ingredient-item">
-                        <input type="text" name="ingredients" placeholder="1/2 ekor ayam" required>
-                    </div>
-                    <div class="ingredient-item">
-                        <input type="text" name="ingredients" placeholder="2 buah wortel">
-                    </div>
-                </div>
-
-                <div class="container-button">
-                    <button type="button" id="add-ingredient">+ Bahan</button>
-                </div>
+      <div class="category-section">
+        <h3>Kategori</h3>
+        <div class="category-chips" id="categoryPicker">
+          <div class="category-dropdown">
+            <button type="button" class="category-toggle" id="categoryToggle">
+              Pilih kategori <span>▾</span>
+            </button>
+            <div class="category-options" id="categoryOptions">
+              <button type="button" class="category-option" th:each="category : ${categories}"
+                th:id="|category-${category.id}|" th:attr="data-value=${category.id}"
+                
+                th:text="${category.name}"></button>
+                <!-- category-{id} -->
+              <p th:if="${#lists.isEmpty(categories)}">Belum ada kategori.</p>
             </div>
-
-            <!-- Kolom Kanan: Langkah -->
-            <div class="langkah-container">
-                <h2>Langkah</h2>
-
-                <div class="time-cook">
-                    <label for="cook-time">Lama memasak</label>
-                    <input type="text" id="cook-time" name="cookTime" maxlength="50" placeholder="90 minutes (minutes)"
-                        required>
-                </div>
-
-                <div class="steps-list">
-                    <div class="step-item">
-                        <span class="step-number">1</span>
-                        <input type="text" name="steps" placeholder="Potong ayam menjadi beberapa bagian, sisihkan."
-                            required>
-
-                    </div>
-
-                    <div class="step-item">
-                        <span class="step-number">2</span>
-                        <input type="text" name="steps" placeholder="Didihkan air, rebus ayam hingga matang.">
-
-                    </div>
-                </div>
-
-                <div class="container-button">
-                    <button type="button" id="add-step">+ Langkah</button>
-                </div>
+          </div>
+          <div class="selected-items" id="selectedCategories" hidden>
+            <div class="category-tag" th:each="category : ${categories}"
+              th:id="|category-tag-${category.id}|" hidden>  
+              <!-- category-tag-{id} -->
+              <span class="category-tag-name" th:text="${category.name}"></span>
+              <button type="button" th:attr="data-remove=${category.id}">
+                &times;
+                <span class="category-remove-label" th:text="|Hapus ${category.name}|"></span>
+              </button>
+              <input type="hidden" name="categories" th:value="${category.id}" disabled>
             </div>
-
+          </div>
         </div>
-
-        <div class="category-section">
-            <h3>Kategori</h3>
-            <div class="category-chips">
-                <label class="chip" th:each="category: ${categories}">
-                    <input type="checkbox" name="categories" th:value="${category.id}">
-                    <span th:text="${category.name}"></span>
-            </div>
-        </div>
-        <button type="submit">Simpan Resep</button>
+      </div>
+      <button type="submit">Simpan Resep</button>
     </form>
-</main>
+  </main>
 </body>
 
 </html>
