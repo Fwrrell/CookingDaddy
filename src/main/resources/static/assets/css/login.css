@@ -185,6 +185,47 @@ body {
 }
 
 .error {
-	font-size: 14px;
-	margin-top: 14px;
+  font-size: 14px;
+}
+
+.modal-wrapper {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.50);
+  backdrop-filter: blur(10px);
+}
+
+.modal-wrapper:target {
+	display: block;
+}
+
+.content-register {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.btn-close {
+  border-width: 0;
+  padding: 0;
+  background: none;
+  display: flex;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.modal-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#register .headline-desc {
+  margin-right: auto;
 }

@@ -2,10 +2,12 @@ package com.example.CookingDaddy.User;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
 
 @Data
+@NoArgsConstructor 
 @AllArgsConstructor
 public class User {
 	@NotNull
@@ -27,5 +29,5 @@ public class User {
 	@NotNull
     private Role role;
 
-	private  Integer id;
+	private int id;
 }

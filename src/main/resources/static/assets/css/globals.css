@@ -131,6 +131,9 @@
   --badge-red-text: #ef4444;
   --badge-green-bg: #dcfce7;
   --badge-green-text: #16a34a;
+  --toast-green-bg: green;
+  --toast-green-fg: white;
+
 
   /* Spacing & Layout */
   --page-padding: 16px;
@@ -357,4 +360,68 @@ input {
 
 .btn-ghost:hover {
   color: var(--badge-red-text);
+}
+
+.toast {
+	width: fit-content;
+	min-width: 400px;
+	border-radius: 4px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 12px;
+	visibility: hidden;
+	position: fixed;
+	right: 12px;
+	bottom: 12px;
+}
+
+.toast.show {
+  visibility: visible;
+  -webkit-animation: fadein 0.5s, fadeout 0.5s 6s;
+  animation: fadein 0.5s, fadeout 0.5s 6s;
+}
+
+@-webkit-keyframes fadein {
+  from { bottom: 0; opacity: 0; }
+  to { bottom: 30px; opacity: 1; }
+}
+
+@keyframes fadein {
+  from { bottom: 0; opacity: 0; }
+  to { bottom: 30px; opacity: 1; }
+}
+
+@-webkit-keyframes fadeout {
+  from { bottom: 30px; opacity: 1; }
+  to { bottom: 0; opacity: 0; }
+}
+
+@keyframes fadeout {
+  from { bottom: 30px; opacity: 1; }
+  to { bottom: 0; opacity: 0; }
+}
+
+.toast > p {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.toast > p::before {
+	width: 24px;
+	height: 24px;
+}
+
+.toast-success {
+	background-color: var(--toast-green-bg);
+	color: var(--toast-green-fg);
+}
+
+.toast-success > p::before {
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m16 9-5.5 5.5L8 12'/%3E%3C/svg%3E") no-repeat center;
+	content: "";
+    display: inline-block;
+    background-color: var(--toast-green-fg);
+    mask-size: contain;
 }
