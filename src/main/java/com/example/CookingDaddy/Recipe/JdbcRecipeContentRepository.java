@@ -23,8 +23,11 @@ public class JdbcRecipeContentRepository {
                 resultSet.getString("imagepath"),
                 resultSet.getString("Description"),
                 resultSet.getString("Ingredients"),
-                resultSet.getString("instruction"),
-                resultSet.getString("duration"));
+                resultSet.getString("Instructions"),
+                resultSet.getString("duration"),
+                resultSet.getInt("UserID"),
+                resultSet.getString("authorname")
+            );
     }
 
     // HALAMAN DETAIL RESEP
@@ -35,31 +38,46 @@ public class JdbcRecipeContentRepository {
                 JOIN Users u ON r.UserID = u.ID
                 WHERE r.ID = ?
                     """;
-        List<Recipe> simpan=jdbcTemplate.query(sql,this::mapRowToRecipe,id);
-       return simpan.isEmpty() ? Optional.empty() : Optional.of(simpan.get(0));
+        List<Recipe> simpan = jdbcTemplate.query(sql, this::mapRowToRecipe, id);
+        return simpan.isEmpty() ? Optional.empty() : Optional.of(simpan.get(0));
     }
 
     // SAVE NEW RESEP
-    Integer save(Recipe recipe){
-        String sql="""
-                INSERT INTO Recipe ( title, imagepath,Description,Ingredients,instruction,duration) VALUES(?,?,?,?,?,?::INTERVAL)
+    Integer save(Recipe recipe) {
+        String sql = """
+                INSERT INTO Recipes ( Title, Imagepath,Description,Ingredients,InstructionS,Duration,UserID) VALUES(?,?,?,?,?,CAST(? AS INTERVAL),?)
                 RETURNING ID
                 """;
-        return jdbcTemplate.update(sql,recipe.getTitle(),recipe.getImagepath(),recipe.getDescription(),recipe.getIngredients(),recipe.getInstruction(),recipe.getDuration());
+        return jdbcTemplate.queryForObject(sql, Integer.class,recipe.getTitle(), recipe.getImagepath(), recipe.getDescription(),
+                recipe.getIngredients(), recipe.getInstruction(), recipe.getDuration(), recipe.getUserID());
 
     }
 
-
-    //DELETE RESEP
-    public int deletebyIDuserandIDrecipe(int recipeID,int userID){
-    String sql="""
-            DELETE From Recipes 
-            WHERE ID=? AND 
-            """; // user ID nya belom
-      return   jdbcTemplate.update(sql,recipeID,userID);
+    // DELETE RESEP
+    public int deletebyIDuserandIDrecipe(int recipeID, int userID) {
+        String sql = """
+                DELETE From Recipes
+                WHERE ID=? AND  UserID=?
+                """; // user ID nya belom
+        return jdbcTemplate.update(sql, recipeID, userID);
 
     }
 
-    
+    public int updaterecipe(Recipe recipe) {
+        String sql = """
+                    UPDATE Recipes
+                    SET Title=?,
+                    ImagePath = ?,
+                    Description = ?,
+                    Ingredients = ?,
+                    instructions = ?,
+                    duration = ?::INTERVAL
+                WHERE ID = ? AND UserID = ?
+                    """;
+                return     jdbcTemplate.update(sql,recipe.getTitle(), recipe.getImagepath(), recipe.getDescription(),
+                recipe.getIngredients(), recipe.getInstruction(), recipe.getDuration(), recipe.getID(),recipe.getUserID() );
+    }
+
+   
+
 }
-

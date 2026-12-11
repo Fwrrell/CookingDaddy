@@ -41,34 +41,38 @@ CREATE TABLE Recipes (
 );
 
 CREATE TABLE RecipeCategories (
-	RecipeID INT REFERENCES Recipes (ID) NOT NULL,
+	RecipeID INT  NOT NULL REFERENCES Recipes (ID)  ON DELETE CASCADE,
 	CategoryID INT  REFERENCES Categories (ID) NOT NULL
 );
 
 CREATE TABLE Bookmarks (
 	UserID INT REFERENCES Users (ID) NOT NULL,
-      RecipeID INT REFERENCES Recipes (ID) NOT NULL
+    RecipeID INT NOT NULL  REFERENCES Recipes (ID) ON DELETE CASCADE,
+    PRIMARY KEY(UserID,RecipeID)
+
 );
 
 CREATE TABLE Reviews (
       ID SERIAL PRIMARY KEY,
       UserID INT REFERENCES Users (ID) NOT NULL,
-      RecipeID INT REFERENCES Recipes (ID) NOT NULL,
+      RecipeID INT  NOT NULL REFERENCES Recipes (ID) ON DELETE CASCADE,
       Comment varchar(250) NOT NULL
 );
 
 CREATE TABLE Replies (
-	ID SERIAL PRIMARY KEY,
-	UserID INT REFERENCES Users (ID) NOT NULL,
-	RecipeID INT REFERENCES Recipes (ID) NOT NULL,
-	Comment varchar(250) NOT NULL,
-	ReviewID INT REFERENCES Reviews(ID) NOT NULL
+     ID SERIAL PRIMARY KEY,
+     UserID INT REFERENCES Users (ID) NOT NULL,
+     RecipeID INT NOT NULL REFERENCES Recipes (ID) ON DELETE CASCADE,
+     Comment varchar(250) NOT NULL,
+    ReviewID INT REFERENCES Reviews(ID) NOT NULL
 );
 
 CREATE TABLE Votes (
-     UserID INT REFERENCES Users (ID) NOT NULL,
-     RecipeID INT REFERENCES Recipes (ID) NOT NULL,
-     Vote vote NOT NULL
+     UserID INT   REFERENCES Users (ID) NOT NULL, 
+     RecipeID INT   NOT NULL REFERENCES Recipes (ID)  ON DELETE CASCADE,
+     Vote vote NOT NULL,
+    --  supaya 1 orang hanya bisa melakukan vote / downvote
+     PRIMARY KEY(UserID, RecipeID) 
 );
 
 --dummy data users
@@ -97,7 +101,7 @@ VALUES
         '{PATH}',
         'Nasi goreng khas rumahan dengan bumbu ulek terasi dan telur mata sapi.',
         '2 piring nasi putih, 3 siung bawang merah, 2 siung bawang putih, 5 cabai rawit, 1 sdt terasi, kecap manis, garam',
-        '1. Haluskan bumbu. 2. Tumis bumbu hingga harum. 3. Masukkan nasi dan kecap manis, aduk rata hingga matang.',
+        'Haluskan bumbu, Tumis bumbu hingga harum, Masukkan nasi dan kecap manis, aduk rata hingga matang',
         '30 Minutes',
 		2
     ),
@@ -106,7 +110,7 @@ VALUES
         '{PATH}',
         'Ayam ungkep empuk dengan olesan madu dan mentega yang gurih manis.',
         '1 ekor ayam potong 4, 3 sdm madu, 2 sdm mentega, 4 siung bawang putih, ketumbar, lengkuas, daun salam',
-        '1. Ungkep ayam bersama bumbu halus hingga air menyusut. 2. Olesi campuran madu dan mentega. 3. Bakar hingga kecokelatan.',
+        'Ungkep ayam bersama bumbu halus hingga air menyusut, Olesi campuran madu dan mentega, Bakar hingga kecokelatan',
         '1 Hour 10 Minutes',
 		2
     ),
@@ -115,7 +119,7 @@ VALUES
         '{PATH}',
         'Tumisan kangkung renyah dengan aroma terasi dan bawang putih yang menggugah selera.',
         '2 ikat kangkung segar, 4 siung bawang merah, 3 siung bawang putih, 5 cabai rawit merah, 1 sdt terasi bakar, 1 sdm saus tiram, garam, gula, sedikit air',
-        '1. Tumis irisan bawang dan cabai hingga harum, masukkan terasi. 2. Besarkan api, masukkan kangkung dan bumbu penyedap. 3. Aduk cepat sekitar 2 menit agar kangkung tetap hijau dan renyah.',
+       'Tumis irisan bawang dan cabai hingga harum, masukkan terasi, Besarkan api, masukkan kangkung dan bumbu penyedap, Aduk cepat sekitar 2 menit agar kangkung tetap hijau dan renyah',
 		'25 Minutes',
 	    3
     ),
@@ -124,7 +128,7 @@ VALUES
         '{PATH}',
         'Camilan pisang kepok manis yang dibalut tepung renyah di luar dan lembut di dalam.',
         '1 sisir pisang kepok matang, 150 gr tepung terigu, 50 gr tepung beras, 2 sdm gula pasir, 1/4 sdt garam, vanili bubuk, air es secukupnya, minyak goreng',
-        '1. Campur tepung terigu, tepung beras, gula, garam, vanili, dan air es hingga adonan mengental. 2. Kupas pisang dan belah membentuk kipas, celupkan ke adonan. 3. Goreng dalam minyak panas hingga kuning keemasan.',
+        'Campur tepung terigu, tepung beras, gula, garam, vanili, dan air es hingga adonan mengental, Kupas pisang dan belah membentuk kipas, celupkan ke adonan, Goreng dalam minyak panas hingga kuning keemasan',
 		'50 Minutes',
 	    4
     ),(
@@ -132,7 +136,7 @@ VALUES
         '{PATH}',
         'Makanan penutup puding cokelat lembut yang disajikan dingin dengan siraman vla vanila manis.',
         '1 bungkus agar-agar cokelat, 700 ml susu cair cokelat, 100 gr gula pasir, 50 gr dark cooking chocolate, 1 sdm maizena, 250 ml susu cair putih, 1/2 sdt pasta vanila',
-        '1. Masak agar-agar, susu cokelat, gula, dan dark chocolate hingga mendidih lalu tuang ke cetakan. 2. Masak susu putih, gula, maizena, dan vanila hingga mengental untuk vla. 3. Sajikan puding dingin dengan vla di atasnya.',
+        'Masak agar-agar, susu cokelat, gula, dan dark chocolate hingga mendidih lalu tuang ke cetakan, Masak susu putih, gula, maizena, dan vanila hingga mengental untuk vla, Sajikan puding dingin dengan vla di atasnya',
 		'1 Hour 30 Minutes',
 	    3
     ),
@@ -141,7 +145,7 @@ VALUES
         '{PATH}',
         'Menu sarapan bubur nasi gurih dengan suwiran ayam, cakwe, kacang kedelai goreng, dan kuah kaldu kuning.',
         '200 gr beras, 1.5 liter air kaldu ayam, 250 gr dada ayam suwir, 1 batang cakwe iris, kacang kedelai goreng, bawang goreng, seledri, kecap manis, kerupuk',
-        '1. Masak beras bersama air kaldu dan daun salam sambil terus diaduk hingga menjadi bubur lembut. 2. Tata bubur di mangkuk, beri suwiran ayam, cakwe, kedelai, dan daun seledri. 3. Siram sedikit kuah kaldu dan kecap manis.',
+       'Masak beras bersama air kaldu dan daun salam sambil terus diaduk hingga menjadi bubur lembut, Tata bubur di mangkuk, beri suwiran ayam, cakwe, kedelai, dan daun seledri, Siram sedikit kuah kaldu dan kecap manis',
         '2 Hour',
 		4
     ),
@@ -150,7 +154,7 @@ VALUES
         '{PATH}',
         'Sarapan praktis roti tawar panggang mentega dengan isian keju parut dan meses cokelat lumer.',
         '4 lembar roti tawar tebal, 2 sdm mentega, 50 gr keju cheddar parut, 3 sdm meses cokelat, 2 sdm susu kental manis',
-        '1. Olesi kedua sisi roti tawar dengan mentega. 2. Isi bagian tengah roti dengan keju parut, meses, dan susu kental manis lalu tutup dengan roti lainnya. 3. Panggang di atas teflon hingga kedua sisi kecokelatan dan renyah.',
+       'Olesi kedua sisi roti tawar dengan mentega, Isi bagian tengah roti dengan keju parut, meses, dan susu kental manis lalu tutup dengan roti lainnya, Panggang di atas teflon hingga kedua sisi kecokelatan dan renyah',
         '40 Minutes',
 		2
     );
@@ -230,23 +234,23 @@ VALUES
     (2, 6, 'Kuah kaldu kuningnya gurih dan wangi rempah. Cocok banget buat menu sarapan akhir pekan.');
 
 
-INSERT INTO Replies (UserID, RecipeID, Comment, ReviewID)
-VALUES
+INSERT INTO Replies (UserID, RecipeID,ReviewID, Comment)
+VALUES 
     -- User 2 (pembuat resep 1) membalas ulasan di Nasi Goreng Kampung Spesial
-    (2, 1, 'Terima kasih sudah mencoba resepnya! Senang banget kalau cocok di lidah keluarga.', 1),
-    (2, 1, 'Sama-sama kak, boleh banget ditambah irisan pete atau bakso biar makin spesial.', 1),
+    (2, 1, 2,'Terima kasih sudah mencoba resepnya! Senang banget kalau cocok di lidah keluarga.'),
+    (2, 1,1,'Sama-sama kak, boleh banget ditambah irisan pete atau bakso biar makin spesial.'),
 
     -- User 2 (pembuat resep 2) membalas ulasan di Ayam Bakar Madu
-    (2, 2, 'Betul kak, kuncinya memang di api kecil pas ngungkep biar bumbunya meresap sempurna.', 1),
+    (2, 2, 3,'Betul kak, kuncinya memang di api kecil pas ngungkep biar bumbunya meresap sempurna.'),
 
     -- User 3 (pembuat resep 3) membalas ulasan di Tumis Kangkung Terasi
-    (3, 3, 'Mantap! Jangan lupa terasinya dibakar sebentar sebelum diulek biar aromanya lebih keluar.', 1),
+    (3, 3,4, 'Mantap! Jangan lupa terasinya dibakar sebentar sebelum diulek biar aromanya lebih keluar.'),
 
     -- User 4 (pembuat resep 4) membalas ulasan di Pisang Goreng Crispy
-    (4, 4, 'Rahasianya pakai air es dan campuran tepung beras biar kriuknya awet. Makasih review-nya!', 1),
+    (4, 4, 5,'Rahasianya pakai air es dan campuran tepung beras biar kriuknya awet. Makasih review-nya!'),
 
     -- User 3 (pembuat resep 5) membalas ulasan di Puding Cokelat Vla Vanila
-    (3, 5, 'Terima kasih! Kalau suka lebih creamy, susu cair di vla bisa diganti sebagian pakai whipping cream.', 1);
+    (3, 5, 6,'Terima kasih! Kalau suka lebih creamy, susu cair di vla bisa diganti sebagian pakai whipping cream.');
 
 
 INSERT INTO Votes (UserID, RecipeID, Vote)

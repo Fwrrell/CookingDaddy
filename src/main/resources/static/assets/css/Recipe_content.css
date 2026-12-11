@@ -125,6 +125,12 @@ main {
 .recipe-actions button:hover {
   background-color: #f0f0f0;
 }
+/* warna kalau di klik */
+.recipe-actions button.is-active{
+   color: #1d4ed8;
+  background-color: #dbeafe;
+  border-color: #2563eb;
+}
 
 .badge {
   background-color: #e9ecef;
