@@ -21,7 +21,7 @@
 
 <body>
   <main class="add-recipe-layout">
-    <form class="add-recipe-form" th:action="@{/addrecipe/add}" method="post">
+    <form class="add-recipe-form" th:action="@{/addrecipe/add}" method="post" enctype="multipart/form-data">
 
       <!-- BAGIAN ATAS: Foto Resep & Info Utama -->
       <div class="recipe-header">

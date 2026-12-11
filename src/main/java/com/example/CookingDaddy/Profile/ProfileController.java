@@ -2,6 +2,7 @@ package com.example.CookingDaddy.Profile;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
 public class ProfileController {
@@ -15,6 +16,9 @@ public class ProfileController {
   public String userDataView() {
     return "profile/user-data";
   }
+
+  @PostMapping("/profile/user-data")
+ 
 
   @GetMapping("/profile/my-recipes")
   public String myRecipesView() {

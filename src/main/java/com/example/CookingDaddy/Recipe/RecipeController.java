@@ -1,7 +1,11 @@
 package com.example.CookingDaddy.Recipe;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -11,6 +15,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.example.CookingDaddy.Category.JdbcCategoryRepository;
@@ -35,17 +40,17 @@ public class RecipeController {
     private JdbcBookmarkRepository jdbcBookmarkRepository;
 
     @Autowired
-    private  JdbcVoteRepository jdbcVoteRepository;
+    private JdbcVoteRepository jdbcVoteRepository;
 
     @GetMapping("/recipe/{id}")
     public String showrecipepage(@PathVariable("id") int id, Model model, HttpSession session) {
 
         String loggedinuser = (String) session.getAttribute("username");
-        VoteType vote=null;
-        Integer userID=(Integer) session.getAttribute("userID");
+        VoteType vote = null;
+        Integer userID = (Integer) session.getAttribute("userID");
         Recipe recipe = jdbcRecipeContentRepository.findbyID(id).orElseThrow();
-        if(userID==null){
-            return  "redirect:/login";
+        if (userID == null) {
+            return "redirect:/login";
         }
 
         List<String> step = new ArrayList<>();
@@ -65,64 +70,66 @@ public class RecipeController {
                     ingredient.add(bersih);
                 }
             }
-        }   
-        if(userID!=null){
-            vote=jdbcVoteRepository.findVoteType(userID, id).orElse(null);
         }
-        
+        if (userID != null) {
+            vote = jdbcVoteRepository.findVoteType(userID, id).orElse(null);
+        }
+
         model.addAttribute("recipe", recipe);
         model.addAttribute("comment", jdbcReviewRepliesRepository.showReviewsandRepliesbyID(id));
         model.addAttribute("title", recipe);
+        model.addAttribute("imagepath",recipe);
         model.addAttribute("authorname", recipe);
         model.addAttribute("steps", step);
         model.addAttribute("ingredients", ingredient);
         model.addAttribute("category", jdbcCategoryrepository.findCategoriesByRecipeId(id));
-        model.addAttribute("upvoted",vote==VoteType.UPVOTE);
-        model.addAttribute("downvoted",vote==VoteType.DOWNVOTE);
-        model.addAttribute("bookmarked",userID!=null &&jdbcBookmarkRepository.isbookmark(userID, id));
+        model.addAttribute("upvoted", vote == VoteType.UPVOTE);
+        model.addAttribute("downvoted", vote == VoteType.DOWNVOTE);
+        model.addAttribute("bookmarked", userID != null && jdbcBookmarkRepository.isbookmark(userID, id));
         return "Recipe";
 
     }
-     @PostMapping("/recipe/{id}/bookmark")
-     public String dobookmark(@PathVariable("id") Integer id,HttpSession session){
-      Integer userID=(Integer)session.getAttribute("userID");
 
-      if(userID==null){
-        return "redirect:/login";
-      }
-      Integer hasil=0; //menyimpan baris yg berubah
-      if(jdbcBookmarkRepository.isbookmark(userID, id)){
-            hasil=jdbcBookmarkRepository.deletebookmark(userID, id);
-      }else{
-     
-           hasil=jdbcBookmarkRepository.addbookmark(userID, id);
-      }
-      return  "redirect:/recipe/"+id;
-     }
+    @PostMapping("/recipe/{id}/bookmark")
+    public String dobookmark(@PathVariable("id") Integer id, HttpSession session) {
+        Integer userID = (Integer) session.getAttribute("userID");
 
-       @PostMapping("/recipe/{id}/vote")
-     public String dovote(@PathVariable("id") Integer id,@RequestParam("type") String type,HttpSession session){
-      Integer userID=(Integer)session.getAttribute("userID");
+        if (userID == null) {
+            return "redirect:/login";
+        }
+        Integer hasil = 0; // menyimpan baris yg berubah
+        if (jdbcBookmarkRepository.isbookmark(userID, id)) {
+            hasil = jdbcBookmarkRepository.deletebookmark(userID, id);
+        } else {
 
-     jdbcVoteRepository.saveorupdate(userID, id, type);
-      return  "redirect:/recipe/"+id;
-     }
+            hasil = jdbcBookmarkRepository.addbookmark(userID, id);
+        }
+        return "redirect:/recipe/" + id;
+    }
+
+    @PostMapping("/recipe/{id}/vote")
+    public String dovote(@PathVariable("id") Integer id, @RequestParam("type") String type, HttpSession session) {
+        Integer userID = (Integer) session.getAttribute("userID");
+
+        jdbcVoteRepository.saveorupdate(userID, id, type);
+        return "redirect:/recipe/" + id;
+    }
 
     @GetMapping("/addrecipe")
     public String showtambahresep(Model model) {
-            model.addAttribute("categories", jdbcCategoryrepository.findALLcatgeories());
+        model.addAttribute("categories", jdbcCategoryrepository.findALLcatgeories());
         return "tambah_resep";
     }
 
-    //untuk menambah resep baru (html tambah-resep)
+    // untuk menambah resep baru (html tambah-resep)
     @PostMapping("/addrecipe/add")
-    public String addnewrecipe(@RequestParam("image") String pathurl, @RequestParam("title") String title,
+    public String addnewrecipe(@RequestParam("image") MultipartFile file, @RequestParam("title") String title,
             @RequestParam(value = "description") String description,
             @RequestParam("ingredients") List<String> ingredient,
             @RequestParam("cookTime") String lamamemasak,
             @RequestParam("steps") List<String> step,
-            @RequestParam(name = "categories",required = false) List<Integer>categoryID,
-             HttpSession session) {
+            @RequestParam(name = "categories", required = false) List<Integer> categoryID,
+            HttpSession session) throws IOException {
 
         List<String> stepBersih = new ArrayList<>();
         for (String item : step) {
@@ -147,20 +154,30 @@ public class RecipeController {
         if (usernameloggedin == null) {
             return "redirect:/login";
         }
-       
+
         Integer loggedinID = (Integer) session.getAttribute("userID");
 
-       Integer recipeid= jdbcRecipeContentRepository.save(new Recipe(null, title, pathurl, description, gabunganbahan, gabunganstep,
-                lamamemasak, loggedinID, usernameloggedin));
+        Path folder =Path.of( "src/main/resources/static/uploads");
+        String pathurl= "/assets/default-recipe.jpg";
+        Files.createDirectories(folder);
+        if (!file.isEmpty()) {
+            // Di dalam proses upload:
+            String namaFile = UUID.randomUUID().toString() + ".jpg";// biar tidak bentrok nama file
+            Path tujuan = folder.resolve(namaFile);  // menggabungkan path dengan namafiles
+            Files.copy(file.getInputStream(), tujuan); // pemrosesan transfer file biner ke folder
+            pathurl = "/uploads/" + namaFile;
+        }
+        Integer recipeid = jdbcRecipeContentRepository
+                .save(new Recipe(null, title, pathurl, description, gabunganbahan, gabunganstep,
+                        lamamemasak, loggedinID, usernameloggedin));
 
-                if(categoryID!=null){
-                    for(Integer selectedcategoryid: categoryID){
-             Integer category= jdbcCategoryrepository.addCategoryToRecipe(recipeid,selectedcategoryid);
-                    }
-                }
+        if (categoryID != null) {
+            for (Integer selectedcategoryid : categoryID) {
+                Integer category = jdbcCategoryrepository.addCategoryToRecipe(recipeid, selectedcategoryid);
+            }
+        }
 
-                return "redirect:/recipe/"+recipeid;
+        return "redirect:/recipe/" + recipeid;
     }
 
-   
 }
