@@ -112,6 +112,9 @@ public class RecipeController {
     public String dovote(@PathVariable("id") Integer id, @RequestParam("type") String type, HttpSession session) {
         Integer userID = (Integer) session.getAttribute("userID");
 
+        if(userID==null){
+            return  "redirect:/login";
+        }
         jdbcVoteRepository.saveorupdate(userID, id, type);
         return "redirect:/recipe/" + id;
     }
