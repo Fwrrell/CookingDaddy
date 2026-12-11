@@ -23,6 +23,7 @@ main {
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
+  padding-right: 8px;
 }
 
 .content::-webkit-scrollbar,
