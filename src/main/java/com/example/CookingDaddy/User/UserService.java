@@ -17,12 +17,12 @@ public class UserService {
 	private PasswordEncoder passwordEncoder;
 
 	public User register(RegistrationForm form) throws Exception {
-		User user = new User(
-				form.getUsername(),
-				form.getEmail(),
-				form.getFullName(),
-				passwordEncoder.encode(form.getPassword()),
-				Role.user);
+		User user = new User();
+		user.setUsername(form.getUsername());
+		user.setEmail(form.getEmail());
+		user.setFullname(form.getFullName());
+		user.setPassword(passwordEncoder.encode(form.getPassword()));
+		user.setRole(Role.user);
 
 		if (userRepository.findByUsernameOrEmail(user.getUsername()).isPresent()) {
 			throw new DuplicateUsernameException(user.getUsername());
