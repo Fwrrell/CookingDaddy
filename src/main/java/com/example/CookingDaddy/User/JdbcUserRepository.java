@@ -48,5 +48,18 @@ public class JdbcUserRepository implements UserRepository {
             resultSet.getInt("id")
         );
     }
+    public Integer updateProfile(int userID, String fullname, String username,
+                         String email, String location, String bio){
+        String sql="""
+                UPDATE USERS
+                SET Fullname= ?,
+                Username= ?,
+                Email= ?,
+                Location= ?,
+                Bio= ?
+                WHERE ID= ?
+                """;
+                return  jdbcTemplate.update(sql,fullname,username,email,location,bio,userID);
+    }
 
 }

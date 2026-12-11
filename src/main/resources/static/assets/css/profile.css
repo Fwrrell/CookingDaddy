@@ -129,7 +129,7 @@ main {
   cursor: pointer;
 }
 
-.favorite-category:nth-child(-n + 3) {
+.favorite-category-highlight {
   background: var(--accent-dark);
   color: white;
 }

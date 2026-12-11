@@ -24,6 +24,7 @@ import com.example.CookingDaddy.ReviewsandReplies.JdbcReviewRepliesRepository;
 import jakarta.servlet.http.HttpSession;
 
 import org.springframework.web.bind.annotation.GetMapping;
+// TODO Image hanya baru bisa .jpg
 
 @Controller
 public class RecipeController {
@@ -49,7 +50,7 @@ public class RecipeController {
         VoteType vote = null;
         Integer userID = (Integer) session.getAttribute("userID");
         Recipe recipe = jdbcRecipeContentRepository.findbyID(id).orElseThrow();
-        if (userID == null) {
+        if (loggedinuser == null) {
             return "redirect:/login";
         }
 
