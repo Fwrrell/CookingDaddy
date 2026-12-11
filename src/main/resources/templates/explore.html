@@ -76,46 +76,10 @@
             </div>
 
             <div id="category-list" class="category-list gap-1">
-              <label class="category-item">
-                <input type="checkbox" name="category" value="vegetarian" />
+              <label class="category-item" th:each="category : ${categories}">
+                <input type="checkbox" name="category" th:value="*{category.name}" />
                 <span class="checkbox-box"></span>
-                <span class="category-name">Vegetarian</span>
-              </label>
-
-              <label class="category-item">
-                <input type="checkbox" name="category" value="pedas" />
-                <span class="checkbox-box"></span>
-                <span class="category-name">Pedas</span>
-              </label>
-
-              <label class="category-item">
-                <input type="checkbox" name="category" value="breakfast" />
-                <span class="checkbox-box"></span>
-                <span class="category-name">Breakfast</span>
-              </label>
-
-              <label class="category-item">
-                <input type="checkbox" name="category" value="lunch" />
-                <span class="checkbox-box"></span>
-                <span class="category-name">Lunch</span>
-              </label>
-
-              <label class="category-item">
-                <input type="checkbox" name="category" value="dinner" />
-                <span class="checkbox-box"></span>
-                <span class="category-name">Dinner</span>
-              </label>
-
-              <label class="category-item">
-                <input type="checkbox" name="category" value="dessert" />
-                <span class="checkbox-box"></span>
-                <span class="category-name">Dessert</span>
-              </label>
-
-              <label class="category-item">
-                <input type="checkbox" name="category" value="high-protein" />
-                <span class="checkbox-box"></span>
-                <span class="category-name">High Protein</span>
+                <span class="category-name" th:text="*{category.name}"></span>
               </label>
             </div>
           </div>
@@ -213,7 +177,40 @@
                 </div>
 
                 <div class="frame-content">
-                  <ul class="recipe-grid"></ul>
+                  <ul class="recipe-grid">
+                    <li class="card" th:each="recipe : ${recipes}">
+                      <div class="wrapper-img"></div>
+                      <div class="recipe-information">
+                        <div class="text-base title" th:text="*{recipe.title}"></div>
+                        <div class="text-xs description" th:text="*{recipe.description}"></div>
+                      </div>
+                      <div class="badge-container">
+                        <div class="badge-item" th:each="category : *{recipe.categories}" th:text="*{category.name}"></div>
+                        <div class="badge-item" th:text="*{recipe.durationString()}">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock preview-icon">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 6v6l4 2" />
+                          </svg>
+                        </div>
+                      </div>
+                      <div class="vote-container">
+                        <button type="button" class="vote-item">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" />
+                            <path d="M7 10v12" />
+                          </svg>
+                          <span class="vote-value" th:text="*{recipe.upvotes}"></span>
+                        </button>
+                        <button type="button" class="vote-item">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z" />
+                            <path d="M17 14V2" />
+                          </svg>
+                          <span class="vote-value" th:text="*{recipe.downvotes}"></span>
+                        </button>
+                      </div>
+                    </li>
+                  </ul>
 
                   <div id="empty-state" class="empty-state" hidden>
                     <p class="text-sm font-semibold">No recipes found</p>
