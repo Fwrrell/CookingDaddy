@@ -18,4 +18,10 @@
 			eyeOffSVG.classList.add("hidden");
 		}
 	});
+
+	// const modalCloseBtn = document.getElementsByClassName("btn-close")[0];
+	// const modalEl = document.getElementsByClassName("modal-wrapper")[0];
+	// modalCloseBtn.addEventListener("click", () => {
+	// 	modalEl.classList.add("hidden");
+	// });
 })();
