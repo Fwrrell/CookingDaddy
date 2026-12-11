@@ -239,13 +239,17 @@ ul {
 
 .recipe-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(3, 290px);
+  grid-auto-rows: 250px;
   gap: 20px;
   padding: 4px 4px 10px;
+  justify-content: start;
 }
 
 .recipe-grid .card {
-  width: 100%;
+  width: 290px;
+  min-width: 290px;
+  max-width: 290;
 }
 
 .badge-container {
