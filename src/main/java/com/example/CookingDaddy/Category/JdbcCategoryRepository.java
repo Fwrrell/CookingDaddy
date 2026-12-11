@@ -2,75 +2,80 @@ package com.example.CookingDaddy.Category;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.Duration;
 import java.util.List;
 
+import org.postgresql.util.PGInterval;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import com.example.CookingDaddy.Recipe.Recipe;
 
-@Repository 
-public class JdbcCategoryRepository {
-    @Autowired 
-    private  JdbcTemplate jdbcTemplate;
-    Category maprowtocategory(ResultSet resultSet, int rowNum) throws SQLException{
-       return  new Category(
-        resultSet.getInt("id"),
-        resultSet.getString("name")
-       );
-    }
+@Repository
+public class JdbcCategoryRepository implements CategoryRepository {
+	@Autowired
+	private JdbcTemplate jdbcTemplate;
 
-       private Recipe mapRowToRecipe(ResultSet resultSet, int rowNum) throws SQLException {
+	// tampilkan semua kategori
+	public List<Category> findAll() {
+		String sql = "SELECT ID, Name FROM Categories ORDER BY Name ASC";
+		return jdbcTemplate.query(sql, this::mapRowToCategory);
+	}
 
-        return new Recipe(
-                resultSet.getInt("ID"),
-                resultSet.getString("title"),
-                resultSet.getString("imagepath"),
-                resultSet.getString("Description"),
-                resultSet.getString("Ingredients"),
-                resultSet.getString("Instructions"),
-                resultSet.getString("duration"),
-                resultSet.getInt("UserID"),
-                resultSet.getString("authorname")
-            );
-    }
+	// mengsave ke category saat (save resep baru)
+	public int addCategoryToRecipe(int recipeId, int categoryId) {
+		String sql = """
+				INSERT INTO RecipeCategories (RecipeID,CategoryID)
+				VALUES (?, ?)
+				""";
+		return jdbcTemplate.update(sql, recipeId, categoryId);
+	}
 
+	// filter resep by category (saat user klik kategori)
+	public List<Recipe> findRecipesByCategoryId(int categoryId) {
+		String sql = """
+				SELECT r*, u.Username as authorname
+				FROM Recipes r
+				JOIN RecipeCategories rc ON r.ID = rc.RecipeID
+				JOIN Users u ON u.ID=r.UserID
+				WHERE rc.CategoryID = ?
+				""";
+		return jdbcTemplate.query(sql, this::mapRowToRecipe, categoryId);
+	}
 
-    //tampilkan semua kategori
-    public List<Category> findALLcatgeories(){
-        String sql = "SELECT ID, Name FROM Categories ORDER BY Name ASC";
-        return  jdbcTemplate.query(sql, this::maprowtocategory);
-    }
-    //mengsave ke category saat (save resep baru)
-    public int addCategoryToRecipe(int recipeId, int categoryId) {
-    String sql = """
-            INSERT INTO RecipeCategories (RecipeID,CategoryID)
-            VALUES (?, ?)
-            """;
-    return jdbcTemplate.update(sql, recipeId, categoryId);
-}
+	// menampilkan satu resep punya berapa kategori
+	public List<Category> findCategoriesByRecipeId(int recipeId) {
+		String sql = """
+				SELECT c.ID, c.Name
+				FROM Categories c
+				JOIN RecipeCategories rc ON c.ID = rc.CategoryID
+				WHERE rc.RecipeID = ?
+				""";
+		return jdbcTemplate.query(sql, this::mapRowToCategory, recipeId);
+	}
 
-    //filter resep by category (saat user klik kategori)
-    public List<Recipe> findRecipesByCategoryId(int categoryId) {
-    String sql = """
-            SELECT r*, u.Username as authorname
-            FROM Recipes r
-            JOIN RecipeCategories rc ON r.ID = rc.RecipeID
-            JOIN Users u ON u.ID=r.UserID
-            WHERE rc.CategoryID = ?
-            """;
-    return jdbcTemplate.query(sql, this::mapRowToRecipe, categoryId);
-    }
+	private Category mapRowToCategory(ResultSet resultSet, int rowNum) throws SQLException {
+		return new Category(resultSet.getInt("id"), resultSet.getString("name"));
+	}
 
-    //menampilkan satu resep punya berapa kategori
-    public List<Category> findCategoriesByRecipeId(int recipeId) {
-    String sql = """
-            SELECT c.ID, c.Name
-            FROM Categories c
-            JOIN RecipeCategories rc ON c.ID = rc.CategoryID
-            WHERE rc.RecipeID = ?
-            """;
-          return   jdbcTemplate.query(sql, this::maprowtocategory,recipeId);
-    }
+	private Recipe mapRowToRecipe(ResultSet resultSet, int rowNum) throws SQLException {
+		PGInterval interval = resultSet.getObject("duration", PGInterval.class);
+
+		Duration duration = Duration.ofHours(interval.getHours())
+				.plusMinutes(interval.getMinutes());
+
+		Recipe recipe = new Recipe();
+		recipe.setID(resultSet.getInt("ID"));
+		recipe.setTitle(resultSet.getString("title"));
+		recipe.setImagepath(resultSet.getString("imagepath"));
+		recipe.setDescription(resultSet.getString("description"));
+		recipe.setIngredients(resultSet.getString("ingredients"));
+		recipe.setInstruction(resultSet.getString("instructions"));
+		recipe.setDuration(duration);
+		recipe.setUserID(resultSet.getInt("userid"));
+		recipe.setUsername(resultSet.getString("authorname"));
+
+		return recipe;
+	}
 }
