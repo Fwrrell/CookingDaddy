@@ -1,13 +1,14 @@
-body{
+body {
     margin: 0;
+    background-color: white;
 }
 
-#container{
+#container {
     display: flex;
     height: 100vh;
 }
 
-#sidebar{
+#sidebar {
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
@@ -16,7 +17,7 @@ body{
     background-color: #f5f5f5;
 }
 
-#header{
+#header {
     display: flex;
     align-items: center;
     box-sizing: border-box;
@@ -24,20 +25,20 @@ body{
     height: 10%;
 }
 
-.title{
+.title {
     display: flex;
     padding-left: 16px;
     gap: 16px;
     font-size: x-large;
 }
 
-.wrapper-content{
+.wrapper-content {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
-.menu-item{
+.menu-item {
     display: flex;
     text-decoration: none;
     color: black;
@@ -52,14 +53,14 @@ body{
 }
 
 
-#main{
+#main {
     display: flex;
     flex-direction: column;
     align-items: center;
     flex: 1;
 }
 
-.header-bar{
+.header-bar {
     display: flex;
     align-items: center;
     justify-content: flex-end;
@@ -71,60 +72,60 @@ body{
     margin-bottom: 5vh;
 }
 
-.profile-area{
+.profile-area {
     display: flex;
     align-items: center;
     gap: 16px;
 }
 
-.profile_detail-wrapper{
+.profile_detail-wrapper {
     display: flex;
     flex-direction: column;
 }
 
-.username-text{
+.username-text {
     font-weight: bold;
     font-size: large;
 }
 
-.email-text{
+.email-text {
     color: grey;
 }
 
-.search-bar{
+.search-bar {
     display: flex;
     align-items: center;
     width: 80vw;
     margin-bottom: 16px;
 }
 
-.wrapper-text-user_details{
+.wrapper-text-user_details {
     font-size: x-large;
     width: 40%;
 }
 
-.wrapper-input_user{
+.wrapper-input_user {
     display: flex;
     justify-content: flex-end;
     gap: 16px;
     width: 60%;
 }
 
-.search{
+.search {
     padding-left: 16px;
     width: 40%;
     border-radius: 8px;
     border: 2px solid #ddd;
 }
 
-#btn-sort{
+#btn-sort {
     cursor: pointer;
     width: 8%;
     border-radius: 8px;
     border: 2px solid #ddd;
 }
 
-#btn-add_user{
+#btn-add_user {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -139,17 +140,38 @@ body{
     padding-bottom: 4px;
 }
 
-table{
+.message-notif {
+    display: flex;
+    justify-content: center;
+    font-size: large;
+    font-weight: bold;
+    width: 80vw;
+    margin-bottom: 16px;
+}
+
+.error-message {
+    color: red;
+}
+
+.success-message {
+    color: green;
+}
+
+.table-wrapper {
+    min-height: 70%;
+}
+
+table {
     width: 80vw;
     border-radius: 16px;
     border-spacing: 0;
 }
 
-thead{
+thead {
     background-color: #f5f5f5;
 }
 
-th{
+th {
     font-weight: normal;
     text-align: left;
     padding-left: 32px;
@@ -159,13 +181,103 @@ th{
     border-bottom: 2px solid #ddd;
 }
 
-tr :nth-child(4){
+.btn-delete_user {
+    box-sizing: border-box;
+    align-items: center;
+    background-color: white;
+    border: 2px solid #ddd;
+    padding: 4px;
+}
+
+tr :nth-child(4) {
     text-align: center;
     width: 15%;
 }
 
-tr :nth-child(5){
+tr :nth-child(5) {
     text-align: center;
     width: 10%;
 }
 
+.overlay{
+    position: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    opacity: 1;
+    visibility: hidden;
+}
+
+.overlay.active{
+    visibility: visible;
+}
+
+.popup-input {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    background-color: #ddd;
+    box-sizing: border-box;
+    left: 60%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    padding: 16px 32px;
+    width: 280px;
+    min-height: 425px;
+    border-radius: 16px;
+    gap: 8px;
+}
+
+.wrapper-title-input {
+    display: flex;
+    align-items: center;
+    gap: 55px;
+    margin-bottom: 16px;
+}
+
+.title-input {
+    font-size: large;
+    width: 75%;
+}
+
+.btn-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    width: 25%;
+}
+
+#close-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 4px;
+    border-radius: 8px;
+}
+
+.wrapper-input {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 8px;
+    gap: 4px;
+}
+
+.input-user {
+    border: 2px solid #ddd;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.wrapper-btn-submit {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 32px;
+}
+
+.btn-submit {
+    border-radius: 8px;
+    padding: 4px;
+}

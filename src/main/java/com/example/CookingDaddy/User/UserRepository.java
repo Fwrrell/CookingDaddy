@@ -1,8 +1,18 @@
 package com.example.CookingDaddy.User;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface UserRepository {
     void store(User user) throws Exception;
+
     Optional<User> findByUsernameOrEmail(String identifier);
+
+    List<User> getAllUsers();
+
+    void addNewUser(String username, String email, String fullname, String password, String role);
+
+    void deleteUser(String email);
+
+    int getIdUserByEmail(String email);
 } 

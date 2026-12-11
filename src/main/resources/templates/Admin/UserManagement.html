@@ -5,17 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="UserManagement.css">
+    <link rel="stylesheet" th:href="@{/assets/css/globals.css}">
+    <link rel="stylesheet" th:href="@{/assets/css/UserManagement.css}">
 
-     <!-- Font -->
+    <!-- Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-      rel="stylesheet"
-    />
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet" />
 
-    <title>Document</title>
+    <script th:src="@{/assets/js/UserManagement.js}" defer></script>
+
+    <title>User Management</title>
 </head>
 
 <body>
@@ -95,8 +97,12 @@
                     </button>
                 </div>
             </div>
+            <div class="message-notif">
+                <div th:if="${error}" th:text="${error}" class="error-message"></div>
+                <div th:if="${success}" th:text="${success}" class="success-message"></div>
+            </div>
             <div class="table-wrapper">
-                <table>
+                <table data-per-page="6">
                     <thead>
                         <tr>
                             <th>User Name</th>
@@ -107,110 +113,75 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <th>Mojo</th>
-                            <th>Mojo@gmail.com</th>
-                            <th>Mojokerto</th>
-                            <th>User</th>
+                        <tr th:each="user :${users}">
+                            <th th:text="${user.username}">username</th>
+                            <th th:text="${user.email}">email</th>
+                            <th th:text="${user.fullname}">fullname</th>
+                            <th th:text="${user.role}">user</th>
                             <th>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" class="lucide lucide-trash preview-icon">
-                                    <path d="M10 11v6" />
-                                    <path d="M14 11v6" />
-                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-                                    <path d="M3 6h18" />
-                                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                                </svg>
-                            </th>
-                        </tr>
-                        <tr>
-                            <th>Mojo</th>
-                            <th>Mojo@gmail.com</th>
-                            <th>Mojokerto</th>
-                            <th>User</th>
-                            <th>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" class="lucide lucide-trash preview-icon">
-                                    <path d="M10 11v6" />
-                                    <path d="M14 11v6" />
-                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-                                    <path d="M3 6h18" />
-                                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                                </svg>
-                            </th>
-                        </tr>
-                        <tr>
-                            <th>Mojo</th>
-                            <th>Mojo@gmail.com</th>
-                            <th>Mojokerto</th>
-                            <th>User</th>
-                            <th>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" class="lucide lucide-trash preview-icon">
-                                    <path d="M10 11v6" />
-                                    <path d="M14 11v6" />
-                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-                                    <path d="M3 6h18" />
-                                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                                </svg>
-                            </th>
-                        </tr>
-                        <tr>
-                            <th>Mojo</th>
-                            <th>Mojo@gmail.com</th>
-                            <th>Mojokerto</th>
-                            <th>User</th>
-                            <th>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" class="lucide lucide-trash preview-icon">
-                                    <path d="M10 11v6" />
-                                    <path d="M14 11v6" />
-                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-                                    <path d="M3 6h18" />
-                                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                                </svg>
-                            </th>
-                        </tr>
-                        <tr>
-                            <th>Mojo</th>
-                            <th>Mojo@gmail.com</th>
-                            <th>Mojokerto</th>
-                            <th>User</th>
-                            <th>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" class="lucide lucide-trash preview-icon">
-                                    <path d="M10 11v6" />
-                                    <path d="M14 11v6" />
-                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-                                    <path d="M3 6h18" />
-                                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                                </svg>
-                            </th>
-                        </tr>
-                        <tr>
-                            <th>Mojo</th>
-                            <th>Mojo@gmail.com</th>
-                            <th>Mojokerto</th>
-                            <th>User</th>
-                            <th>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" class="lucide lucide-trash preview-icon">
-                                    <path d="M10 11v6" />
-                                    <path d="M14 11v6" />
-                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-                                    <path d="M3 6h18" />
-                                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                                </svg>
+                                <form th:action="@{/admin/usermanagement/deleteuser/{email}(email=${user.email})}"
+                                    method="post">
+                                    <button type="submit" class="btn-delete_user" style="cursor: pointer;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-trash preview-icon">
+                                            <path d="M10 11v6" />
+                                            <path d="M14 11v6" />
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                                            <path d="M3 6h18" />
+                                            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                        </svg>
+                                    </button>
+                                </form>
                             </th>
                         </tr>
                     </tbody>
                 </table>
+            </div>
+            <div class="pagination">
+            </div>
+
+            <div class="overlay">
+                <div class="popup-input">
+                    <div class="wrapper-title-input">
+                        <span class="title-input">Tambah User</span>
+                        <div class="btn-wrapper">
+                            <button id="close-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-x preview-icon">
+                                    <path d="M18 6 6 18" />
+                                    <path d="m6 6 12 12" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <form th:action="@{/admin/usermanagement/adduser}" method="post">
+                        <div class="wrapper-input">
+                            <label for="username">User Name</label>
+                            <input name="username" type="text" class="input-user" placeholder="Masukkan User Name" minlength="3" maxlength="30" required>
+                        </div>
+                        <div class="wrapper-input">
+                            <label for="email">Email</label>
+                            <input name="email" type="text" class="input-user" placeholder="example@gmail.com" minlength="3" maxlength="30" required >
+                        </div>
+                        <div class="wrapper-input">
+                            <label for="fullname">Full Name</label>
+                            <input name="fullname" type="text" class="input-user" placeholder="Masukkan Full Name" minlength="3" maxlength="30" required>
+                        </div>
+                        <div class="wrapper-input">
+                            <label for="role">Role</label>
+                            <select name="role" class="input-user" required>
+                                <option value="user">user</option>
+                                <option value="admin">admin</option>
+                            </select>
+                        </div>
+                        <div class="wrapper-btn-submit">
+                            <button class="btn-submit">Tambahkan</button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
