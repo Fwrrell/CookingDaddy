@@ -8,6 +8,18 @@
   overflow: hidden;
 }
 
+.header-sidebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  color: var(--text-muted);
+  font-size: 16px;
+  font-weight: 500;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
 .search {
   background-color: var(--bg-subtle);
   border-radius: 14px;
@@ -56,7 +68,9 @@
   font-weight: 500;
   color: var(--text-muted);
   cursor: pointer;
-  transition: color var(--transition-fast), background-color var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 .reset-btn:hover {
@@ -83,7 +97,9 @@
   color: var(--text-secondary);
   cursor: pointer;
   user-select: none;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .category-item:hover {
@@ -110,7 +126,9 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .category-item:has(input:checked) {
@@ -132,4 +150,51 @@
 
 .category-item:has(input:checked) .checkbox-box svg {
   opacity: 1;
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.menu-item:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.menu-item.active {
+  background-color: var(--accent-yellow);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.menu-item svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.menu-count {
+  margin-left: auto;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  background-color: var(--border-color);
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 600;
 }
