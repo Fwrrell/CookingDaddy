@@ -134,6 +134,7 @@ public class UserController {
 		}
 
 		session.setAttribute("username", user.get().getUsername());
+		session.setAttribute("userID", user.get().getId());
 		return "redirect:/explore";
 	}
 }
