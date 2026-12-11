@@ -14,10 +14,12 @@ CREATE TYPE vote AS ENUM ('upvote', 'downvote');
 
 CREATE TABLE Users (
 	ID SERIAL PRIMARY KEY,
-	Username varchar(20) NOT NULL UNIQUE,
-	Email varchar(30) NOT NULL UNIQUE,
-	Fullname varchar(40) NOT NULL,
-	Password varchar(255) NOT NULL,
+	Username VARCHAR(24) NOT NULL UNIQUE,
+	Email VARCHAR(64) NOT NULL UNIQUE,
+	Fullname VARCHAR(72) NOT NULL,
+	Password VARCHAR(60) NOT NULL,
+	Location VARCHAR(255) NULL,
+	Bio TEXT  NULL,
 	Role role NOT NULL
 );
 
@@ -82,7 +84,7 @@ VALUES ('admin', 'admin@gmail.com', 'Admin01', '$2a$12$6P0DDBDgA3S/JOaEXaDE3eY6y
 
 --dummy data categories
 INSERT INTO Categories (Name)
-VALUES 
+VALUES
     ('Makanan Utama'),
     ('Camilan'),
     ('Masakan Nusantara'),
@@ -93,7 +95,7 @@ VALUES
 
 --dummy data recipes
 INSERT INTO Recipes (Title, ImagePath, Description, Ingredients, Instructions,Duration,UserID)
-VALUES 
+VALUES
     (
         'Nasi Goreng Kampung Spesial',
         '{PATH}',
@@ -215,9 +217,9 @@ VALUES
     (4, 5);
 
 INSERT INTO Reviews (UserID, RecipeID, Comment)
-VALUES 
+VALUES
 	--nasgor
-    (4, 1, 'Resepnya gampang banget diikuti! Takaran terasinya pas, rasanya persis kayak nasi goreng abang-abang.'), 
+    (4, 1, 'Resepnya gampang banget diikuti! Takaran terasinya pas, rasanya persis kayak nasi goreng abang-abang.'),
 	--nasgor
 	(3, 1, 'Sudah coba recook buat sarapan pagi ini, keluarga di rumah suka semua. Terima kasih resepnya!'),
     --ayam madu
@@ -252,7 +254,7 @@ VALUES
 
 
 INSERT INTO Votes (UserID, RecipeID, Vote)
-VALUES 
+VALUES
     -- Resep 1 (Nasi Goreng Kampung Spesial)
 	(2,1,'upvote'),
     (3, 1, 'upvote'),

@@ -160,9 +160,12 @@
 body {
   margin: 0;
   font-family: "Poppins", sans-serif;
-  background-color: var(--bg-page);
+  background-color: #e7e7e9;
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
+  padding: var(--page-padding);
+  height: 100vh;
+  overflow: hidden;
 }
 
 button,
@@ -301,9 +304,57 @@ input {
 }
 
 .error {
-	color: var(--badge-red-text);
+  color: var(--badge-red-text);
 }
 
 .hidden {
-	display: none;
+  display: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  transition: background-color var(--transition-fast);
+}
+
+.btn-outline {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-outline:hover {
+  background-color: var(--bg-subtle);
+}
+
+.btn-primary {
+  background-color: var(--accent-yellow);
+  color: var(--text-primary);
+  border: 1px solid transparent;
+}
+
+.btn-primary:hover {
+  filter: brightness(0.96);
+}
+
+.btn-neutral {
+  background-color: var(--border-color);
+  color: var(--text-primary);
+  border: 1px solid transparent;
+}
+
+.btn-neutral:hover {
+  filter: brightness(0.96);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+}
+
+.btn-ghost:hover {
+  color: var(--badge-red-text);
 }
