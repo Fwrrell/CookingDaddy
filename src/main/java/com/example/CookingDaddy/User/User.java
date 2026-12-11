@@ -26,4 +26,6 @@ public class User {
 
 	@NotNull
     private Role role;
+
+	private  Integer id;
 }

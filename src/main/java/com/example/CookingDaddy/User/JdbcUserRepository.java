@@ -44,7 +44,8 @@ public class JdbcUserRepository implements UserRepository {
             resultSet.getString("email"),
             resultSet.getString("fullname"),
             resultSet.getString("password"),
-			Role.valueOf(resultSet.getString("role"))
+			Role.valueOf(resultSet.getString("role")),
+            resultSet.getInt("id")
         );
     }
 

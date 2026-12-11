@@ -1,3 +1,10 @@
+body {
+  background-color: #e7e7e9;
+  padding: var(--page-padding);
+  height: 100vh;
+  overflow: hidden;
+}
+
 main {
   display: grid;
   grid-template-columns: 250px minmax(0, 1fr);
@@ -16,11 +23,12 @@ main {
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
+  padding-right: 8px;
 }
 
 .content::-webkit-scrollbar,
 .recipe-list::-webkit-scrollbar,
-.dropdown-list::-webkit-scrollbar {
+.category-list::-webkit-scrollbar {
   display: block;
   width: 6px;
   height: 6px;
@@ -28,26 +36,21 @@ main {
 
 .content::-webkit-scrollbar-track,
 .recipe-list::-webkit-scrollbar-track,
-.dropdown-list::-webkit-scrollbar-track {
+.category-list::-webkit-scrollbar-track {
   background: transparent;
 }
 
 .content::-webkit-scrollbar-thumb,
 .recipe-list::-webkit-scrollbar-thumb,
-.dropdown-list::-webkit-scrollbar-thumb {
+.category-list::-webkit-scrollbar-thumb {
   background-color: #d1d5db;
   border-radius: 999px;
 }
 
 .content::-webkit-scrollbar-thumb:hover,
 .recipe-list::-webkit-scrollbar-thumb:hover,
-.dropdown-list::-webkit-scrollbar-thumb:hover {
+.category-list::-webkit-scrollbar-thumb:hover {
   background-color: #9ca3af;
-}
-
-.content::-webkit-scrollbar-corner,
-.recipe-list::-webkit-scrollbar-corner {
-  background: transparent;
 }
 
 .header-content {
@@ -69,13 +72,18 @@ main {
 
 .recipe-tracker {
   grid-column: span 4 / span 4;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .box {
-  background-color: var(--text-muted);
+  background-color: var(--bg-surface);
   border-radius: 16px;
-  height: 125px;
+  height: 130px;
   width: 100%;
+  border: none;
 }
 
 .label-content {
@@ -214,4 +222,105 @@ ul {
 
 .vote-container .vote-item:nth-child(2).active {
   color: red;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.section-header {
+  padding-top: 24px;
+}
+
+.section-header .label-content {
+  margin: 0;
+  padding-top: 0;
+}
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  padding: 4px 4px 10px;
+}
+
+.recipe-grid .card {
+  width: 100%;
+}
+
+.badge-container {
+  flex-wrap: wrap;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.empty-state p {
+  margin: 0;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.page-btn {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.page-btn:hover:not(:disabled):not(.active) {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.page-btn.active {
+  background-color: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.content-banner {
+  display: flex;
+  justify-content: end;
+  padding: 16px;
+}
+
+.create-btn {
+  background-color: var(--bg-page);
+  width: auto;
+  height: 2.5em;
+  border-radius: var(--radius-lg);
+  padding: 2px 12px;
+  border: none;
 }
