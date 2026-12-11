@@ -1,24 +1,12 @@
-body {
-    height: 100vh;
-    height: 100dvh;
-    overflow: hidden;
-}
-
 .add-recipe-layout {
-    display: grid;
-    grid-template-columns: 250px minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr);
-    gap: 24px;
-    height: 100%;
+    margin-top: 10px;
+    margin-left: 10px;
 }
 
 .add-recipe-form {
     display: flex;
     flex-direction: column;
     gap: 32px;
-    min-width: 0;
-    min-height: 0;
-    overflow-y: auto;
     padding-bottom: 16px;
 }
 
@@ -42,6 +30,7 @@ body {
     align-items: center;
     text-align: center;
     padding: 16px;
+    overflow: hidden;
 }
 
 
@@ -52,8 +41,8 @@ body {
 }
 
 
-form input[type="text"],
-form textarea {
+.add-recipe-form input[type="text"],
+.add-recipe-form textarea {
     width: 100%;
     padding: 10px 12px;
     background-color: #f4f2ee;
@@ -76,6 +65,15 @@ form textarea {
 }
 
 
+.ingredient-item{
+   
+    gap: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
 .langkah-container,
 .steps-list {
     display: flex;
@@ -95,7 +93,8 @@ form textarea {
 
 .step-item {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
+    justify-content: centers;
     gap: 10px;
 }
 
@@ -120,7 +119,7 @@ form textarea {
     margin-top: 6px;
 }
 
-button[type="button"] {
+.add-recipe-form button[type="button"] {
     background: none;
     border: none;
     font-weight: bold;
@@ -129,7 +128,7 @@ button[type="button"] {
     padding: 8px 16px;
 }
 
-button[type="submit"] {
+.add-recipe-form button[type="submit"] {
     align-self: flex-end;
     background-color: blue;
     color: white;
@@ -142,4 +141,11 @@ button[type="submit"] {
 
 .category-section{
     margin-bottom: 10px;
+}
+
+body {
+  height: auto;
+  min-height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
 }

@@ -11,7 +11,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public class JdbcRecipeContentRepository {
+public class JdbcRecipeContentRepository implements  RecipeContentRepo {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
@@ -31,7 +31,7 @@ public class JdbcRecipeContentRepository {
     }
 
     // HALAMAN DETAIL RESEP
-    Optional<Recipe> findbyID(int id) {
+    public Optional<Recipe> findbyID(int id) {
         String sql = """
                    SELECT r.*, u.Username AS AuthorName
                 FROM Recipes r
@@ -40,6 +40,15 @@ public class JdbcRecipeContentRepository {
                     """;
         List<Recipe> simpan = jdbcTemplate.query(sql, this::mapRowToRecipe, id);
         return simpan.isEmpty() ? Optional.empty() : Optional.of(simpan.get(0));
+    }
+
+  public  Integer count(int userID){
+        String sql="""
+                SELECT COUNT(*)
+                FROM Recipes 
+                WHERE UserID=?
+                """;
+                return  jdbcTemplate.queryForObject(sql, Integer.class,userID);
     }
 
     // SAVE NEW RESEP

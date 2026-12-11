@@ -1,517 +1,363 @@
 <!doctype html>
 <html xmlns:th="http://www.thymeleaf.org">
-  <head>
-    <meta charset="UTF-8" />
-    <title>CookingDaddy - Explore</title>
+<!-- TODO fixing comment /replies mau gimana -->
+<head>
+  <meta charset="UTF-8" />
+  <title>CookingDaddy - Explore</title>
 
-    <!-- CSS Styling -->
-    <link rel="stylesheet" th:href="@{/assets/css/globals.css}" />
-    <link rel="stylesheet" th:href="@{/assets/css/navbar.css}" />
-    <link rel="stylesheet" th:href="@{/assets/css/sidebar.css}" />
-    <link rel="stylesheet" th:href="@{/assets/css/Recipe_content.css}" />
+  <!-- CSS Styling -->
+  <link rel="stylesheet" th:href="@{/assets/css/globals.css}" />
+  <link rel="stylesheet" th:href="@{/assets/css/navbar.css}" />
+  <link rel="stylesheet" th:href="@{/assets/css/sidebar.css}" />
+  <link rel="stylesheet" th:href="@{/assets/css/Recipe_content.css}" />
 
-    <!-- Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-      rel="stylesheet"
-    />
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet" />
 
-    <!-- JS Script -->
-    <script th:src="@{/assets/js/navbar.js}" defer></script>
-  </head>
-  <body>
-    <div class="container">
-      <!-- Header Section -->
-      <app-navbar active="Recipe"></app-navbar>
+  <!-- JS Script -->
+  <script th:src="@{/assets/js/navbar.js}" defer></script>
+    <script th:src="@{/assets/js/recipe-content.js}" defer></script>
+</head>
 
-      <!-- Main Section-->
-      <main class="gap-6">
-        <!-- Content Section -->
-        <div class="wrapper">
-          <div class="content flex-col">
-            <div class="recipe-container">
-              <!-- Kolom kiri gambar -->
-              <div class="recipe-header">
-                <div class="recipe-image">
-                  <!-- TODO thymeleaf img src nanti kalau udh ada gambarnya aj -->
-                  <img 
-                        
-                    src="https://ak-d.tripcdn.com/images/1mi6e224x94sgt1kjCF8B_Q90.jpg"
-                  />
-                </div>
+<body>
+  <div class="container">
+    <!-- Header Section -->
+    <app-navbar active="Recipe"></app-navbar>
+
+    <!-- Main Section-->
+    <main class="gap-6">
+      <!-- Content Section -->
+      <div class="wrapper">
+        <div class="content flex-col">
+          <div class="recipe-container">
+            <!-- Kolom kiri gambar -->
+            <div class="recipe-header">
+              <div class="recipe-image">
+                <img th:src="${recipe.imagepath}" />
               </div>
+            </div>
 
-              <!-- Kolom kanan: title, kategori , author, description -->
-              <div class="recipe-info">
-                <div class="title-row">
-                  <h2 th:text="${recipe.title}">Nasi Goreng Kampung Spesial</h2>
-                  <div class="recipe-actions">
-                    <form class="recipe-actions" method="post" th:action="@{/recipe/{id}/vote(id=${recipe.getID()})}">
-                    <button type="submit" name="type" value="upvote" aria-label="Upvote" th:classappend="${upvoted} ? 'is-active' : ''">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        class="lucide lucide-thumbs-up preview-icon"
-                      >
+            <!-- Kolom kanan: title, kategori , author, description -->
+            <div class="recipe-info">
+              <div class="title-row">
+                <h2 th:text="${recipe.title}">Nasi Goreng Kampung Spesial</h2>
+                <div class="recipe-actions">
+                  <form class="recipe-actions" method="post" th:action="@{/recipe/{id}/vote(id=${recipe.getID()})}">
+                    <button type="submit" name="type" value="upvote" aria-label="Upvote"
+                      th:classappend="${upvoted} ? 'is-active' : ''">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-thumbs-up preview-icon">
                         <path
-                          d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"
-                        />
+                          d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" />
                         <path d="M7 10v12" />
                       </svg>
                     </button>
-    
-          
-                    <button type="submit" name="type" value="downvote" aria-label="Downvote"  th:classappend="${downvoted} ? 'is-active' : ''">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        class="lucide lucide-thumbs-down preview-icon"
-                      >
+
+
+                    <button type="submit" name="type" value="downvote" aria-label="Downvote"
+                      th:classappend="${downvoted} ? 'is-active' : ''">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-thumbs-down preview-icon">
                         <path
-                          d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"
-                        />
+                          d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z" />
                         <path d="M17 14V2" />
                       </svg>
                     </button>
-                   </form>
-                    <form method="post"   th:action="@{/recipe/{id}/bookmark(id=${recipe.getID()})}">
-                    <button type="submit" aria-label="Bookmark"  th:classappend="${bookmarked} ? 'is-active' : ''">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        class="lucide lucide-bookmark preview-icon"
-                      >
+                  </form>
+                  <form method="post" th:action="@{/recipe/{id}/bookmark(id=${recipe.getID()})}">
+                    <button type="submit" aria-label="Bookmark" th:classappend="${bookmarked} ? 'is-active' : ''">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-bookmark preview-icon">
                         <path
-                          d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"
-                        />
+                          d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
                       </svg>
                     </button>
-                    </form>
-                  </div>
+                  </form>
                 </div>
-
-                <div class="justify-between items-center">
-                  <div class="categories text-secondary font-semibold gap-2" >
-                    <span class="badge" th:each="category : ${category}" th:text="${category.name}">Cat 1</span>
-                  
-                    <span class="badge items-center gap-1">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        class="lucide lucide-clock preview-icon"
-                      >
-                        <circle cx="12" cy="12" r="10" />
-                        <path d="M12 6v6l4 2" />
-                      </svg>
-                      <span th:text="${recipe.Duration}"></span>
-                    </span>
-                  </div>
-                  <div class="items-center gap-1">
-                    <div class="user-avatar"></div>
-                    <div class="font-base text-sm" th:text="${recipe.authorname}">@Fwrrell</div>
-                  </div>
-                </div>
-
-                <section class="description gap-1">
-                  <h2 class="text-primary">Deskripsi:</h2>
-                  <!-- TODO: belum handle kalo lebih dari 3 baris, kalo lebih dari 3 baris tambahin 'read more...' diakhir kata -->
-                  <p class="text-secondary text-sm" th:text="${recipe.description}">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                    Vitae exercitationem quae voluptates hic sunt sit libero
-                    eaque nisi eos minima.
-                  </p>
-                </section>
               </div>
-            </div>
 
-            <div class="recipe-body">
-              <!-- left side -->
-              <aside class="recipe-ingredients">
-                <div class="section-header">
-                  <h2>Bahan-Bahan</h2>
-                  <span class="badge" th:text="|${ingredients.size()} items|">8 items</span>
+              <div class="justify-between items-center">
+                <div class="categories text-secondary font-semibold gap-2">
+                  <span class="badge" th:each="category : ${category}" th:text="${category.name}">Cat 1</span>
+
+                  <span class="badge items-center gap-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      class="lucide lucide-clock preview-icon">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="M12 6v6l4 2" />
+                    </svg>
+                    <span th:text="${recipe.Duration}"></span>
+                  </span>
                 </div>
-
-                <ul class="ingredient-checklist">
-                  <li th:each="item : ${ingredients}">
-                    <label class="ingredient-item">
-                      <span class="ingredient-text" th:text="${item}" 
-                        >2 piring nasi putih dingin</span
-                      >
-                    </label>
-                  </li>
-                </ul>
-              </aside>
-
-              <!-- right side  -->
-              <section class="recipe-instruction">
-                <div class="section-header">
-                  <h2>Langkah-Langkah:</h2>
+                <div class="items-center gap-1">
+                  <div class="user-avatar"></div>
+                  <div class="font-base text-sm" th:text="${recipe.authorname}">@Fwrrell</div>
                 </div>
-                <ol class="steps-list" >
-                  <li class="step-item" th:each="step : ${steps}" th:text="${step}">tumis, masukkan bumbu</li>
-                </ol>
+              </div>
+
+              <section class="description gap-1">
+                <h2 class="text-primary">Deskripsi:</h2>
+                <div class="container-desc">
+
+                <p id="recipeDesc" class="text-secondary text-sm line-clamp-3" th:text="${recipe.description}">
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                  Vitae exercitationem quae voluptates hic sunt sit libero
+                  eaque nisi eos minima.
+                </p>
+
+                <button id="toggleBtn" type="button" class="btn btn-link p-0 text-sm d-none" onclick="toggleReadMore()">
+                  Read more</button>
+                  </div>
               </section>
             </div>
           </div>
+
+          <div class="recipe-body">
+            <!-- left side -->
+            <aside class="recipe-ingredients">
+              <div class="section-header">
+                <h2>Bahan-Bahan</h2>
+                <span class="badge" th:text="|${ingredients.size()} items|">8 items</span>
+              </div>
+
+              <ul class="ingredient-checklist">
+                <li th:each="item : ${ingredients}">
+                  <label class="ingredient-item">
+                    <span class="ingredient-text" th:text="${item}">2 piring nasi putih dingin</span>
+                  </label>
+                </li>
+              </ul>
+            </aside>
+
+            <!-- right side  -->
+            <section class="recipe-instruction">
+              <div class="section-header">
+                <h2>Langkah-Langkah:</h2>
+              </div>
+              <ol class="steps-list">
+                <li class="step-item" th:each="step : ${steps}" th:text="${step}">tumis, masukkan bumbu</li>
+              </ol>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Section -->
+      <div class="sidebar gap-5">
+        <!-- Header -->
+        <div class="flex gap-2">
+          <span class="icon-grey items-start">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-message-circle-more preview-icon">
+              <path
+                d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+              <path d="M8 12h.01" />
+              <path d="M12 12h.01" />
+              <path d="M16 12h.01" />
+            </svg>
+          </span>
+          <div class="flex-col">
+            <div class="items-center gap-1">
+              <span class="text-base font-semibold">Comments</span>
+              <span class="badge-notif" th:text="${comment.size()}">67</span>
+            </div>
+            <div class="items-center gap-2">
+              <div class="items-center gap-1">
+                <span class="icon-stats flex items-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-heart preview-icon">
+                    <path
+                      d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+                  </svg>
+                </span>
+                <span class="text-xs">21,8k</span>
+              </div>
+              <div class="items-center gap-1">
+                <span class="icon-stats flex items-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-eye preview-icon">
+                    <path
+                      d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </span>
+                <span class="text-xs">156,1k</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- Sidebar Section -->
-        <div class="sidebar gap-5">
-          <!-- Header -->
-          <div class="flex gap-2">
-            <span class="icon-grey items-start">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-message-circle-more preview-icon"
-              >
-                <path
-                  d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
-                />
-                <path d="M8 12h.01" />
-                <path d="M12 12h.01" />
-                <path d="M16 12h.01" />
+        <!-- container body -->
+        <div class="flex-col justify-between container-comment">
+          <div class="comment-content flex-col gap-4">
+            <div class="card-comment gap-2 flex-col" th:each="review : ${comment}">
+              <div class="justify-between">
+                <!-- User Profile -->
+                <div class="items-center gap-1">
+                  <div class="user-avatar"></div>
+                  <div class="font-medium text-sm" th:text="${recipe.authorname}">@Fwrrell</div>
+                </div>
+                <!-- Reply -->
+                <span class="icon-stats pointer" th:text="|@{review.username}|"><svg xmlns="http://www.w3.org/2000/svg"
+                    width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-reply preview-icon">
+                    <path d="M20 18v-2a4 4 0 0 0-4-4H4" />
+                    <path d="m9 17-5-5 5-5" />
+                  </svg></span>
+              </div>
+              <div class="body-comment text-xs" th:text="${review.comment}">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Vitae
+                exercitationem quae voluptates hic sunt sit libero eaque nisi
+                eos minima.
+              </div>
+              <div class="footer-comment text-xs justify-between">
+                <div class="font-medium">December 6, 2026</div>
+                <div class="items-center gap-1">
+                  <span class="icon-stats flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                      fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" class="lucide lucide-heart preview-icon">
+                      <path
+                        d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+                    </svg>
+                  </span>
+                  <span class="text-xs text-muted font-medium">12</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-comment gap-2 flex-col">
+              <div class="justify-between">
+                <!-- User Profile -->
+                <div class="items-center gap-1">
+                  <div class="user-avatar"></div>
+                  <div class="font-medium text-sm" th:text="${recipe.authorname}">@Fwrrell</div>
+                </div>
+                <!-- Reply -->
+                <span class="icon-stats pointer"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" class="lucide lucide-reply preview-icon">
+                    <path d="M20 18v-2a4 4 0 0 0-4-4H4" />
+                    <path d="m9 17-5-5 5-5" />
+                  </svg></span>
+              </div>
+              <div class="body-comment text-xs">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Vitae
+                exercitationem quae voluptates hic sunt sit libero eaque nisi
+                eos minima.
+              </div>
+              <div class="footer-comment text-xs justify-between">
+                <div class="font-medium">December 6, 2026</div>
+                <div class="items-center gap-1">
+                  <span class="icon-stats flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                      fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" class="lucide lucide-heart preview-icon">
+                      <path
+                        d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+                    </svg>
+                  </span>
+                  <span class="text-xs text-muted font-medium">12</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-comment gap-2 flex-col">
+              <div class="justify-between">
+                <!-- User Profile -->
+                <div class="items-center gap-1">
+                  <div class="user-avatar"></div>
+                  <div class="font-medium text-sm">@Fwrrell</div>
+                </div>
+                <!-- Reply -->
+                <span class="icon-stats pointer"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" class="lucide lucide-reply preview-icon">
+                    <path d="M20 18v-2a4 4 0 0 0-4-4H4" />
+                    <path d="m9 17-5-5 5-5" />
+                  </svg></span>
+              </div>
+              <div class="body-comment text-xs">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Vitae
+                exercitationem quae voluptates hic sunt sit libero eaque nisi
+                eos minima.
+              </div>
+              <div class="footer-comment text-xs justify-between">
+                <div class="font-medium">December 6, 2026</div>
+                <div class="items-center gap-1">
+                  <span class="icon-stats flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                      fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" class="lucide lucide-heart preview-icon">
+                      <path
+                        d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+                    </svg>
+                  </span>
+                  <span class="text-xs text-muted font-medium">12</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-comment gap-2 flex-col">
+              <div class="justify-between">
+                <!-- User Profile -->
+                <div class="items-center gap-1">
+                  <div class="user-avatar"></div>
+                  <div class="font-medium text-sm">@Fwrrell</div>
+                </div>
+                <!-- Reply -->
+                <span class="icon-stats pointer"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" class="lucide lucide-reply preview-icon">
+                    <path d="M20 18v-2a4 4 0 0 0-4-4H4" />
+                    <path d="m9 17-5-5 5-5" />
+                  </svg></span>
+              </div>
+              <div class="body-comment text-xs">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Vitae
+                exercitationem quae voluptates hic sunt sit libero eaque nisi
+                eos minima.
+              </div>
+              <div class="footer-comment text-xs justify-between">
+                <div class="font-medium">December 6, 2026</div>
+                <div class="items-center gap-1">
+                  <span class="icon-stats flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                      fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" class="lucide lucide-heart preview-icon">
+                      <path
+                        d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+                    </svg>
+                  </span>
+                  <span class="text-xs text-muted font-medium">12</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- add comment -->
+          <div class="comment gap-2">
+            <input type="text" placeholder="Add new comment" />
+            <span class="icon items-center pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="lucide lucide-arrow-up preview-icon">
+                <path d="m5 12 7-7 7 7" />
+                <path d="M12 19V5" />
               </svg>
             </span>
-            <div class="flex-col">
-              <div class="items-center gap-1">
-                <span class="text-base font-semibold">Comments</span>
-                <span class="badge-notif" th:text="${comment.size()}">67</span>
-              </div>
-              <div class="items-center gap-2">
-                <div class="items-center gap-1">
-                  <span class="icon-stats flex items-center">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="lucide lucide-heart preview-icon"
-                    >
-                      <path
-                        d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"
-                      />
-                    </svg>
-                  </span>
-                  <span class="text-xs">21,8k</span>
-                </div>
-                <div class="items-center gap-1">
-                  <span class="icon-stats flex items-center">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="lucide lucide-eye preview-icon"
-                    >
-                      <path
-                        d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
-                      />
-                      <circle cx="12" cy="12" r="3" />
-                    </svg>
-                  </span>
-                  <span class="text-xs">156,1k</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- container body -->
-          <div class="flex-col justify-between container-comment">
-            <div class="comment-content flex-col gap-4">
-              <div class="card-comment gap-2 flex-col" th:each="review : ${comment}">
-                <div class="justify-between">
-                  <!-- User Profile -->
-                  <div class="items-center gap-1">
-                    <div class="user-avatar"></div>
-                    <div class="font-medium text-sm" th:text="${recipe.authorname}">@Fwrrell</div>
-                  </div>
-                  <!-- Reply -->
-                  <span class="icon-stats pointer" th:text="|@{review.username}|"
-                    ><svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="lucide lucide-reply preview-icon"
-                    >
-                      <path d="M20 18v-2a4 4 0 0 0-4-4H4" />
-                      <path d="m9 17-5-5 5-5" /></svg
-                  ></span>
-                </div>
-                <div class="body-comment text-xs" th:text="${review.comment}">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Vitae
-                  exercitationem quae voluptates hic sunt sit libero eaque nisi
-                  eos minima.
-                </div>
-                <div class="footer-comment text-xs justify-between">
-                  <div class="font-medium">December 6, 2026</div>
-                  <div class="items-center gap-1">
-                    <span class="icon-stats flex items-center">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        class="lucide lucide-heart preview-icon"
-                      >
-                        <path
-                          d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"
-                        />
-                      </svg>
-                    </span>
-                    <span class="text-xs text-muted font-medium">12</span>
-                  </div>
-                </div>
-              </div>
-              <div class="card-comment gap-2 flex-col">
-                <div class="justify-between">
-                  <!-- User Profile -->
-                  <div class="items-center gap-1">
-                    <div class="user-avatar"></div>
-                    <div class="font-medium text-sm" th:text="${recipe.authorname}">@Fwrrell</div>
-                  </div>
-                  <!-- Reply -->
-                  <span class="icon-stats pointer"
-                    ><svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="lucide lucide-reply preview-icon"
-                    >
-                      <path d="M20 18v-2a4 4 0 0 0-4-4H4" />
-                      <path d="m9 17-5-5 5-5" /></svg
-                  ></span>
-                </div>
-                <div class="body-comment text-xs">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Vitae
-                  exercitationem quae voluptates hic sunt sit libero eaque nisi
-                  eos minima.
-                </div>
-                <div class="footer-comment text-xs justify-between">
-                  <div class="font-medium">December 6, 2026</div>
-                  <div class="items-center gap-1">
-                    <span class="icon-stats flex items-center">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        class="lucide lucide-heart preview-icon"
-                      >
-                        <path
-                          d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"
-                        />
-                      </svg>
-                    </span>
-                    <span class="text-xs text-muted font-medium">12</span>
-                  </div>
-                </div>
-              </div>
-              <div class="card-comment gap-2 flex-col">
-                <div class="justify-between">
-                  <!-- User Profile -->
-                  <div class="items-center gap-1">
-                    <div class="user-avatar"></div>
-                    <div class="font-medium text-sm">@Fwrrell</div>
-                  </div>
-                  <!-- Reply -->
-                  <span class="icon-stats pointer"
-                    ><svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="lucide lucide-reply preview-icon"
-                    >
-                      <path d="M20 18v-2a4 4 0 0 0-4-4H4" />
-                      <path d="m9 17-5-5 5-5" /></svg
-                  ></span>
-                </div>
-                <div class="body-comment text-xs">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Vitae
-                  exercitationem quae voluptates hic sunt sit libero eaque nisi
-                  eos minima.
-                </div>
-                <div class="footer-comment text-xs justify-between">
-                  <div class="font-medium">December 6, 2026</div>
-                  <div class="items-center gap-1">
-                    <span class="icon-stats flex items-center">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        class="lucide lucide-heart preview-icon"
-                      >
-                        <path
-                          d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"
-                        />
-                      </svg>
-                    </span>
-                    <span class="text-xs text-muted font-medium">12</span>
-                  </div>
-                </div>
-              </div>
-              <div class="card-comment gap-2 flex-col">
-                <div class="justify-between">
-                  <!-- User Profile -->
-                  <div class="items-center gap-1">
-                    <div class="user-avatar"></div>
-                    <div class="font-medium text-sm">@Fwrrell</div>
-                  </div>
-                  <!-- Reply -->
-                  <span class="icon-stats pointer"
-                    ><svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="lucide lucide-reply preview-icon"
-                    >
-                      <path d="M20 18v-2a4 4 0 0 0-4-4H4" />
-                      <path d="m9 17-5-5 5-5" /></svg
-                  ></span>
-                </div>
-                <div class="body-comment text-xs">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Vitae
-                  exercitationem quae voluptates hic sunt sit libero eaque nisi
-                  eos minima.
-                </div>
-                <div class="footer-comment text-xs justify-between">
-                  <div class="font-medium">December 6, 2026</div>
-                  <div class="items-center gap-1">
-                    <span class="icon-stats flex items-center">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        class="lucide lucide-heart preview-icon"
-                      >
-                        <path
-                          d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"
-                        />
-                      </svg>
-                    </span>
-                    <span class="text-xs text-muted font-medium">12</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- add comment -->
-            <div class="comment gap-2">
-              <input type="text" placeholder="Add new comment" />
-              <span class="icon items-center pointer">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="lucide lucide-arrow-up preview-icon"
-                >
-                  <path d="m5 12 7-7 7 7" />
-                  <path d="M12 19V5" />
-                </svg>
-              </span>
-            </div>
           </div>
         </div>
-      </main>
-    </div>
-  </body>
+      </div>
+    </main>
+  </div>
+</body>
+
 </html>

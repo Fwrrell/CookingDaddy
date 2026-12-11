@@ -6,7 +6,6 @@ import lombok.Data;
 @Data
 @AllArgsConstructor
 public class Vote {
-
     private String UserID;
    private String RecipeID;
     private  VoteType type;
