@@ -18,6 +18,7 @@ const recipesData = [
     duration: "xxx",
     upvotes: 24,
     downvotes: 1,
+    popular: true
   },
   {
     id: 3,
@@ -137,12 +138,18 @@ function createRecipeCardHTML(recipe) {
   const categoryBadges = recipe.categories
     .map((cat) => `<div class="badge-item">${cat}</div>`)
     .join("");
+  const popularBadge = recipe.popular
+    ? `<span class="badge-notif badge-popular">Popular</span>`
+    : "";
 
   return `
-      <li class="card" data-id="${recipe.id}">
+      <li class="card${recipe.popular ? " popular" : ""}" data-id="${recipe.id}">
         <div class="wrapper-img"></div>
         <div class="recipe-information">
-          <div class="text-base title">${recipe.title}</div>
+          <div class="items-center gap-2">
+            <div class="text-base title">${recipe.title}</div>
+            ${popularBadge}
+          </div>
           <div class="text-xs description">${recipe.description}</div>
         </div>
         <div class="badge-container">
