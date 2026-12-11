@@ -14,9 +14,22 @@ public class JdbcUserRepository implements UserRepository {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
-    public void store(User user) throws Exception{
-        String sql = "INSERT INTO users (username, email, fullname, password, role) VALUES (?, ?, ?, ?, ?)";
-        jdbcTemplate.update(sql, user.getUsername(), user.getEmail(), user.getFullname(), user.getPassword(), user.getRole());
+    public User createUser(User user) throws Exception {
+        String sql = "INSERT INTO users(username, email, fullname, password, role) VALUES (?, ?, ?, ?, ?::role)";
+        jdbcTemplate.update(sql, user.getUsername(), user.getEmail(), user.getFullname(), user.getPassword(), user.getRole().name());
+		return user;
+    }
+
+    public Optional<User> findByEmail(String email) {
+        String sql = "SELECT * FROM users WHERE Email = ?";
+        List<User> results = jdbcTemplate.query(sql, this::mapRowToUser, email);
+        return results.size() == 0 ? Optional.empty() : Optional.of(results.get(0));
+    }
+
+    public Optional<User> findByUsername(String username) {
+        String sql = "SELECT * FROM users WHERE Username = ?";
+        List<User> results = jdbcTemplate.query(sql, this::mapRowToUser, username);
+        return results.size() == 0 ? Optional.empty() : Optional.of(results.get(0));
     }
 
     public Optional<User> findByUsernameOrEmail(String identifier) {

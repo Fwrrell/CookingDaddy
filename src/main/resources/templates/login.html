@@ -16,6 +16,7 @@
       rel="stylesheet"
     />
 
+    <script th:src="@{/assets/js/toast.js}"></script>
     <script th:src="@{/assets/js/login.js}" defer></script>
   </head>
   <body>
@@ -37,11 +38,11 @@
             Akses banyak resep & bagikan kreasi dapurmu.
           </div>
 
-          <form class="form-container" th:action="@{/login}" method="POST">
+          <form class="form-container" th:action="@{/login}" th:object="${loginForm}" method="POST">
             <div class="form-items">
               <input
                 id="username-input"
-                name="username"
+                th:field="*{identifier}"
                 type="text"
                 placeholder="Username atau Email"
                 required
@@ -53,9 +54,9 @@
                   name="password"
                   type="password"
                   placeholder="Password"
+                  th:field="*{password}"
                   required
                 />
-                <!--TODO: bikin button ini fungsi biar bisa liat password nya-->
                 <button
                   type="button"
                   class="toggle-password"
@@ -104,19 +105,101 @@
             </div>
 
             <div class="error" th:if="${error != null}" th:text="${error}"></div>
+            <span class="error" th:if="${#fields.hasErrors('identifier')}" th:errors="*{identifier}">Identifier error</span>
 
             <!--TODO: abis implement backend nya, jangan lupa integrate ke /explore-->
             <button type="submit" class="btn-submit">Masuk</button>
 
             <div class="card-footer">
               Belum punya akun?
-              <!--TODO: bikin modal buat register-->
-              <!--Konsep nya modal di page login ini aja, terus nanti pas submit redirect ke /explore-->
-              <a href="#" class="register-link">Daftar di sini</a>
+              <a href="#register" class="register-link">Daftar di sini</a>
             </div>
           </form>
         </div>
       </div>
     </div>
+
+    <div id="register" class="modal-wrapper hidden">
+      <div class="content-register card">
+        <div class="modal-header">
+          <div class="headline-login">Daftarkan Akunmu! 👋🏻</div>
+          <a href="" class="btn-close" type="button">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-x preview-icon"
+            >
+              <path d="M18 6 6 18"/>
+              <path d="m6 6 12 12"/>
+            </svg>
+          </a>
+        </div>
+        <div class="headline-desc text-sm">
+          Akses banyak resep & bagikan kreasi dapurmu.
+        </div>
+        <form class="form-container" th:action="@{/register}" th:object="${registerForm}" method="POST">
+          <div class="form-items">
+            <input
+              id="register-username-input"
+              th:field="*{username}"
+              type="text"
+              placeholder="Username"
+              required
+            />
+            <span class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}">Username error</span>
+
+            <input
+              id="register-email-input"
+              th:field="*{email}"
+              type="text"
+              placeholder="Email"
+              required
+            />
+            <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Email error</span>
+
+            <input
+              id="register-fullname-input"
+              th:field="*{fullName}"
+              type="text"
+              placeholder="Full Name"
+              required
+            />
+            <span class="error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}">Full name error</span>
+
+            <input
+              id="register-password-input"
+              th:field="*{password}"
+              type="password"
+              placeholder="Password"
+              required
+            />
+            <span class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Password error</span>
+
+            <input
+              id="register-confirm-password-input"
+              th:field="*{confirmPassword}"
+              type="password"
+              placeholder="Confirm Password"
+              required
+            />
+            <span class="error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}">Confirm password error</span>
+
+            <button type="submit" class="btn-submit">Daftar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+	<script th:if="${registered == true}">
+	  createToast("successRegisterToast", "success", "Successfully registered");
+	  showToast("successRegisterToast");
+    </script>
   </body>
 </html>
