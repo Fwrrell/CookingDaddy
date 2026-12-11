@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html  xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Buat Resep Baru</title>
-    <link rel="stylesheet" href="../static/assets/css/tambah-resep.css">
-     <link rel="stylesheet" href="../static/assets/css/sidebar.css" />
-     <link  rel="stylesheet" href="../static/assets/css/globals.css" />
+    <link rel="stylesheet" th:href="@{/assets/css/tambah-resep.css}">
+     <link rel="stylesheet" th:href="@{/assets/css/sidebar.css}" />
+     <link  rel="stylesheet" th:href="@{/assets/css/globals.css}" />
 </head>
 
 <body>
@@ -181,7 +181,7 @@
           </div>
         </div>
 
-    <form action="/addrecipe/add" method="post">
+    <form th:action="@{/addrecipe/add}" method="post">
 
         <!-- BAGIAN ATAS: Foto Resep & Info Utama -->
         <div class="recipe-header">
@@ -258,22 +258,13 @@
             </div>
 
         </div>
-        <!-- Taruh di bawah .recipe-body, sebelum button submit -->
+
         <div class="category-section">
             <h3>Kategori</h3>
             <div class="category-chips">
-                <label class="chip">
-                    <input type="checkbox" name="categories" value="sarapan">
-                    <span>Sarapan</span>
-                </label>
-                <label class="chip">
-                    <input type="checkbox" name="categories" value="praktis">
-                    <span>Menu Praktis</span>
-                </label>
-                <label class="chip">
-                    <input type="checkbox" name="categories" value="sehat">
-                    <span>Makanan Sehat</span>
-                </label>
+                <label class="chip" th:each="category: ${categories}">
+                    <input type="checkbox" name="categories" th:value="${category.id}">
+                    <span th:text="${category.name}"></span>
             </div>
         </div>
         <button type="submit">Simpan Resep</button>

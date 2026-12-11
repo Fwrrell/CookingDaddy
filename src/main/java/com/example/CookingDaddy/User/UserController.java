@@ -2,6 +2,7 @@ package com.example.CookingDaddy.User;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -65,6 +66,6 @@ public class UserController {
 		User user=hasillogin.get();
 		session.setAttribute("username", user.getUsername());
 		session.setAttribute("userID", user.getId());
-		return "redirect:/dashboard";
+		return "redirect:/addrecipe";
 	}
 }

@@ -45,9 +45,7 @@ public class JdbcRecipeContentRepository {
     // SAVE NEW RESEP
     Integer save(Recipe recipe) {
         String sql = """
-                INSERT INTO Recipes ( Title, Imagepath,Description,Ingredients,InstructionS,Duration,UserID) VALUES(?,?,?,?,?,CAST(? AS INTERVAL),u.ID)
-                FROM Users u
-                WHERE u.Username=?
+                INSERT INTO Recipes ( Title, Imagepath,Description,Ingredients,InstructionS,Duration,UserID) VALUES(?,?,?,?,?,CAST(? AS INTERVAL),?)
                 RETURNING ID
                 """;
         return jdbcTemplate.queryForObject(sql, Integer.class,recipe.getTitle(), recipe.getImagepath(), recipe.getDescription(),

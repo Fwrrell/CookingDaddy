@@ -41,8 +41,12 @@ public class RecipeController {
     public String showrecipepage(@PathVariable("id") int id, Model model, HttpSession session) {
 
         String loggedinuser = (String) session.getAttribute("username");
-
+        VoteType vote=null;
+        Integer userID=(Integer) session.getAttribute("userID");
         Recipe recipe = jdbcRecipeContentRepository.findbyID(id).orElseThrow();
+        if(userID==null){
+            return  "redirect:/login";
+        }
 
         List<String> step = new ArrayList<>();
         if (recipe.getInstruction() != null) {
@@ -61,7 +65,11 @@ public class RecipeController {
                     ingredient.add(bersih);
                 }
             }
+        }   
+        if(userID!=null){
+            vote=jdbcVoteRepository.findVoteType(userID, id).orElse(null);
         }
+        
         model.addAttribute("recipe", recipe);
         model.addAttribute("comment", jdbcReviewRepliesRepository.showReviewsandRepliesbyID(id));
         model.addAttribute("title", recipe);
@@ -69,7 +77,9 @@ public class RecipeController {
         model.addAttribute("steps", step);
         model.addAttribute("ingredients", ingredient);
         model.addAttribute("category", jdbcCategoryrepository.findCategoriesByRecipeId(id));
-
+        model.addAttribute("upvoted",vote==VoteType.UPVOTE);
+        model.addAttribute("downvoted",vote==VoteType.DOWNVOTE);
+        model.addAttribute("bookmarked",userID!=null &&jdbcBookmarkRepository.isbookmark(userID, id));
         return "Recipe";
 
     }
@@ -99,7 +109,8 @@ public class RecipeController {
      }
 
     @GetMapping("/addrecipe")
-    public String showtambahresep() {
+    public String showtambahresep(Model model) {
+            model.addAttribute("categories", jdbcCategoryrepository.findALLcatgeories());
         return "tambah_resep";
     }
 
@@ -109,7 +120,9 @@ public class RecipeController {
             @RequestParam(value = "description") String description,
             @RequestParam("ingredients") List<String> ingredient,
             @RequestParam("cookTime") String lamamemasak,
-            @RequestParam("steps") List<String> step, HttpSession session) {
+            @RequestParam("steps") List<String> step,
+            @RequestParam(name = "categories",required = false) List<Integer>categoryID,
+             HttpSession session) {
 
         List<String> stepBersih = new ArrayList<>();
         for (String item : step) {
@@ -139,6 +152,12 @@ public class RecipeController {
 
        Integer recipeid= jdbcRecipeContentRepository.save(new Recipe(null, title, pathurl, description, gabunganbahan, gabunganstep,
                 lamamemasak, loggedinID, usernameloggedin));
+
+                if(categoryID!=null){
+                    for(Integer selectedcategoryid: categoryID){
+             Integer category= jdbcCategoryrepository.addCategoryToRecipe(recipeid,selectedcategoryid);
+                    }
+                }
 
                 return "redirect:/recipe/"+recipeid;
     }

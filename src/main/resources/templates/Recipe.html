@@ -49,7 +49,7 @@
                   <h2 th:text="${recipe.title}">Nasi Goreng Kampung Spesial</h2>
                   <div class="recipe-actions">
                     <form class="recipe-actions" method="post" th:action="@{/recipe/{id}/vote(id=${recipe.getID()})}">
-                    <button type="button" aria-label="Upvote">
+                    <button type="submit" name="type" value="upvote" aria-label="Upvote" th:classappend="${upvoted} ? 'is-active' : ''">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="24"
@@ -70,7 +70,7 @@
                     </button>
     
           
-                    <button type="button" aria-label="Downvote">
+                    <button type="submit" name="type" value="downvote" aria-label="Downvote"  th:classappend="${downvoted} ? 'is-active' : ''">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="24"
@@ -91,7 +91,7 @@
                     </button>
                    </form>
                     <form method="post"   th:action="@{/recipe/{id}/bookmark(id=${recipe.getID()})}">
-                    <button type="button" aria-label="Bookmark">
+                    <button type="submit" aria-label="Bookmark"  th:classappend="${bookmarked} ? 'is-active' : ''">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="24"
