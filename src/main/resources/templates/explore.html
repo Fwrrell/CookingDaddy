@@ -11,6 +11,12 @@
   <link rel="stylesheet" href="assets/css/navbar.css" />
   <link rel="stylesheet" href="assets/css/sidebar.css" />
   <link rel="stylesheet" href="assets/css/explore.css" />
+    <!-- CSS Styling -->
+    <link rel="stylesheet" th:href="@{assets/css/globals.css}" />
+    <link rel="stylesheet" th:href="@{assets/css/navbar.css}" />
+    <link rel="stylesheet" th:href="@{assets/css/sidebar.css}" />
+    <link rel="stylesheet" th:href="@{assets/css/explore.css}" />
+    <link rel="stylesheet" th:href="@{assets/css/Pagination.css}">
 
   <!-- Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -141,7 +147,7 @@
                     </svg>
                     All Recipes
                   </h2>
-                  <span id="result-content" class="text-xs text-muted" style="margin-right: 8px;"></span>
+                  <span id="result-content" class="text-xs text-muted" style="margin-right: 8px;" th:text="${recipeAmountString}"></span>
                 </div>
 
                 <div class="frame-content">
@@ -200,6 +206,16 @@
   </div>
   </main>
   </div>
+                  <div th:if="${totalPages > 1}">
+                    <div th:replace="~{fragments/ExplorePagination :: pagination}"></div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
 
   <script src="assets/js/explore.js"></script>
 </body>

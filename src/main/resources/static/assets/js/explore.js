@@ -103,7 +103,6 @@ const resetFilterBtn = document.getElementById("reset-filter");
 
 const highlightSections = document.getElementById("highlight-sections");
 const gridTitle = document.getElementById("grid-title");
-const resultCount = document.getElementById("result-content");
 const recipeGrid = document.querySelector(".recipe-grid");
 const emptyState = document.getElementById("empty-state");
 const paginationEl = document.getElementById("pagination");
@@ -192,7 +191,6 @@ function renderExplore() {
   const start = (currentPage - 1) * ITEMS_PER_PAGE;
   const paginatedItems = filtered.slice(start, start + ITEMS_PER_PAGE);
 
-  resultCount.textContent = `${totalItems} recipe${totalItems === 1 ? "" : "s"}`;
 
   if (paginatedItems.length === 0) {
     recipeGrid.innerHTML = "";

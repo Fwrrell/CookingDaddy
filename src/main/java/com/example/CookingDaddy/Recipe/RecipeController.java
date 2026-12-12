@@ -43,16 +43,15 @@ public class RecipeController {
     @Autowired
     private JdbcVoteRepository jdbcVoteRepository;
 
-    @GetMapping("/recipe/{id}")
-    public String showrecipepage(@PathVariable("id") int id, Model model, HttpSession session) {
-
-        String loggedinuser = (String) session.getAttribute("username");
-        VoteType vote = null;
-        Integer userID = (Integer) session.getAttribute("userID");
-        Recipe recipe = jdbcRecipeContentRepository.findbyID(id).orElseThrow();
-        if (loggedinuser == null) {
-            return "redirect:/login";
-        }
+	@GetMapping("/recipe/{id}")
+	public String showrecipepage(@PathVariable("id") int id, Model model, HttpSession session) {
+		String loggedinuser = (String) session.getAttribute("username");
+		VoteType vote = null;
+		Integer userID = (Integer) session.getAttribute("userID");
+		Recipe recipe = jdbcRecipeContentRepository.findbyId(id).orElseThrow();
+		if (userID == null) {
+			return "redirect:/login";
+		}
 
         List<String> step = new ArrayList<>();
         if (recipe.getInstruction() != null) {
@@ -121,7 +120,7 @@ public class RecipeController {
 
     @GetMapping("/addrecipe")
     public String showtambahresep(Model model) {
-        model.addAttribute("categories", jdbcCategoryrepository.findALLcatgeories());
+        model.addAttribute("categories", jdbcCategoryrepository.findAll());
         return "tambah-resep";
     }
 
@@ -171,10 +170,23 @@ public class RecipeController {
             Files.copy(file.getInputStream(), tujuan); // pemrosesan transfer file biner ke folder
             pathurl = "/uploads/" + namaFile;
         }
-        Integer recipeid = jdbcRecipeContentRepository
-                .save(new Recipe(null, title, pathurl, description, gabunganbahan, gabunganstep,
-                        lamamemasak, loggedinID, usernameloggedin));
+      String[] timeSplit = lamamemasak.split(":");
+		int hours = Integer.parseInt(timeSplit[0]);
+		int minutes = Integer.parseInt(timeSplit[1]);
+		Duration duration = Duration.ofHours(hours).plusMinutes(minutes);
 
+		Recipe recipe = new Recipe();
+		recipe.setTitle(title);
+		recipe.setImagepath(pathurl);
+		recipe.setDescription(description);
+		recipe.setIngredients(gabunganbahan);
+		recipe.setInstruction(gabunganstep);
+		recipe.setDuration(duration);
+		recipe.setUserID(loggedinID);
+		recipe.setUsername(usernameloggedin);
+
+
+		Integer recipeid = jdbcRecipeContentRepository.save(recipe);
         if (categoryID != null) {
             for (Integer selectedcategoryid : categoryID) {
                 Integer category = jdbcCategoryrepository.addCategoryToRecipe(recipeid, selectedcategoryid);
