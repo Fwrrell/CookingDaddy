@@ -1,14 +1,26 @@
 package com.example.CookingDaddy.CategoryManagement;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import com.example.CookingDaddy.Category.JdbcCategoryRepository;
 
 @Controller
 @RequestMapping("/admin")
 public class CategoryManagementController {
+
+    @Autowired
+    private JdbcCategoryRepository jdbcCategoryRepository;
+
+    @Autowired
+    private CategoryManagementService categoryManagementService;
     
     @GetMapping("/categorymanagement")
     public String categorymanagementView(@RequestParam(required = false) Integer page,
@@ -16,7 +28,7 @@ public class CategoryManagementController {
             @RequestParam(required = false) String sort,
             Model model) {
 
-         String key = (filter == null) ? "" : filter;
+        String key = (filter == null) ? "" : filter;
 
         if (page == null) {
             page = 1;
@@ -26,8 +38,43 @@ public class CategoryManagementController {
             sort = "Asc name";
         }
 
-        
-        
+        int totalUser = jdbcCategoryRepository.countTotalCategory(key);
+        int totalPage = (int) Math.ceil((double) totalUser / 4);
+        int currentPage = (page < 1 || page > totalPage) ? 1 : page;
+        int start = (currentPage - 1) * 4;
+
+        model.addAttribute("categories", jdbcCategoryRepository.show(key, sort, start, 4));
+        model.addAttribute("currentPage", currentPage);
+        model.addAttribute("totalPage", totalPage);
+        model.addAttribute("filter", key);
+        model.addAttribute("sort", sort);
+
         return "Admin/CategoryManagement";
+    }
+    
+    @PostMapping("/categorymanagement/addcategory")
+    public String addCategory(@RequestParam(required = false) String name, RedirectAttributes redirectAttributes) {
+        boolean addCategorySuccess = categoryManagementService.addCategory(name);
+
+        if (addCategorySuccess) {
+            redirectAttributes.addFlashAttribute("success", "Data category berhasil ditambahkan");
+        } else {
+            redirectAttributes.addFlashAttribute("error", "Data category tidak berhasil ditambahkan");
+        }
+
+        return "redirect:/admin/categorymanagement";
+    }
+
+    @PostMapping("/categorymanagement/deletecategory/{name}")
+    public String deleteCategory(@PathVariable String name, RedirectAttributes redirectAttributes) {
+        boolean deleteCategory = categoryManagementService.deleteCategory(name);
+
+        if (deleteCategory) {
+            redirectAttributes.addFlashAttribute("success", "Data Category berhasil dihapus");
+        } else {
+            redirectAttributes.addFlashAttribute("error", "Data Category gagal dihapus");
+        }
+
+        return "redirect:/admin/categorymanagement";
     }
 }
