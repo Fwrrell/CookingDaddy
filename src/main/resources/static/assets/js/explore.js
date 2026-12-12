@@ -134,54 +134,6 @@ function getFilteredRecipes() {
   });
 }
 
-function createRecipeCardHTML(recipe) {
-  const categoryBadges = recipe.categories
-    .map((cat) => `<div class="badge-item">${cat}</div>`)
-    .join("");
-  const popularBadge = recipe.popular
-    ? `<span class="badge-notif badge-popular">Popular</span>`
-    : "";
-
-  return `
-      <li class="card${recipe.popular ? " popular" : ""}" data-id="${recipe.id}">
-        <div class="wrapper-img"></div>
-        <div class="recipe-information">
-          <div class="items-center gap-2">
-            <div class="text-base title">${recipe.title}</div>
-            ${popularBadge}
-          </div>
-          <div class="text-xs description">${recipe.description}</div>
-        </div>
-        <div class="badge-container">
-          ${categoryBadges}
-          <div class="badge-item">
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock preview-icon">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M12 6v6l4 2" />
-            </svg>
-            ${recipe.duration}
-          </div>
-        </div>
-        <div class="vote-container">
-          <button type="button" class="vote-item">
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" />
-              <path d="M7 10v12" />
-            </svg>
-            <span class="vote-value">${recipe.upvotes}</span>
-          </button>
-          <button type="button" class="vote-item">
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z" />
-              <path d="M17 14V2" />
-            </svg>
-            <span class="vote-value">${recipe.downvotes}</span>
-          </button>
-        </div>
-      </li>
-    `;
-}
-
 function renderPagination(totalItems) {
   const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
 
@@ -250,7 +202,6 @@ function renderExplore() {
   }
 
   emptyState.hidden = true;
-  recipeGrid.innerHTML = paginatedItems.map(createRecipeCardHTML).join("");
   renderPagination(totalItems);
 }
 

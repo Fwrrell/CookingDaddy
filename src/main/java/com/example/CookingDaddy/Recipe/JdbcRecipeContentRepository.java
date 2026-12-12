@@ -6,33 +6,41 @@ import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
 
+import org.postgresql.util.PGInterval;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
+import java.time.Duration;
 
 @Repository
-public class JdbcRecipeContentRepository implements  RecipeContentRepo {
+public class JdbcRecipeContentRepository implements RecipeContentRepo {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
     private Recipe mapRowToRecipe(ResultSet resultSet, int rowNum) throws SQLException {
+		PGInterval interval = resultSet.getObject("duration", PGInterval.class);
 
-        return new Recipe(
-                resultSet.getInt("ID"),
-                resultSet.getString("title"),
-                resultSet.getString("imagepath"),
-                resultSet.getString("Description"),
-                resultSet.getString("Ingredients"),
-                resultSet.getString("Instructions"),
-                resultSet.getString("duration"),
-                resultSet.getInt("UserID"),
-                resultSet.getString("authorname")
-            );
+		Duration duration = Duration.ofHours(interval.getHours())
+				.plusMinutes(interval.getMinutes());
+
+		Recipe recipe = new Recipe();
+		recipe.setID(resultSet.getInt("ID"));
+		recipe.setTitle(resultSet.getString("title"));
+		recipe.setImagepath(resultSet.getString("imagepath"));
+		recipe.setDescription(resultSet.getString("description"));
+		recipe.setIngredients(resultSet.getString("ingredients"));
+		recipe.setInstruction(resultSet.getString("instructions"));
+		recipe.setDuration(duration);
+		recipe.setUserID(resultSet.getInt("userid"));
+		recipe.setUsername(resultSet.getString("authorname"));
+
+		return recipe;
     }
 
     // HALAMAN DETAIL RESEP
-    public Optional<Recipe> findbyID(int id) {
-        String sql = """
+    @Override
+    public Optional<Recipe> findbyId(int id) {
+         String sql = """
                    SELECT r.*, u.Username AS AuthorName
                 FROM Recipes r
                 JOIN Users u ON r.UserID = u.ID
@@ -52,7 +60,7 @@ public class JdbcRecipeContentRepository implements  RecipeContentRepo {
     }
 
     // SAVE NEW RESEP
-    Integer save(Recipe recipe) {
+    public Integer save(Recipe recipe) {
         String sql = """
                 INSERT INTO Recipes ( Title, Imagepath,Description,Ingredients,InstructionS,Duration,UserID) VALUES(?,?,?,?,?,CAST(? AS INTERVAL),?)
                 RETURNING ID
