@@ -90,7 +90,7 @@ INSERT INTO Recipes (Title, ImagePath, Description, Ingredients, Instructions,Du
 VALUES 
     (
         'Nasi Goreng Kampung Spesial',
-        '{PATH}',
+        '/uploads/nasigorengkampung.jpg',
         'Nasi goreng khas rumahan dengan bumbu ulek terasi dan telur mata sapi.',
         '2 piring nasi putih, 3 siung bawang merah, 2 siung bawang putih, 5 cabai rawit, 1 sdt terasi, kecap manis, garam',
         '1. Haluskan bumbu. 2. Tumis bumbu hingga harum. 3. Masukkan nasi dan kecap manis, aduk rata hingga matang.',
@@ -99,7 +99,7 @@ VALUES
     ),
     (
         'Ayam Bakar Madu',
-        '{PATH}',
+        '/uploads/ayambakarmadu.jpg',
         'Ayam ungkep empuk dengan olesan madu dan mentega yang gurih manis.',
         '1 ekor ayam potong 4, 3 sdm madu, 2 sdm mentega, 4 siung bawang putih, ketumbar, lengkuas, daun salam',
         '1. Ungkep ayam bersama bumbu halus hingga air menyusut. 2. Olesi campuran madu dan mentega. 3. Bakar hingga kecokelatan.',
@@ -108,7 +108,7 @@ VALUES
     ),
 	(
         'Tumis Kangkung Terasi',
-        '{PATH}',
+        '/uploads/tumiskangkungterasi.jpg',
         'Tumisan kangkung renyah dengan aroma terasi dan bawang putih yang menggugah selera.',
         '2 ikat kangkung segar, 4 siung bawang merah, 3 siung bawang putih, 5 cabai rawit merah, 1 sdt terasi bakar, 1 sdm saus tiram, garam, gula, sedikit air',
         '1. Tumis irisan bawang dan cabai hingga harum, masukkan terasi. 2. Besarkan api, masukkan kangkung dan bumbu penyedap. 3. Aduk cepat sekitar 2 menit agar kangkung tetap hijau dan renyah.',
@@ -117,7 +117,7 @@ VALUES
     ),
 	(
         'Pisang Goreng Crispy',
-        '{PATH}',
+        '/uploads/pisanggorengcrispy.jpg',
         'Camilan pisang kepok manis yang dibalut tepung renyah di luar dan lembut di dalam.',
         '1 sisir pisang kepok matang, 150 gr tepung terigu, 50 gr tepung beras, 2 sdm gula pasir, 1/4 sdt garam, vanili bubuk, air es secukupnya, minyak goreng',
         '1. Campur tepung terigu, tepung beras, gula, garam, vanili, dan air es hingga adonan mengental. 2. Kupas pisang dan belah membentuk kipas, celupkan ke adonan. 3. Goreng dalam minyak panas hingga kuning keemasan.',
@@ -125,7 +125,7 @@ VALUES
 	    4
     ),(
         'Puding Cokelat Vla Vanila',
-        '{PATH}',
+        '/uploads/pudingcoklatvla.jpg',
         'Makanan penutup puding cokelat lembut yang disajikan dingin dengan siraman vla vanila manis.',
         '1 bungkus agar-agar cokelat, 700 ml susu cair cokelat, 100 gr gula pasir, 50 gr dark cooking chocolate, 1 sdm maizena, 250 ml susu cair putih, 1/2 sdt pasta vanila',
         '1. Masak agar-agar, susu cokelat, gula, dan dark chocolate hingga mendidih lalu tuang ke cetakan. 2. Masak susu putih, gula, maizena, dan vanila hingga mengental untuk vla. 3. Sajikan puding dingin dengan vla di atasnya.',
@@ -134,7 +134,7 @@ VALUES
     ),
     (
         'Bubur Ayam Komplit',
-        '{PATH}',
+        '/uploads/buburayam.jpg',
         'Menu sarapan bubur nasi gurih dengan suwiran ayam, cakwe, kacang kedelai goreng, dan kuah kaldu kuning.',
         '200 gr beras, 1.5 liter air kaldu ayam, 250 gr dada ayam suwir, 1 batang cakwe iris, kacang kedelai goreng, bawang goreng, seledri, kecap manis, kerupuk',
         '1. Masak beras bersama air kaldu dan daun salam sambil terus diaduk hingga menjadi bubur lembut. 2. Tata bubur di mangkuk, beri suwiran ayam, cakwe, kedelai, dan daun seledri. 3. Siram sedikit kuah kaldu dan kecap manis.',
@@ -143,7 +143,7 @@ VALUES
     ),
     (
         'Roti Bakar Keju Cokelat',
-        '{PATH}',
+        '/uploads/rotibakarkeju.jpg',
         'Sarapan praktis roti tawar panggang mentega dengan isian keju parut dan meses cokelat lumer.',
         '4 lembar roti tawar tebal, 2 sdm mentega, 50 gr keju cheddar parut, 3 sdm meses cokelat, 2 sdm susu kental manis',
         '1. Olesi kedua sisi roti tawar dengan mentega. 2. Isi bagian tengah roti dengan keju parut, meses, dan susu kental manis lalu tutup dengan roti lainnya. 3. Panggang di atas teflon hingga kedua sisi kecokelatan dan renyah.',
