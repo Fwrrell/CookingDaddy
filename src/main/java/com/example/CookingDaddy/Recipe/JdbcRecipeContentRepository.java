@@ -13,7 +13,7 @@ import org.springframework.stereotype.Repository;
 import java.time.Duration;
 
 @Repository
-public class JdbcRecipeContentRepository {
+public class JdbcRecipeContentRepository implements RecipeContentRepo {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
@@ -38,8 +38,9 @@ public class JdbcRecipeContentRepository {
     }
 
     // HALAMAN DETAIL RESEP
-    Optional<Recipe> findbyID(int id) {
-        String sql = """
+    @Override
+    public Optional<Recipe> findbyId(int id) {
+         String sql = """
                    SELECT r.*, u.Username AS AuthorName
                 FROM Recipes r
                 JOIN Users u ON r.UserID = u.ID
@@ -50,7 +51,7 @@ public class JdbcRecipeContentRepository {
     }
 
     // SAVE NEW RESEP
-    Integer save(Recipe recipe) {
+    public Integer save(Recipe recipe) {
         String sql = """
                 INSERT INTO Recipes ( Title, Imagepath,Description,Ingredients,InstructionS,Duration,UserID) VALUES(?,?,?,?,?,CAST(? AS INTERVAL),?)
                 RETURNING ID

@@ -1,0 +1,26 @@
+<div th:fragment="pagination" class="wrapper-pagination">
+    <nav class="pagination">
+        <ul class="pagination-container"
+            th:with="endPage=${currentPage + 1 > totalPage ? totalPage : currentPage + 1},
+                     startPage=${endPage - 2 < 1 ? 1 : endPage - 2}">
+            <!-- Previous Button -->
+            <li>
+                <a th:href="@{/admin/usermanagement(page=${currentPage - 1}, filter=${filter})}" aria-label="Previous" th:class="${currentPage}==1 ? 'disabled' : null">
+                    <span aria-hidden="true">Prev</span>
+                </a>
+            </li>
+
+            <!-- Page Numbers -->
+            <li th:each="i : ${#numbers.sequence(startPage, endPage)}">
+                <a th:href="@{/admin/usermanagement(page=${i}, filter=${filter})}" th:text="${i}" th:class="${currentPage}==${i} ? 'disabled' : null"></a>
+            </li>
+
+            <!-- Next Button -->
+            <li>
+                <a th:href="@{/admin/usermanagement(page=${currentPage + 1}, filter=${filter})}" aria-label="Next" th:class="${currentPage}==${totalPage} ? 'disabled' : null">
+                    <span aria-hidden="true">Next</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</div>
