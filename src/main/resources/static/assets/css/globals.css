@@ -425,3 +425,18 @@ input {
     background-color: var(--toast-green-fg);
     mask-size: contain;
 }
+
+.logo {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-yellow);
+  color: var(--accent-dark);
+}
+
+.logo svg {
+  transform: rotate(-15deg);
+}
