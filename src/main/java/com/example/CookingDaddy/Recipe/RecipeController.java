@@ -37,7 +37,6 @@ public class RecipeController {
 
 	@GetMapping("/recipe/{id}")
 	public String showrecipepage(@PathVariable("id") int id, Model model, HttpSession session) {
-
 		String loggedinuser = (String) session.getAttribute("username");
 		VoteType vote = null;
 		Integer userID = (Integer) session.getAttribute("userID");
