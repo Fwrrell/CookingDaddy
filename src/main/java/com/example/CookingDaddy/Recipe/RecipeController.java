@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -79,7 +80,7 @@ public class RecipeController {
         model.addAttribute("recipe", recipe);
         model.addAttribute("comment", jdbcReviewRepliesRepository.showReviewsandRepliesbyID(id));
         model.addAttribute("title", recipe);
-        model.addAttribute("imagepath",recipe);
+        model.addAttribute("imagepath", recipe);
         model.addAttribute("authorname", recipe);
         model.addAttribute("steps", step);
         model.addAttribute("ingredients", ingredient);
@@ -112,8 +113,8 @@ public class RecipeController {
     public String dovote(@PathVariable("id") Integer id, @RequestParam("type") String type, HttpSession session) {
         Integer userID = (Integer) session.getAttribute("userID");
 
-        if(userID==null){
-            return  "redirect:/login";
+        if (userID == null) {
+            return "redirect:/login";
         }
         jdbcVoteRepository.saveorupdate(userID, id, type);
         return "redirect:/recipe/" + id;
@@ -161,13 +162,13 @@ public class RecipeController {
 
         Integer loggedinID = (Integer) session.getAttribute("userID");
 
-        Path folder =Path.of( "src/main/resources/static/uploads");
-        String pathurl= "/assets/default-recipe.jpg";
+        Path folder = Path.of("src/main/resources/static/uploads");
+        String pathurl = "/assets/default-recipe.jpg";
         Files.createDirectories(folder);
         if (!file.isEmpty()) {
             // Di dalam proses upload:
             String namaFile = UUID.randomUUID().toString() + ".jpg";// biar tidak bentrok nama file
-            Path tujuan = folder.resolve(namaFile);  // menggabungkan path dengan namafiles
+            Path tujuan = folder.resolve(namaFile); // menggabungkan path dengan namafiles
             Files.copy(file.getInputStream(), tujuan); // pemrosesan transfer file biner ke folder
             pathurl = "/uploads/" + namaFile;
         }
@@ -182,6 +183,52 @@ public class RecipeController {
         }
 
         return "redirect:/recipe/" + recipeid;
+    }
+
+    // comment
+    @PostMapping("/recipe/{id}/comments")
+    public String addcomment(@PathVariable("id") int id, @RequestParam("comment") String comment, HttpSession session,
+            RedirectAttributes redirectAttributes) {
+        Integer userID = (Integer) session.getAttribute("userID");
+        if (userID == null) {
+            return "redirect:/login";
+        }
+        String text = comment.strip();
+        if (text.isEmpty() || text.length() > 250) {
+            redirectAttributes.addFlashAttribute("commenterror",
+                    "Komentar tidak boleh kosong atau lebih dari 250 karakter");
+                     return "redirect:/recipe/" + id;
+        }
+
+        jdbcReviewRepliesRepository.addReview(id, userID, text);
+        return "redirect:/recipe/" + id;
+
+    }
+
+    @PostMapping("/recipe/{recipeId}/reviews/{reviewId}/replies")
+    public String addReply(@PathVariable("recipeId") int recipeId,
+            @PathVariable("reviewId") int reviewId,
+            @RequestParam("comment") String comment,
+            HttpSession session, RedirectAttributes redirectAttributes) {
+        Integer userID = (Integer) session.getAttribute("userID");
+        if (userID == null) {
+            return "redirect:/login";
+        }
+        String text = comment.strip();
+        if (text.isEmpty() || text.length() > 250) {
+            redirectAttributes.addFlashAttribute("commenterror",
+                    "Balasan tidak valid");
+                     return "redirect:/recipe/" + recipeId + "#review-" + reviewId;
+        }
+
+        int diubah=jdbcReviewRepliesRepository.addReply(recipeId, reviewId, userID, comment);
+        if(diubah==0){
+            redirectAttributes.addFlashAttribute("commentnotfound","Komentar tidak ditemukan");
+             return "redirect:/recipe/" + recipeId;
+        }
+
+        
+          return "redirect:/recipe/" + recipeId + "#review-" + reviewId;
     }
 
 }

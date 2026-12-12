@@ -396,3 +396,30 @@ main {
 .comment input::placeholder {
   color: #9ca3af;
 }
+
+.review-card {
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  margin-bottom: 16px;
+}
+
+.review-card p,
+.reply-card p {
+  margin: 8px 0 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.replies {
+  margin: 16px 0 0 20px;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent-yellow);
+}
+
+.reply-card {
+  padding: 12px;
+  margin-top: 8px;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+}
