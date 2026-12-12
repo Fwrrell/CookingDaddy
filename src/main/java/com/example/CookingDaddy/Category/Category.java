@@ -1,13 +1,12 @@
 package com.example.CookingDaddy.Category;
 
 import lombok.AllArgsConstructor;
-import lombok.Data;
-;
+import lombok.Data;;
 
-@Data 
-@AllArgsConstructor 
+@Data
+@AllArgsConstructor
 public class Category {
-    
-private Integer id;
+
+    private Integer id;
     private String name;
 }

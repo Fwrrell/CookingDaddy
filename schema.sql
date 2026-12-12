@@ -41,7 +41,6 @@ CREATE TABLE Recipes (
 );
 
 CREATE TABLE RecipeCategories (
-<<<<<<< HEAD
 	RecipeID INT NOT NULL REFERENCES Recipes (ID) ON DELETE CASCADE,
 	CategoryID INT  NOT NULL REFERENCES Categories (ID) ON DELETE CASCADE
 );
@@ -49,33 +48,16 @@ CREATE TABLE RecipeCategories (
 CREATE TABLE Bookmarks (
 	UserID INT NOT NULL REFERENCES Users (ID) ON DELETE CASCADE,
     RecipeID INT NOT NULL REFERENCES Recipes (ID) ON DELETE CASCADE
-=======
-	RecipeID INT  NOT NULL REFERENCES Recipes (ID)  ON DELETE CASCADE,
-	CategoryID INT  REFERENCES Categories (ID) NOT NULL
-);
-
-CREATE TABLE Bookmarks (
-	UserID INT REFERENCES Users (ID) NOT NULL,
-    RecipeID INT NOT NULL  REFERENCES Recipes (ID) ON DELETE CASCADE,
-    PRIMARY KEY(UserID,RecipeID)
-
->>>>>>> main
 );
 
 CREATE TABLE Reviews (
       ID SERIAL PRIMARY KEY,
-<<<<<<< HEAD
       UserID INT NOT NULL REFERENCES Users (ID) ON DELETE CASCADE,
       RecipeID INT NOT NULL  REFERENCES Recipes (ID) ON DELETE CASCADE,
-=======
-      UserID INT REFERENCES Users (ID) NOT NULL,
-      RecipeID INT  NOT NULL REFERENCES Recipes (ID) ON DELETE CASCADE,
->>>>>>> main
       Comment varchar(250) NOT NULL
 );
 
 CREATE TABLE Replies (
-<<<<<<< HEAD
 	ID SERIAL PRIMARY KEY,
 	UserID INT NOT NULL REFERENCES Users (ID) ON DELETE CASCADE,
 	RecipeID INT NOT NULL REFERENCES Recipes (ID) ON DELETE CASCADE,
@@ -87,21 +69,6 @@ CREATE TABLE Votes (
      UserID INT NOT NULL REFERENCES Users (ID) ON DELETE CASCADE,
      RecipeID INT NOT NULL REFERENCES Recipes (ID) ON DELETE CASCADE,
      Vote vote NOT NULL
-=======
-     ID SERIAL PRIMARY KEY,
-     UserID INT REFERENCES Users (ID) NOT NULL,
-     RecipeID INT NOT NULL REFERENCES Recipes (ID) ON DELETE CASCADE,
-     Comment varchar(250) NOT NULL,
-    ReviewID INT REFERENCES Reviews(ID) NOT NULL
-);
-
-CREATE TABLE Votes (
-     UserID INT   REFERENCES Users (ID) NOT NULL, 
-     RecipeID INT   NOT NULL REFERENCES Recipes (ID)  ON DELETE CASCADE,
-     Vote vote NOT NULL,
-    --  supaya 1 orang hanya bisa melakukan vote / downvote
-     PRIMARY KEY(UserID, RecipeID) 
->>>>>>> main
 );
 
 --dummy data users

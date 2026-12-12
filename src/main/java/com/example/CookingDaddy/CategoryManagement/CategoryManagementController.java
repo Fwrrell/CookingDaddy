@@ -16,6 +16,16 @@ public class CategoryManagementController {
             @RequestParam(required = false) String sort,
             Model model) {
 
+         String key = (filter == null) ? "" : filter;
+
+        if (page == null) {
+            page = 1;
+        }
+
+        if (sort == null) {
+            sort = "Asc name";
+        }
+
         
         
         return "Admin/CategoryManagement";
