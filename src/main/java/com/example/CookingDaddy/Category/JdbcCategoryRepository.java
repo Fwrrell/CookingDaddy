@@ -76,6 +76,27 @@ public class JdbcCategoryRepository implements CategoryRepository {
 		recipe.setUserID(resultSet.getInt("userid"));
 		recipe.setUsername(resultSet.getString("authorname"));
 
-		return recipe;
-	}
+    //menampilkan satu resep punya berapa kategori
+    public List<Category> findCategoriesByRecipeId(int recipeId) {
+    String sql = """
+            SELECT c.ID, c.Name
+            FROM Categories c
+            JOIN RecipeCategories rc ON c.ID = rc.CategoryID
+            WHERE rc.RecipeID = ?
+            """;
+          return   jdbcTemplate.query(sql, this::maprowtocategory,recipeId);
+    }
+
+    public List<Category> findCategoriesTOP(int userID){
+          String sql = """
+        SELECT c.ID, c.Name
+        FROM Categories c
+        JOIN RecipeCategories rc ON c.ID = rc.CategoryID
+        JOIN Recipes r ON r.ID = rc.RecipeID
+        WHERE r.UserID = ?
+        GROUP BY c.ID, c.Name
+        ORDER BY COUNT(r.ID) DESC, c.Name ASC
+        """;
+         return jdbcTemplate.query(sql, this::maprowtocategory, userID);
+    }
 }

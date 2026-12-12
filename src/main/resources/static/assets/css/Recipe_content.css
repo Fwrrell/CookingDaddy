@@ -125,9 +125,10 @@ main {
 .recipe-actions button:hover {
   background-color: #f0f0f0;
 }
+
 /* warna kalau di klik */
-.recipe-actions button.is-active{
-   color: #1d4ed8;
+.recipe-actions button.is-active {
+  color: #1d4ed8;
   background-color: #dbeafe;
   border-color: #2563eb;
 }
@@ -168,6 +169,33 @@ main {
   letter-spacing: 0.04em;
 }
 
+.container-desc {
+  padding: 16px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+}
+
+#recipeDesc {
+ margin: 0;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  /* Batas maksimal baris */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+
+}
+
+.d-none {
+  display: none;
+}
+
+
 .categories {
   display: flex;
   width: 100%;
@@ -178,6 +206,12 @@ main {
   height: 250px;
   border-radius: var(--radius-lg);
   overflow: hidden;
+}
+
+.recipe-header {
+  position: sticky;
+  top: 16px;
+  align-self: start;
 }
 
 .recipe-body {
@@ -322,6 +356,8 @@ main {
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
 }
+
+
 
 .body-comment::-webkit-scrollbar {
   display: block;

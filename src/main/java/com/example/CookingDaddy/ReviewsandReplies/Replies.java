@@ -11,6 +11,7 @@ import lombok.Data;
 public class Replies {
     Integer ID;
     Integer UserId;
+    String comment;
     String username;
     Integer ReviewId;
 }

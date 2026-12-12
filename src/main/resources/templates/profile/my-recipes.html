@@ -32,7 +32,7 @@
       <!-- Main Section-->
       <main class="gap-6">
         <!-- Sidebar Section -->
-        <sidebar-profile active="my-recipes"></sidebar-profile>
+        <sidebar-profile active="my-recipes" th:attr="recipe-count=${recipeCount}"></sidebar-profile>
 
         <div class="content flex-col">
           <div class="content-header justify-between items-center">
@@ -47,6 +47,7 @@
               <button
                 type="submit"
                 class="btn btn-primary btn-action-changes pointer font-semibold gap-2"
+                  th:onclick="|window.location.href='@{/addrecipe}'|"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
