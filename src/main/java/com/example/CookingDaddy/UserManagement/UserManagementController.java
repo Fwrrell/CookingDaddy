@@ -90,9 +90,4 @@ public class UserManagementController {
 
         return "redirect:/admin/usermanagement";
     }
-
-    @GetMapping("/categorymanagement")
-    public String categoryManagementView() {
-        return "Admin/CategoryManagement";
-    }
 }
