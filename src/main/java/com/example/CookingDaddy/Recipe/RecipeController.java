@@ -43,7 +43,7 @@ public class RecipeController {
         String loggedinuser = (String) session.getAttribute("username");
         VoteType vote=null;
         Integer userID=(Integer) session.getAttribute("userID");
-        Recipe recipe = jdbcRecipeContentRepository.findbyID(id).orElseThrow();
+        Recipe recipe = jdbcRecipeContentRepository.findbyId(id).orElseThrow();
         if(userID==null){
             return  "redirect:/login";
         }
