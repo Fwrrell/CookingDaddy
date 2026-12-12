@@ -20,7 +20,7 @@ CREATE TABLE Users (
 	Password VARCHAR(60) NOT NULL,
 	Location VARCHAR(255) NULL,
 	Bio TEXT  NULL,
-	Role role NOT NULL
+	Role role NOT NULL,
 );
 
 CREATE TABLE Categories (
@@ -66,9 +66,11 @@ CREATE TABLE Replies (
 );
 
 CREATE TABLE Votes (
-     UserID INT NOT NULL REFERENCES Users (ID) ON DELETE CASCADE,
-     RecipeID INT NOT NULL REFERENCES Recipes (ID) ON DELETE CASCADE,
-     Vote vote NOT NULL
+     UserID INT REFERENCES Users (ID) NOT NULL, 
+     RecipeID INT NOT NULL REFERENCES Recipes (ID)  ON DELETE CASCADE,
+     Vote vote NOT NULL,
+    --  supaya 1 orang hanya bisa melakukan vote / downvote
+     PRIMARY KEY(UserID, RecipeID) 
 );
 
 --dummy data users
