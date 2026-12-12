@@ -4,9 +4,29 @@ class Navbar extends HTMLElement {
       <nav class="justify-between">
         <div class="left-side items-center gap-6">
           <!-- Logo -->
-          <div class="profile items-center"></div>
+          <div class="logo">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-chef-hat preview-icon"
+            >
+              <path d="M10 11v5" />
+              <path d="M14 11v5" />
+              <path
+                d="M6 12.65c0-.457-.316-.844-.727-1.041A4 4 0 0 1 7.52 4.034a1.53 1.53 0 0 0 1.367-.547 4 4 0 0 1 6.225 0 1.53 1.53 0 0 0 1.367.547 4 4 0 0 1 2.248 7.575c-.411.197-.727.584-.727 1.04V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"
+              />
+              <path d="M6 16h12" />
+            </svg>
+          </div>
           <div class="list-menu flex text-base">
-            <a class="pill" href="/Home.html">
+            <a class="pill" href="/home">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="16"
