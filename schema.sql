@@ -98,7 +98,7 @@ INSERT INTO Recipes (Title, ImagePath, Description, Ingredients, Instructions,Du
 VALUES
     (
         'Nasi Goreng Kampung Spesial',
-        '{PATH}',
+        '/uploads/nasigorengkampung.jpg',
         'Nasi goreng khas rumahan dengan bumbu ulek terasi dan telur mata sapi.',
         '2 piring nasi putih, 3 siung bawang merah, 2 siung bawang putih, 5 cabai rawit, 1 sdt terasi, kecap manis, garam',
         'Haluskan bumbu, Tumis bumbu hingga harum, Masukkan nasi dan kecap manis, aduk rata hingga matang',
@@ -107,7 +107,7 @@ VALUES
     ),
     (
         'Ayam Bakar Madu',
-        '{PATH}',
+        '/uploads/ayambakarmadu.jpg',
         'Ayam ungkep empuk dengan olesan madu dan mentega yang gurih manis.',
         '1 ekor ayam potong 4, 3 sdm madu, 2 sdm mentega, 4 siung bawang putih, ketumbar, lengkuas, daun salam',
         'Ungkep ayam bersama bumbu halus hingga air menyusut, Olesi campuran madu dan mentega, Bakar hingga kecokelatan',
@@ -116,7 +116,7 @@ VALUES
     ),
 	(
         'Tumis Kangkung Terasi',
-        '{PATH}',
+        '/uploads/tumiskangkungterasi.jpg',
         'Tumisan kangkung renyah dengan aroma terasi dan bawang putih yang menggugah selera.',
         '2 ikat kangkung segar, 4 siung bawang merah, 3 siung bawang putih, 5 cabai rawit merah, 1 sdt terasi bakar, 1 sdm saus tiram, garam, gula, sedikit air',
        'Tumis irisan bawang dan cabai hingga harum, masukkan terasi, Besarkan api, masukkan kangkung dan bumbu penyedap, Aduk cepat sekitar 2 menit agar kangkung tetap hijau dan renyah',
@@ -125,7 +125,7 @@ VALUES
     ),
 	(
         'Pisang Goreng Crispy',
-        '{PATH}',
+        '/uploads/pisanggorengcrispy.jpg',
         'Camilan pisang kepok manis yang dibalut tepung renyah di luar dan lembut di dalam.',
         '1 sisir pisang kepok matang, 150 gr tepung terigu, 50 gr tepung beras, 2 sdm gula pasir, 1/4 sdt garam, vanili bubuk, air es secukupnya, minyak goreng',
         'Campur tepung terigu, tepung beras, gula, garam, vanili, dan air es hingga adonan mengental, Kupas pisang dan belah membentuk kipas, celupkan ke adonan, Goreng dalam minyak panas hingga kuning keemasan',
@@ -133,7 +133,7 @@ VALUES
 	    4
     ),(
         'Puding Cokelat Vla Vanila',
-        '{PATH}',
+        '/uploads/pudingcoklatvla.jpg',
         'Makanan penutup puding cokelat lembut yang disajikan dingin dengan siraman vla vanila manis.',
         '1 bungkus agar-agar cokelat, 700 ml susu cair cokelat, 100 gr gula pasir, 50 gr dark cooking chocolate, 1 sdm maizena, 250 ml susu cair putih, 1/2 sdt pasta vanila',
         'Masak agar-agar, susu cokelat, gula, dan dark chocolate hingga mendidih lalu tuang ke cetakan, Masak susu putih, gula, maizena, dan vanila hingga mengental untuk vla, Sajikan puding dingin dengan vla di atasnya',
@@ -142,7 +142,7 @@ VALUES
     ),
     (
         'Bubur Ayam Komplit',
-        '{PATH}',
+        '/uploads/buburayam.jpg',
         'Menu sarapan bubur nasi gurih dengan suwiran ayam, cakwe, kacang kedelai goreng, dan kuah kaldu kuning.',
         '200 gr beras, 1.5 liter air kaldu ayam, 250 gr dada ayam suwir, 1 batang cakwe iris, kacang kedelai goreng, bawang goreng, seledri, kecap manis, kerupuk',
        'Masak beras bersama air kaldu dan daun salam sambil terus diaduk hingga menjadi bubur lembut, Tata bubur di mangkuk, beri suwiran ayam, cakwe, kedelai, dan daun seledri, Siram sedikit kuah kaldu dan kecap manis',
@@ -151,7 +151,7 @@ VALUES
     ),
     (
         'Roti Bakar Keju Cokelat',
-        '{PATH}',
+        '/uploads/rotibakarkeju.jpg',
         'Sarapan praktis roti tawar panggang mentega dengan isian keju parut dan meses cokelat lumer.',
         '4 lembar roti tawar tebal, 2 sdm mentega, 50 gr keju cheddar parut, 3 sdm meses cokelat, 2 sdm susu kental manis',
        'Olesi kedua sisi roti tawar dengan mentega, Isi bagian tengah roti dengan keju parut, meses, dan susu kental manis lalu tutup dengan roti lainnya, Panggang di atas teflon hingga kedua sisi kecokelatan dan renyah',
