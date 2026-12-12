@@ -2,9 +2,11 @@ package com.example.CookingDaddy.Category;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 
+import org.postgresql.util.PGInterval;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -12,34 +14,14 @@ import org.springframework.stereotype.Repository;
 import com.example.CookingDaddy.Recipe.Recipe;
 
 @Repository
-public class JdbcCategoryRepository implements CategoryRepositorty {
+public class JdbcCategoryRepository implements CategoryRepository {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
-    Category maprowtocategory(ResultSet resultSet, int rowNum) throws SQLException {
-        return new Category(
-                resultSet.getInt("id"),
-                resultSet.getString("name"));
-    }
-
-    private Recipe mapRowToRecipe(ResultSet resultSet, int rowNum) throws SQLException {
-
-        return new Recipe(
-                resultSet.getInt("ID"),
-                resultSet.getString("title"),
-                resultSet.getString("imagepath"),
-                resultSet.getString("Description"),
-                resultSet.getString("Ingredients"),
-                resultSet.getString("Instructions"),
-                resultSet.getString("duration"),
-                resultSet.getInt("UserID"),
-                resultSet.getString("authorname"));
-    }
-
     // tampilkan semua kategori
-    public List<Category> findALLcatgeories() {
+    public List<Category> findAll() {
         String sql = "SELECT ID, Name FROM Categories ORDER BY Name ASC";
-        return jdbcTemplate.query(sql, this::maprowtocategory);
+        return jdbcTemplate.query(sql, this::mapRowToCategory);
     }
 
     // mengsave ke category saat (save resep baru)
@@ -71,7 +53,11 @@ public class JdbcCategoryRepository implements CategoryRepositorty {
                 JOIN RecipeCategories rc ON c.ID = rc.CategoryID
                 WHERE rc.RecipeID = ?
                 """;
-        return jdbcTemplate.query(sql, this::maprowtocategory, recipeId);
+        return jdbcTemplate.query(sql, this::mapRowToCategory, recipeId);
+    }
+
+    private Category mapRowToCategory(ResultSet resultSet, int rowNum) throws SQLException {
+        return new Category(resultSet.getInt("id"), resultSet.getString("name"));
     }
 
     @Override
@@ -88,7 +74,7 @@ public class JdbcCategoryRepository implements CategoryRepositorty {
             return -1;
         }
     }
-    
+
     @Override
     public List<Category> show(String filter, String sort, int start, int show) {
         // TODO Auto-generated method stub
@@ -104,14 +90,14 @@ public class JdbcCategoryRepository implements CategoryRepositorty {
         String sql = "SELECT * FROM categories WHERE name ILIKE ? ORDER BY " + sortBy + " LIMIT ? OFFSET ?";
 
         try {
-            List<Category> categories = jdbcTemplate.query(sql, this::maprowtocategory, key, show, start);
+            List<Category> categories = jdbcTemplate.query(sql, this::mapRowToCategory, key, show, start);
             return categories;
         } catch (Exception e) {
             e.printStackTrace();
             return null;
         }
     }
-    
+
     @Override
     public void addNewCategory(String name) {
         // TODO Auto-generated method stub
@@ -132,7 +118,7 @@ public class JdbcCategoryRepository implements CategoryRepositorty {
         String sql = "SELECT * FROM categories WHERE name = ?";
 
         try {
-            List<Category> category = jdbcTemplate.query(sql, this::maprowtocategory, name);
+            List<Category> category = jdbcTemplate.query(sql, this::mapRowToCategory, name);
             return Optional.of(category.get(0));
         } catch (Exception e) {
             // TODO: handle exception
@@ -140,4 +126,25 @@ public class JdbcCategoryRepository implements CategoryRepositorty {
             return Optional.empty();
         }
     }
+
+    private Recipe mapRowToRecipe(ResultSet resultSet, int rowNum) throws SQLException {
+        PGInterval interval = resultSet.getObject("duration", PGInterval.class);
+
+        Duration duration = Duration.ofHours(interval.getHours())
+                .plusMinutes(interval.getMinutes());
+
+        Recipe recipe = new Recipe();
+        recipe.setID(resultSet.getInt("ID"));
+        recipe.setTitle(resultSet.getString("title"));
+        recipe.setImagepath(resultSet.getString("imagepath"));
+        recipe.setDescription(resultSet.getString("description"));
+        recipe.setIngredients(resultSet.getString("ingredients"));
+        recipe.setInstruction(resultSet.getString("instructions"));
+        recipe.setDuration(duration);
+        recipe.setUserID(resultSet.getInt("userid"));
+        recipe.setUsername(resultSet.getString("authorname"));
+
+        return recipe;
+    }
+
 }

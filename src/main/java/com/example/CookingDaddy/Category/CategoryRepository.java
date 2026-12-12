@@ -5,8 +5,8 @@ import java.util.Optional;
 
 import com.example.CookingDaddy.Recipe.Recipe;
 
-public interface CategoryRepositorty {
-    List<Category> findALLcatgeories();
+public interface CategoryRepository {
+    List<Category> findAll();
 
     int addCategoryToRecipe(int recipeId, int categoryId);
 
@@ -23,4 +23,4 @@ public interface CategoryRepositorty {
     void addNewCategory(String name);
 
     void deleteCategory(String name);
-}
+} 
