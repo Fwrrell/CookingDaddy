@@ -12,6 +12,8 @@ import com.example.CookingDaddy.Category.CategoryService;
 import com.example.CookingDaddy.Recipe.Recipe;
 import com.example.CookingDaddy.Recipe.RecipeService;
 
+import jakarta.servlet.http.HttpSession;
+
 @Controller
 public class ExploreController {
 	@Autowired
@@ -27,11 +29,17 @@ public class ExploreController {
 			Model model,
 			@RequestParam(name = "titleFilter", required = false) String titleFilter,
 			@RequestParam(name = "categoryFilters", required = false) List<Integer> categoryFilters,
-			@RequestParam(name = "page", required = false, defaultValue = "1") Integer page) {
+			@RequestParam(name = "page", required = false, defaultValue = "1") Integer page,
+			HttpSession session) {
 		try {
 			model.addAttribute("categories", categoryService.findAll());
 		} catch (Exception e) {
 			model.addAttribute("categories", null);
+		}
+
+		String username = (String) session.getAttribute("username");
+		if (username == null) {
+			return "redirect:/login";
 		}
 
 		page = Math.max(page, 1);
@@ -40,7 +48,8 @@ public class ExploreController {
 		model.addAttribute("categoryFilters", categoryFilters);
 
 		try {
-			List<Recipe> recipes = recipeService.findAll(titleFilter, categoryFilters, RECIPES_PER_PAGE, (page - 1) * RECIPES_PER_PAGE);
+			List<Recipe> recipes = recipeService.findAll(titleFilter, categoryFilters, RECIPES_PER_PAGE,
+					(page - 1) * RECIPES_PER_PAGE);
 			model.addAttribute("recipes", recipes);
 
 			long totalRecipeCount = recipeService.getTotalCount(titleFilter, categoryFilters);
