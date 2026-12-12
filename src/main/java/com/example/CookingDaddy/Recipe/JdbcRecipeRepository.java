@@ -5,6 +5,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import org.postgresql.util.PGInterval;
@@ -21,7 +22,7 @@ public class JdbcRecipeRepository implements RecipeRepository {
 	private JdbcTemplate jdbcTemplate;
 
 	@Override
-	public List<Recipe> findAll() {
+	public List<Recipe> findAll(RecipeFilter recipeFilter) {
 		String sql = "" +
 				"SELECT " +
 				"    r.*, " +
@@ -46,9 +47,85 @@ public class JdbcRecipeRepository implements RecipeRepository {
 				"        COUNT(*) FILTER (WHERE vote = 'downvote') AS downvotes " +
 				"    FROM Votes " +
 				"    GROUP BY recipeid " +
-				") v ON r.ID = v.recipeid; ";
+				") v ON r.ID = v.recipeid ";
 
-		return jdbcTemplate.query(sql, this::mapRowToRecipe);
+		List<String> conditions = new ArrayList<>();
+		List<Object> params = new ArrayList<>();
+
+		if (recipeFilter.getTitle() != null) {
+			conditions.add("r.Title ILIKE ?");
+			params.add('%' + recipeFilter.getTitle() + '%');
+		}
+
+		if (recipeFilter.getCategoryIDs() != null) {
+			String placeholder = String.join(",", Collections.nCopies(recipeFilter.getCategoryIDs().size(), "?"));
+			String conditionString = "" +
+					"EXISTS ( " +
+					"    SELECT 1 " +
+					"    FROM RecipeCategories rc " +
+					"    WHERE rc.RecipeID = r.ID AND rc.CategoryID IN (%s) " +
+					"    GROUP BY rc.RecipeID " +
+					"    HAVING COUNT(DISTINCT rc.CategoryID) = ? " +
+					")".formatted(placeholder);
+
+			conditions.add(conditionString);
+			params.addAll(recipeFilter.getCategoryIDs());
+			params.add(recipeFilter.getCategoryIDs().size());
+		}
+
+		if (!conditions.isEmpty()) {
+			sql += " WHERE " + String.join(" AND ", conditions) + " ";
+		}
+
+		if (recipeFilter.getLimit() != null) {
+			sql += " LIMIT ? ";
+			params.add(recipeFilter.getLimit());
+		}
+
+		if (recipeFilter.getOffset() != null) {
+			sql += "OFFSET ?";
+			params.add(recipeFilter.getOffset());
+		}
+
+		return jdbcTemplate.query(sql, this::mapRowToRecipe, params.toArray());
+	}
+
+	@Override
+	public Long getTotalCount(RecipeFilter recipeFilter) {
+		String sql = "" +
+			"SELECT COUNT(r.ID) as count " +
+			"FROM Recipes r " +
+			"";
+
+		List<String> conditions = new ArrayList<>();
+		List<Object> params = new ArrayList<>();
+
+		if (recipeFilter.getTitle() != null) {
+			conditions.add("r.Title ILIKE ?");
+			params.add('%' + recipeFilter.getTitle() + '%');
+		}
+
+		if (recipeFilter.getCategoryIDs() != null) {
+			String placeholder = String.join(",", Collections.nCopies(recipeFilter.getCategoryIDs().size(), "?"));
+			String conditionString = "" +
+					"EXISTS ( " +
+					"    SELECT 1 " +
+					"    FROM RecipeCategories rc " +
+					"    WHERE rc.RecipeID = r.ID AND rc.CategoryID IN (%s) " +
+					"    GROUP BY rc.RecipeID " +
+					"    HAVING COUNT(DISTINCT rc.CategoryID) = ? " +
+					")".formatted(placeholder);
+
+			conditions.add(conditionString);
+			params.addAll(recipeFilter.getCategoryIDs());
+			params.add(recipeFilter.getCategoryIDs().size());
+		}
+
+		if (!conditions.isEmpty()) {
+			sql += " WHERE " + String.join(" AND ", conditions);
+		}
+
+		return jdbcTemplate.queryForObject(sql, Long.class, params.toArray());
 	}
 
 	private Recipe mapRowToRecipe(ResultSet rs, int rowNum) throws SQLException {
