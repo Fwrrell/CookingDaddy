@@ -1,5 +1,7 @@
 package com.example.CookingDaddy.Profile;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.autoconfigure.WebMvcProperties.Apiversion.Use;
 import org.springframework.stereotype.Controller;
@@ -9,7 +11,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.CookingDaddy.Category.JdbcCategoryRepository;
+import com.example.CookingDaddy.Recipe.JdbcBookmarkRepository;
 import com.example.CookingDaddy.Recipe.JdbcRecipeContentRepository;
+import com.example.CookingDaddy.Recipe.Recipe;
 import com.example.CookingDaddy.User.JdbcUserRepository;
 import com.example.CookingDaddy.User.User;
 import com.example.CookingDaddy.User.UserService;
@@ -31,49 +35,70 @@ public class ProfileController {
   @Autowired
   JdbcCategoryRepository jdbcCategoryRepository;
 
+  @Autowired
+  JdbcBookmarkRepository jdbcBookmarkRepository;
+
   @GetMapping("/profile")
   public String profileView() {
     return "redirect:/profile/user-data";
   }
 
   @GetMapping("/profile/user-data")
-  public String userDataView(Model model,HttpSession session) {
-    String username=(String)session.getAttribute("username");
-    if(username==null){
-      return  "redirect:/login";
+  public String userDataView(Model model, HttpSession session) {
+    String username = (String) session.getAttribute("username");
+    if (username == null) {
+      return "redirect:/login";
     }
-    User user=userService.getUser(username).orElseThrow();
-    Integer recipecount=jdbcRecipeContentRepository.count(user.getId());
-    model.addAttribute("user",user);
-     model.addAttribute("recipeCount",recipecount);
-     model.addAttribute("favoriteCategories",jdbcCategoryRepository.findCategoriesTOP(user.getId()));
-
+    User user = userService.getUser(username).orElseThrow();
+    Integer recipecount = jdbcRecipeContentRepository.count(user.getId());
+    model.addAttribute("user", user);
+    model.addAttribute("recipeCount", recipecount);
+    model.addAttribute("favoriteCategories", jdbcCategoryRepository.findCategoriesTOP(user.getId()));
+    model.addAttribute("bookmarkCount", jdbcBookmarkRepository.showallbookmark(user.getId()).size());
     return "profile/user-data";
 
   }
 
   @PostMapping("/profile/user-data")
-  public String updateprofile(@RequestParam("name") String name,@RequestParam("username") String username,@RequestParam("email") String email,@RequestParam("location") String location,@RequestParam("bio") String bio,HttpSession session){
-    String usernameLama=(String)session.getAttribute("username");
-    if(usernameLama==null){
-      return  "redirect:/login";
+  public String updateprofile(@RequestParam("name") String name, @RequestParam("username") String username,
+      @RequestParam("email") String email, @RequestParam("location") String location, @RequestParam("bio") String bio,
+      HttpSession session) {
+    String usernameLama = (String) session.getAttribute("username");
+    if (usernameLama == null) {
+      return "redirect:/login";
     }
-    User user=userService.getUser(usernameLama).orElseThrow();
-      jdbcUserRepository.updateProfile(user.getId(), name, username, email, location, bio);
-      session.setAttribute("username", username);
-      return  "redirect:/profile/user-data";
+    User user = userService.getUser(usernameLama).orElseThrow();
+    jdbcUserRepository.updateProfile(user.getId(), name, username, email, location, bio);
+    session.setAttribute("username", username);
+    return "redirect:/profile/user-data";
   }
- 
 
   @GetMapping("/profile/my-recipes")
-  public String myRecipesView(Model model ,HttpSession session) {
-     String username=(String)session.getAttribute("username");
-    if(username==null){
-      return  "redirect:/login";
+  public String myRecipesView(Model model, HttpSession session) {
+    String username = (String) session.getAttribute("username");
+    if (username == null) {
+      return "redirect:/login";
     }
-      User user=userService.getUser(username).orElseThrow();
-     Integer recipecount=jdbcRecipeContentRepository.count(user.getId());
-     model.addAttribute("recipeCount",recipecount);
+    User user = userService.getUser(username).orElseThrow();
+    Integer recipecount = jdbcRecipeContentRepository.count(user.getId());
+    model.addAttribute("recipeCount", recipecount);
+    model.addAttribute("bookmarkCount", jdbcBookmarkRepository.showallbookmark(user.getId()).size());
     return "profile/my-recipes";
+  }
+
+  @GetMapping("/profile/bookmark")
+  public String bookmark(Model model, HttpSession session) {
+    String username = (String) session.getAttribute("username");
+    if (username == null) {
+      return "redirect:/login";
+    }
+    User user = userService.getUser(username).orElseThrow();
+    List<Recipe> bookmark = jdbcBookmarkRepository.showallbookmark(user.getId());
+    model.addAttribute("bookmarkCount", bookmark.size());
+    model.addAttribute("recipeCount", jdbcRecipeContentRepository.count(user.getId()));
+    model.addAttribute("showbookmark", bookmark);
+
+    return "profile/bookmark";
+
   }
 }
