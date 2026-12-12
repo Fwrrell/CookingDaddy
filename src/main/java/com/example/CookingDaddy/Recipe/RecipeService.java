@@ -10,8 +10,15 @@ public class RecipeService {
 	@Autowired
 	private RecipeRepository recipeRepository;
 
-	public List<Recipe> findAll() {
-		return recipeRepository.findAll();
+	public List<Recipe> findAll(String titleFilter, List<Integer> categoryFilters, int limit, int offset) {
+		return recipeRepository.findAll(new RecipeFilter(titleFilter, categoryFilters, limit, offset));
+	}
+
+	public Long getTotalCount(String titleFilter, List<Integer> categoryFilters) {
+		RecipeFilter recipeFilter = new RecipeFilter();
+		recipeFilter.setTitle(titleFilter);
+		recipeFilter.setCategoryIDs(categoryFilters);
+		return recipeRepository.getTotalCount(recipeFilter);
 	}
 	
 }
