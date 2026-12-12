@@ -15,7 +15,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.example.CookingDaddy.User.JdbcUserRepository;
 import com.example.CookingDaddy.User.User;
 
-@Controller 
+@Controller
 @RequestMapping("/admin")
 public class UserManagementController {
 
@@ -26,11 +26,31 @@ public class UserManagementController {
     private UserManagementService userManagementService;
 
     @GetMapping("/usermanagement")
-    public String usermanagement(Model model) {
+    public String usermanagement(@RequestParam(required = false) Integer page,
+            @RequestParam(required = false) String filter,
+            @RequestParam(required = false) String sort,
+            Model model) {
 
-        List<User> users = jdbcUserRepository.getAllUsers();
+        String key = (filter == null) ? "" : filter;
 
-        model.addAttribute("users", users);
+        if (page == null) {
+            page = 1;
+        }
+
+        if (sort == null) {
+            sort = "Asc Username";
+        }
+
+        int totalUser = jdbcUserRepository.countTotalUsers(key);
+        int totalPage = (int) Math.ceil((double) totalUser / 5);
+        int currentPage = (page < 1 || page > totalPage) ? 1 : page;
+        int start = (currentPage - 1) * 5;
+
+        model.addAttribute("users", jdbcUserRepository.show(key, sort, start, 5));
+        model.addAttribute("currentPage", currentPage);
+        model.addAttribute("totalPage", totalPage);
+        model.addAttribute("filter", key);
+        model.addAttribute("sort", sort);
 
         return "Admin/UserManagement";
     }
@@ -55,11 +75,11 @@ public class UserManagementController {
 
     @PostMapping("/usermanagement/adduser")
     public String addUser(@RequestParam String username,
-                          @RequestParam String email, 
-                          @RequestParam String fullname,
-                          @RequestParam String role,
-                          RedirectAttributes redirectAttributes) {
-                            
+            @RequestParam String email,
+            @RequestParam String fullname,
+            @RequestParam String role,
+            RedirectAttributes redirectAttributes) {
+
         boolean addUserSuccess = userManagementService.addUser(username, email, fullname, role);
 
         if (addUserSuccess) {
@@ -67,7 +87,12 @@ public class UserManagementController {
         } else {
             redirectAttributes.addFlashAttribute("error", "Data user tidak berhasil ditambahkan");
         }
-                
+
         return "redirect:/admin/usermanagement";
+    }
+
+    @GetMapping("/categorymanagement")
+    public String categoryManagementView() {
+        return "Admin/CategoryManagement";
     }
 }

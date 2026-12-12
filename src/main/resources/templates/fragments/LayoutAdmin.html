@@ -1,11 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
+
 <body>
-    
+    <!-- SIDE BAR -->
+    <div id="sidebar" th:fragment="sidebar">
+        <div id="header">
+            <div class="title">
+                <img src="" alt="img">
+                <span>Cooking Daddy</span>
+            </div>
+        </div>
+        <div class="wrapper-content">
+            <a th:href="@{/admin/usermanagement}" class="menu-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-users preview-icon">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <circle cx="9" cy="7" r="4" />
+                </svg>
+                <span>User Management</span>
+            </a>
+            <a th:href="@{/admin/categorymanagement}" class="menu-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-book-text preview-icon">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+                    <path d="M8 11h8" />
+                    <path d="M8 7h6" />
+                </svg>
+                <span>Category Management</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <div class="header-bar" th:fragment="topbar">
+        <div class="profile-area">
+            <div class="photo_profile-wrapper">
+                <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-circle-user-round preview-icon">
+                    <path d="M17.925 20.056a6 6 0 0 0-11.851.001" />
+                    <circle cx="12" cy="11" r="4" />
+                    <circle cx="12" cy="12" r="10" />
+                </svg>
+            </div>
+            <div class="profile_detail-wrapper">
+                <span class="username-text">Mojokerto</span>
+                <span class="email-text">admin@gmail.com</span>
+            </div>
+        </div>
+    </div>
 </body>
+
 </html>

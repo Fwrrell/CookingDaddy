@@ -1,0 +1,16 @@
+.wrapper-pagination{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 80vw;
+}
+
+ul,li,a{
+    list-style: none;
+    text-decoration: none;
+}
+
+.pagination-container{
+    display: flex;
+    gap: 16px;
+}

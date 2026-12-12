@@ -58,7 +58,7 @@ public class JdbcUserRepository implements UserRepository {
         // TODO Auto-generated method stub
         String sql = "SELECT id FROM users WHERE email = ?";
 
-        try{
+        try {
             Integer userid = jdbcTemplate.queryForObject(sql, Integer.class, email);
             if (userid != null) {
                 return userid;
@@ -68,6 +68,67 @@ public class JdbcUserRepository implements UserRepository {
         } catch (Exception e) {
             e.printStackTrace();
             return -1;
+        }
+    }
+
+    @Override
+    public List<User> getUserByFilter(String filter) {
+        // TODO Auto-generated method stub
+        String sql = "SELECT * FROM users WHERE username ILIKE ? OR fullname ILIKE ?";
+        String key = "%" + filter + "%";
+
+        try {
+            List<User> users = jdbcTemplate.query(sql, this::mapRowToUser, key, key);
+            return users;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    @Override
+    public int countTotalUsers(String filter) {
+        // TODO Auto-generated method stub
+        String sql = "SELECT COUNT(*) FROM users WHERE username ILIKE ? OR fullname ILIKE ?";
+        String key = "%" + filter + "";
+
+        try {
+            int totalUsers = jdbcTemplate.queryForObject(sql, Integer.class, key, key);
+            return totalUsers;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return -1;
+        }
+    }
+
+    @Override
+    public List<User> show(String filter, String sort, int start, int show) {
+        // TODO Auto-generated method stub
+        String key = "%" + filter + "%";
+        String sortBy = "";
+
+        if (sort.equals("Desc Username")) {
+            sortBy = "username DESC";
+        } else if (sort.equals("Asc Username")) {
+            sortBy = "username ASC";
+        } else if (sort.equals("Desc Fullname")) {
+            sortBy = "fullname DESC";
+        } else if (sort.equals("Asc Fullname")) {
+            sortBy = "fullname ASC";
+        } else {
+            sortBy = "username ASC";
+        }
+
+        String sql = "SELECT * FROM users WHERE username ILIKE ? OR fullname ILIKE ? ORDER BY " + sortBy
+                + " LIMIT ? OFFSET ?";
+
+        try {
+            List<User> users = jdbcTemplate.query(sql, this::mapRowToUser, key, key, show, start);
+            return users;
+        } catch (Exception e) {
+            // TODO: handle exception
+            e.printStackTrace();
+            return null;
         }
     }
 

@@ -9,3 +9,4 @@ btnAddUser.addEventListener("click", () => {
 btnClose.addEventListener("click", () => {
     popupInputUser.classList.remove("active")
 })
+

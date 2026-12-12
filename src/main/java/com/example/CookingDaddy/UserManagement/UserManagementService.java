@@ -19,20 +19,7 @@ public class UserManagementService {
     JdbcRecipeContentRepository jdbcRecipeContentRepository;
 
     public boolean deleteUser(String email) {
-        // Optional<User> userOpt = jdbcUserRepository.findByUsernameOrEmail(email);
-        // User user = userOpt.get();
-
-        int userid = jdbcUserRepository.getIdUserByEmail(email);
-        // List<Integer> recipesid = jdbcRecipeContentRepository.getIdrecipeByUserid(userid);
-
         try {
-            // if (recipesid != null) {
-            //     for (Integer recipeid : recipesid) {
-            //         jdbcRecipeContentRepository.deleteRecipeCategoryByIdReciepe(recipeid);
-            //     }
-            // }
-
-            // jdbcRecipeContentRepository.deleteRecipeByIdUser(userid);
             jdbcUserRepository.deleteUser(email);
             return true;
         } catch (Exception e) {

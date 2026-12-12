@@ -15,4 +15,11 @@ public interface UserRepository {
     void deleteUser(String email);
 
     int getIdUserByEmail(String email);
+
+    List<User> getUserByFilter(String filter);
+
+    int countTotalUsers(String filter);
+
+    List<User> show(String filter, String sort, int start, int show);
+
 } 
