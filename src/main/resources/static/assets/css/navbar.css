@@ -1,0 +1,46 @@
+nav {
+  height: var(--navbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 64px;
+}
+
+.left-side {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+}
+
+.list-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.list-menu .pill {
+  height: 42px;
+  padding: 0 18px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  background-color: var(--bg-surface);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  text-decoration: none;
+  font-size: 14px;
+  gap: 12px;
+}
+
+.list-menu .pill:hover {
+  background-color: var(--bg-subtle);
+}
+
+.list-menu .pill.active {
+  background-color: var(--accent-dark);
+  color: #ffffff;
+}

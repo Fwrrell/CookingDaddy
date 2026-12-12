@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CookingDaddy - Profile</title>
+
+    <!-- CSS Styling -->
+    <link rel="stylesheet" th:href="@{/assets/css/globals.css}" />
+    <link rel="stylesheet" th:href="@{/assets/css/navbar.css}" />
+    <link rel="stylesheet" th:href="@{/assets/css/sidebar.css}" />
+    <link rel="stylesheet" th:href="@{/assets/css/profile.css}" />
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- JS Script -->
+    <script th:src="@{/assets/js/navbar.js}" defer></script>
+    <script th:src="@{/assets/js/sidebar-profile.js}" defer></script>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header Section -->
+      <app-navbar active="profile"></app-navbar>
+
+      <!-- Main Section-->
+      <main class="gap-6">
+        <!-- Sidebar Section -->
+        <sidebar-profile active="user-data"></sidebar-profile>
+
+        <div class="content flex-col">
+          <div class="content-header justify-between items-center">
+            <div class="flex-col">
+              <div class="header-title font-bold text-xl">User Data</div>
+              <div class="header-description text-sm font-normal">
+                Kelola informasi profil dan preferensi dapurmu.
+              </div>
+            </div>
+
+            <div class="header-actions flex items-center gap-3">
+              <button
+                type="button"
+                class="btn btn-outline btn-action-changes pointer font-semibold"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                class="btn btn-primary btn-action-changes pointer font-semibold"
+              >
+                Save Changes
+              </button>
+            </div>
+          </div>
+          <div class="content-body flex-col">
+            <div class="items-center gap-4">
+              <div class="profile-image"></div>
+              <div class="profile-data flex-col">
+                <div class="user-fullname text-lg font-bold text-muted">
+                  John Doe
+                </div>
+                <div class="user-details text-sm font-medium text-muted">
+                  @johndoe &middot; 12 Recipes
+                </div>
+                <div class="data-modifier">
+                  <button type="button" class="btn btn-neutral pointer text-xs">
+                    Ubah Foto
+                  </button>
+                  <button type="button" class="btn btn-ghost pointer text-xs">
+                    Hapus
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="userdata-form">
+              <div class="flex-col">
+                <label class="form-label">Full Name</label>
+                <input class="form-input" />
+              </div>
+
+              <div class="flex-col">
+                <label class="form-label">Username</label>
+                <input class="form-input" />
+              </div>
+
+              <div class="flex-col">
+                <label class="form-label">Email Address</label>
+                <input class="form-input" />
+              </div>
+
+              <div class="flex-col">
+                <label class="form-label">Location</label>
+                <input class="form-input" />
+              </div>
+
+              <div class="flex-col full-width">
+                <label class="form-label">Bio</label>
+                <textarea class="form-textarea"></textarea>
+              </div>
+
+              <div class="flex-col full-width">
+                <label class="form-label">Favorite Categories</label>
+                <div class="flex gap-2">
+                  <div class="favorite-category">Cat 1</div>
+                  <div class="favorite-category">Cat 2</div>
+                  <div class="favorite-category">Cat 3</div>
+                  <div class="favorite-category">Cat 4</div>
+                  <div class="favorite-category">Cat 5</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
