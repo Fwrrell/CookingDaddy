@@ -1,7 +1,58 @@
 .add-recipe-layout {
     margin-top: 10px;
     margin-left: 10px;
+      max-width: 1200px;
+  margin: 24px auto;
 }
+
+.add-recipe-header {
+  margin-bottom: 28px;
+}
+
+.back-to-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.back-to-explore:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.add-recipe-header h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.add-recipe-header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* membungkus per section dengan box */
+.recipe-header,.ingredient-container 
+,.langkah-container,.category-section{
+     background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.ingredient-container h2,
+.langkah-container h2,
+.category-section h3 {
+  margin-top: 0;
+}
+
+
 
 .add-recipe-form {
     display: flex;
@@ -12,10 +63,23 @@
 
 .recipe-header,
 .recipe-body {
-    display: grid;
-    grid-template-columns: 260px 1fr;
-    gap: 30px;
-    align-items: start;
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+
+.recipe-header {
+  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+}
+
+.recipe-body {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ingredient-item input[type="text"],
+.step-item input[type="text"] {
+  flex: 1;
+  min-width: 0;
 }
 
 
@@ -141,6 +205,16 @@
 
 .category-section{
     margin-bottom: 10px;
+}
+
+.category-section .category-chips{
+     width: 100%;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.category-section .category-tag {
+  border-radius: var(--radius-full);
 }
 
 body {
