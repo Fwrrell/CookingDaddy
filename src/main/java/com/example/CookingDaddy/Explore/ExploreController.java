@@ -25,7 +25,7 @@ public class ExploreController {
 	@GetMapping("/explore")
 	public String exploreView(
 			Model model,
-			@RequestParam(name = "filter", required = false) String filter,
+			@RequestParam(name = "titleFilter", required = false) String titleFilter,
 			@RequestParam(name = "categoryFilters", required = false) List<Integer> categoryFilters,
 			@RequestParam(name = "page", required = false, defaultValue = "1") Integer page) {
 		try {
@@ -34,17 +34,20 @@ public class ExploreController {
 			model.addAttribute("categories", null);
 		}
 
+		page = Math.max(page, 1);
+		model.addAttribute("currentPage", page);
+		model.addAttribute("titleFilter", titleFilter);
+		model.addAttribute("categoryFilters", categoryFilters);
+
 		try {
-			List<Recipe> recipes = recipeService.findAll(filter, categoryFilters, RECIPES_PER_PAGE, page - 1);
+			List<Recipe> recipes = recipeService.findAll(titleFilter, categoryFilters, RECIPES_PER_PAGE, (page - 1) * RECIPES_PER_PAGE);
 			model.addAttribute("recipes", recipes);
 
-			long totalRecipeCount = recipeService.getTotalCount(filter, categoryFilters);
+			long totalRecipeCount = recipeService.getTotalCount(titleFilter, categoryFilters);
 			String nRecipeString = totalRecipeCount + " " + ((totalRecipeCount == 1) ? "Recipe" : "Recipes");
 			model.addAttribute("recipeAmountString", nRecipeString);
+			model.addAttribute("totalPages", (int) Math.ceil((double) totalRecipeCount / RECIPES_PER_PAGE));
 
-			model.addAttribute("currentPage", page);
-			model.addAttribute("totalPages", Math.ceil((double)totalRecipeCount / RECIPES_PER_PAGE));
-			model.addAttribute("categoryFilters", categoryFilters);
 		} catch (Exception e) {
 			System.err.println(e.getMessage());
 			model.addAttribute("recipes", null);

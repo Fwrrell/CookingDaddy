@@ -57,16 +57,16 @@ public class JdbcRecipeRepository implements RecipeRepository {
 			params.add('%' + recipeFilter.getTitle() + '%');
 		}
 
-		if (recipeFilter.getCategoryIDs() != null) {
+		if (recipeFilter.getCategoryIDs() != null && !recipeFilter.getCategoryIDs().isEmpty()) {
 			String placeholder = String.join(",", Collections.nCopies(recipeFilter.getCategoryIDs().size(), "?"));
-			String conditionString = "" +
+			String conditionString = String.format("" +
 					"EXISTS ( " +
 					"    SELECT 1 " +
 					"    FROM RecipeCategories rc " +
 					"    WHERE rc.RecipeID = r.ID AND rc.CategoryID IN (%s) " +
 					"    GROUP BY rc.RecipeID " +
 					"    HAVING COUNT(DISTINCT rc.CategoryID) = ? " +
-					")".formatted(placeholder);
+					")", placeholder);
 
 			conditions.add(conditionString);
 			params.addAll(recipeFilter.getCategoryIDs());
@@ -93,9 +93,9 @@ public class JdbcRecipeRepository implements RecipeRepository {
 	@Override
 	public Long getTotalCount(RecipeFilter recipeFilter) {
 		String sql = "" +
-			"SELECT COUNT(r.ID) as count " +
-			"FROM Recipes r " +
-			"";
+				"SELECT COUNT(r.ID) as count " +
+				"FROM Recipes r " +
+				"";
 
 		List<String> conditions = new ArrayList<>();
 		List<Object> params = new ArrayList<>();
@@ -105,16 +105,16 @@ public class JdbcRecipeRepository implements RecipeRepository {
 			params.add('%' + recipeFilter.getTitle() + '%');
 		}
 
-		if (recipeFilter.getCategoryIDs() != null) {
+		if (recipeFilter.getCategoryIDs() != null && !recipeFilter.getCategoryIDs().isEmpty()) {
 			String placeholder = String.join(",", Collections.nCopies(recipeFilter.getCategoryIDs().size(), "?"));
-			String conditionString = "" +
+			String conditionString = String.format("" +
 					"EXISTS ( " +
 					"    SELECT 1 " +
 					"    FROM RecipeCategories rc " +
 					"    WHERE rc.RecipeID = r.ID AND rc.CategoryID IN (%s) " +
 					"    GROUP BY rc.RecipeID " +
 					"    HAVING COUNT(DISTINCT rc.CategoryID) = ? " +
-					")".formatted(placeholder);
+					")", placeholder);
 
 			conditions.add(conditionString);
 			params.addAll(recipeFilter.getCategoryIDs());
