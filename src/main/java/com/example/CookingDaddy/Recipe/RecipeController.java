@@ -122,7 +122,7 @@ public class RecipeController {
     @GetMapping("/addrecipe")
     public String showtambahresep(Model model) {
         model.addAttribute("categories", jdbcCategoryrepository.findALLcatgeories());
-        return "tambah_resep";
+        return "tambah-resep";
     }
 
     // untuk menambah resep baru (html tambah-resep)

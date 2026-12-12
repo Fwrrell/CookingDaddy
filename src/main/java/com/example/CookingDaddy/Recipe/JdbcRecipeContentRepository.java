@@ -87,6 +87,16 @@ public class JdbcRecipeContentRepository implements  RecipeContentRepo {
                 recipe.getIngredients(), recipe.getInstruction(), recipe.getDuration(), recipe.getID(),recipe.getUserID() );
     }
 
+    public List<Recipe> findall(){
+        String sql="""
+                SELECT r.*, u.Username AS authorname
+                FROM Recipes r
+                JOIN Users u ON u.ID=r.UserID
+                ORDER BY r.ID DESC
+                """;
+                return  jdbcTemplate.query(sql, this::mapRowToRecipe);
+    }
+
    
 
 }
