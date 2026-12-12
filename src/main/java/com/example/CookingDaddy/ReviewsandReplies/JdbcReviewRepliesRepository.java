@@ -34,6 +34,7 @@ public class JdbcReviewRepliesRepository {
                 resultSet.getInt("ID"),
                 resultSet.getInt("UserID"),
                 resultSet.getString("comment"),
+                resultSet.getString("username"),
                 resultSet.getInt("ReviewID")
         );
     }
@@ -53,9 +54,10 @@ public class JdbcReviewRepliesRepository {
         }
 
         String ambilReplies = """
-            SELECT rp.ID, rp.UserID, rp.Comment, rp.ReviewID
+            SELECT rp.ID, rp.UserID, rp.Comment, u.Username,rp.ReviewID
             FROM Replies rp
             JOIN Reviews rv ON rp.ReviewID = rv.ID
+            JOIN Users u ON rp.UserID=u.ID
             WHERE rv.RecipeID = ?
             ORDER BY rp.ID ASC
             """;
@@ -64,7 +66,7 @@ public class JdbcReviewRepliesRepository {
     for(Reviews reviews: hasilreview){
         List<Replies> daftarbalasan=new ArrayList<>();
         for(Replies replies:hasilReplies){
-            if(reviews.getID()==replies.getReviewId()){
+            if(reviews.getID().equals(replies.getReviewId())){
                 daftarbalasan.add(replies);
             }
         }
