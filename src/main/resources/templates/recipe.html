@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
   <head>
     <meta charset="UTF-8" />
     <title>CookingDaddy - Explore</title>
 
     <!-- CSS Styling -->
-    <link rel="stylesheet" href="assets/css/globals.css" />
-    <link rel="stylesheet" href="assets/css/navbar.css" />
-    <link rel="stylesheet" href="assets/css/sidebar.css" />
-    <link rel="stylesheet" href="assets/css/Recipe_content.css" />
+    <link rel="stylesheet" th:href="@{/assets/css/globals.css}" />
+    <link rel="stylesheet" th:href="@{/assets/css/navbar.css}" />
+    <link rel="stylesheet" th:href="@{/assets/css/sidebar.css}" />
+    <link rel="stylesheet" th:href="@{/assets/css/Recipe_content.css}" />
 
     <!-- Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,7 +19,7 @@
     />
 
     <!-- JS Script -->
-    <script src="assets/js/navbar.js" defer></script>
+    <script th:src="@{/assets/js/navbar.js}" defer></script>
   </head>
   <body>
     <div class="container">
@@ -35,7 +35,9 @@
               <!-- Kolom kiri gambar -->
               <div class="recipe-header">
                 <div class="recipe-image">
-                  <img
+                  <!-- TODO thymeleaf img src nanti kalau udh ada gambarnya aj -->
+                  <img 
+                        
                     src="https://ak-d.tripcdn.com/images/1mi6e224x94sgt1kjCF8B_Q90.jpg"
                   />
                 </div>
@@ -44,9 +46,10 @@
               <!-- Kolom kanan: title, kategori , author, description -->
               <div class="recipe-info">
                 <div class="title-row">
-                  <h2>Nasi Goreng Kampung Spesial</h2>
+                  <h2 th:text="${recipe.title}">Nasi Goreng Kampung Spesial</h2>
                   <div class="recipe-actions">
-                    <button type="button" aria-label="Upvote">
+                    <form class="recipe-actions" method="post" th:action="@{/recipe/{id}/vote(id=${recipe.getID()})}">
+                    <button type="submit" name="type" value="upvote" aria-label="Upvote" th:classappend="${upvoted} ? 'is-active' : ''">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="24"
@@ -65,7 +68,9 @@
                         <path d="M7 10v12" />
                       </svg>
                     </button>
-                    <button type="button" aria-label="Downvote">
+    
+          
+                    <button type="submit" name="type" value="downvote" aria-label="Downvote"  th:classappend="${downvoted} ? 'is-active' : ''">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="24"
@@ -84,7 +89,9 @@
                         <path d="M17 14V2" />
                       </svg>
                     </button>
-                    <button type="button" aria-label="Bookmark">
+                   </form>
+                    <form method="post"   th:action="@{/recipe/{id}/bookmark(id=${recipe.getID()})}">
+                    <button type="submit" aria-label="Bookmark"  th:classappend="${bookmarked} ? 'is-active' : ''">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="24"
@@ -102,14 +109,14 @@
                         />
                       </svg>
                     </button>
+                    </form>
                   </div>
                 </div>
 
                 <div class="justify-between items-center">
-                  <div class="categories text-secondary font-semibold gap-2">
-                    <span class="badge">Cat 1</span>
-                    <span class="badge">Cat 2</span>
-                    <span class="badge">Cat 3</span>
+                  <div class="categories text-secondary font-semibold gap-2" >
+                    <span class="badge" th:each="category : ${category}" th:text="${category.name}">Cat 1</span>
+                  
                     <span class="badge items-center gap-1">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -126,19 +133,19 @@
                         <circle cx="12" cy="12" r="10" />
                         <path d="M12 6v6l4 2" />
                       </svg>
-                      <span>20m</span>
+                      <span th:text="${recipe.Duration}"></span>
                     </span>
                   </div>
                   <div class="items-center gap-1">
                     <div class="user-avatar"></div>
-                    <div class="font-base text-sm">@Fwrrell</div>
+                    <div class="font-base text-sm" th:text="${recipe.authorname}">@Fwrrell</div>
                   </div>
                 </div>
 
                 <section class="description gap-1">
                   <h2 class="text-primary">Deskripsi:</h2>
                   <!-- TODO: belum handle kalo lebih dari 3 baris, kalo lebih dari 3 baris tambahin 'read more...' diakhir kata -->
-                  <p class="text-secondary text-sm">
+                  <p class="text-secondary text-sm" th:text="${recipe.description}">
                     Lorem ipsum dolor sit amet consectetur adipisicing elit.
                     Vitae exercitationem quae voluptates hic sunt sit libero
                     eaque nisi eos minima.
@@ -152,26 +159,14 @@
               <aside class="recipe-ingredients">
                 <div class="section-header">
                   <h2>Bahan-Bahan</h2>
-                  <span class="badge">8 items</span>
+                  <span class="badge" th:text="|${ingredients.size()} items|">8 items</span>
                 </div>
 
                 <ul class="ingredient-checklist">
-                  <li>
+                  <li th:each="item : ${ingredients}">
                     <label class="ingredient-item">
-                      <span class="ingredient-text"
+                      <span class="ingredient-text" th:text="${item}" 
                         >2 piring nasi putih dingin</span
-                      >
-                    </label>
-                  </li>
-                  <li>
-                    <label class="ingredient-item">
-                      <span class="ingredient-text">2 butir telur ayam</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="ingredient-item">
-                      <span class="ingredient-text"
-                        >3 siung bawang putih, cincang halus</span
                       >
                     </label>
                   </li>
@@ -183,26 +178,8 @@
                 <div class="section-header">
                   <h2>Langkah-Langkah:</h2>
                 </div>
-                <ol class="steps-list">
-                  <li class="step-item">tumis, masukkan bumbu</li>
-                  <li class="step-item">masak</li>
-                  <li class="step-item">done</li>
-                  <li class="step-item">done</li>
-                  <li class="step-item">done</li>
-                  <li class="step-item">done</li>
-                  <li class="step-item">done</li>
-                  <li class="step-item">done</li>
-                  <li class="step-item">done</li>
-                  <li class="step-item">done</li>
-                  <li class="step-item">done</li>
-                  <li class="step-item">done</li>
-                  <li class="step-item">done</li>
-                  <li class="step-item">done</li>
-                  <li class="step-item">done</li>
-                  <li class="step-item">done</li>
-                  <li class="step-item">done</li>
-                  <li class="step-item">done</li>
-                  <li class="step-item">done</li>
+                <ol class="steps-list" >
+                  <li class="step-item" th:each="step : ${steps}" th:text="${step}">tumis, masukkan bumbu</li>
                 </ol>
               </section>
             </div>
@@ -237,7 +214,7 @@
             <div class="flex-col">
               <div class="items-center gap-1">
                 <span class="text-base font-semibold">Comments</span>
-                <span class="badge-notif">67</span>
+                <span class="badge-notif" th:text="${comment.size()}">67</span>
               </div>
               <div class="items-center gap-2">
                 <div class="items-center gap-1">
@@ -290,15 +267,15 @@
           <!-- container body -->
           <div class="flex-col justify-between container-comment">
             <div class="comment-content flex-col gap-4">
-              <div class="card-comment gap-2 flex-col">
+              <div class="card-comment gap-2 flex-col" th:each="review : ${comment}">
                 <div class="justify-between">
                   <!-- User Profile -->
                   <div class="items-center gap-1">
                     <div class="user-avatar"></div>
-                    <div class="font-medium text-sm">@Fwrrell</div>
+                    <div class="font-medium text-sm" th:text="${recipe.authorname}">@Fwrrell</div>
                   </div>
                   <!-- Reply -->
-                  <span class="icon-stats pointer"
+                  <span class="icon-stats pointer" th:text="|@{review.username}|"
                     ><svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="16"
@@ -315,7 +292,7 @@
                       <path d="m9 17-5-5 5-5" /></svg
                   ></span>
                 </div>
-                <div class="body-comment text-xs">
+                <div class="body-comment text-xs" th:text="${review.comment}">
                   Lorem ipsum dolor sit amet consectetur adipisicing elit. Vitae
                   exercitationem quae voluptates hic sunt sit libero eaque nisi
                   eos minima.
@@ -350,7 +327,7 @@
                   <!-- User Profile -->
                   <div class="items-center gap-1">
                     <div class="user-avatar"></div>
-                    <div class="font-medium text-sm">@Fwrrell</div>
+                    <div class="font-medium text-sm" th:text="${recipe.authorname}">@Fwrrell</div>
                   </div>
                   <!-- Reply -->
                   <span class="icon-stats pointer"
