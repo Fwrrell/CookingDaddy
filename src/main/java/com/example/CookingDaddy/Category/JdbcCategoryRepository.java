@@ -3,6 +3,7 @@ package com.example.CookingDaddy.Category;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -71,5 +72,72 @@ public class JdbcCategoryRepository implements CategoryRepositorty {
                 WHERE rc.RecipeID = ?
                 """;
         return jdbcTemplate.query(sql, this::maprowtocategory, recipeId);
+    }
+
+    @Override
+    public int countTotalCategory(String filter) {
+        // TODO Auto-generated method stub
+        String sql = "SELECT COUNT(*) FROM categories WHERE name ILIKE ?";
+        String key = "%" + filter + "%";
+
+        try {
+            int totalCategory = jdbcTemplate.queryForObject(sql, Integer.class, key);
+            return totalCategory;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return -1;
+        }
+    }
+    
+    @Override
+    public List<Category> show(String filter, String sort, int start, int show) {
+        // TODO Auto-generated method stub
+        String key = "%" + filter + "%";
+        String sortBy = "";
+
+        if (sort.equals("Desc name")) {
+            sortBy = "name DESC";
+        } else {
+            sortBy = "name ASC";
+        }
+
+        String sql = "SELECT * FROM categories WHERE name ILIKE ? ORDER BY " + sortBy + " LIMIT ? OFFSET ?";
+
+        try {
+            List<Category> categories = jdbcTemplate.query(sql, this::maprowtocategory, key, show, start);
+            return categories;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+    
+    @Override
+    public void addNewCategory(String name) {
+        // TODO Auto-generated method stub
+        String sql = "INSERT INTO categories (name) VALUES(?)";
+        jdbcTemplate.update(sql, name);
+    }
+
+    @Override
+    public void deleteCategory(String name) {
+        // TODO Auto-generated method stub
+        String sql = "DELETE FROM categories WHERE name = ?";
+        jdbcTemplate.update(sql, name);
+    }
+
+    @Override
+    public Optional<Category> findCategoriesByName(String name) {
+        // TODO Auto-generated method stub
+        String sql = "SELECT * FROM categories WHERE name = ?";
+
+        try {
+            List<Category> category = jdbcTemplate.query(sql, this::maprowtocategory, name);
+            return Optional.of(category.get(0));
+        } catch (Exception e) {
+            // TODO: handle exception
+            e.printStackTrace();
+            return Optional.empty();
+        }
     }
 }
