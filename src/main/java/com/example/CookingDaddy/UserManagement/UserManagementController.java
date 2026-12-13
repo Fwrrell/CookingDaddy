@@ -13,7 +13,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.CookingDaddy.User.JdbcUserRepository;
+import com.example.CookingDaddy.User.Role;
 import com.example.CookingDaddy.User.User;
+
+import jakarta.servlet.http.HttpSession;
 
 @Controller
 @RequestMapping("/admin")
@@ -29,7 +32,16 @@ public class UserManagementController {
     public String usermanagement(@RequestParam(required = false) Integer page,
             @RequestParam(required = false) String filter,
             @RequestParam(required = false) String sort,
+            HttpSession httpSession,
             Model model) {
+        User user = (User) httpSession.getAttribute("userLogin");
+
+        if (user == null || user.getRole() != Role.admin) {
+            return "redirect:/login";
+        }
+
+        model.addAttribute("username", user.getUsername());
+        model.addAttribute("email", user.getEmail());
 
         String key = (filter == null) ? "" : filter;
 
@@ -56,7 +68,14 @@ public class UserManagementController {
     }
 
     @PostMapping("/usermanagement/deleteuser/{email}")
-    public String deleteUser(@PathVariable String email, RedirectAttributes redirectAttributes) {
+    public String deleteUser(@PathVariable String email, HttpSession httpSession,
+            RedirectAttributes redirectAttributes) {
+        User user = (User) httpSession.getAttribute("userLogin");
+
+        if (user == null || user.getRole() != Role.admin) {
+            return "redirect:/login";
+        }
+
         if (email.equals("admin@gmail.com")) {
             redirectAttributes.addFlashAttribute("error", "Tidak dapat menghapus data user yang dipilih");
             return "redirect:/admin/usermanagement";
@@ -78,7 +97,13 @@ public class UserManagementController {
             @RequestParam String email,
             @RequestParam String fullname,
             @RequestParam String role,
+            HttpSession httpSession,
             RedirectAttributes redirectAttributes) {
+        User user = (User) httpSession.getAttribute("userLogin");
+
+        if (user == null || user.getRole() != Role.admin) {
+            return "redirect:/login";
+        }
 
         boolean addUserSuccess = userManagementService.addUser(username, email, fullname, role);
 

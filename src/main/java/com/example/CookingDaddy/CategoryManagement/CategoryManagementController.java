@@ -14,6 +14,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.CookingDaddy.Category.JdbcCategoryRepository;
+import com.example.CookingDaddy.User.Role;
+import com.example.CookingDaddy.User.User;
+
+import jakarta.servlet.http.HttpSession;
 
 @Controller
 @RequestMapping("/admin")
@@ -32,7 +36,17 @@ public class CategoryManagementController {
     public String categorymanagementView(@RequestParam(required = false) Integer page,
             @RequestParam(required = false) String filter,
             @RequestParam(required = false) String sort,
+            HttpSession httpSession,
             Model model) {
+
+        User user = (User) httpSession.getAttribute("userLogin");
+
+        if (user == null || user.getRole() != Role.admin) {
+            return "redirect:/login";
+        }
+
+        model.addAttribute("username", user.getUsername());
+        model.addAttribute("email", user.getEmail());
 
         String key = (filter == null) ? "" : filter;
 
@@ -58,10 +72,10 @@ public class CategoryManagementController {
         for (CategoryTotalRecipe categoryTotalRecipe : categories) {
             int height = (int) (Math
                     .round((double) categoryTotalRecipe.getTotalRecipe() * 100 / (double) totalRecipeWithCategoty));
-            CategoryBar categoryBar = new CategoryBar(categoryTotalRecipe.getName(), 
-                                                      categoryTotalRecipe.getTotalRecipe(), 
-                                                      height);
-                                                  
+            CategoryBar categoryBar = new CategoryBar(categoryTotalRecipe.getName(),
+                    categoryTotalRecipe.getTotalRecipe(),
+                    height);
+
             categoriesBar.add(categoryBar);
         }
 
@@ -77,9 +91,15 @@ public class CategoryManagementController {
     }
 
     @PostMapping("/categorymanagement/addcategory")
-    public String addCategory(@RequestParam(required = false) String name, RedirectAttributes redirectAttributes) {
-        boolean addCategorySuccess = categoryManagementService.addCategory(name);
+    public String addCategory(@RequestParam(required = false) String name, HttpSession httpSession,
+            RedirectAttributes redirectAttributes) {
+        User user = (User) httpSession.getAttribute("userLogin");
 
+        if (user == null || user.getRole() != Role.admin) {
+            return "redirect:/login";
+        }
+
+        boolean addCategorySuccess = categoryManagementService.addCategory(name);
         if (addCategorySuccess) {
             redirectAttributes.addFlashAttribute("success", "Data category berhasil ditambahkan");
         } else {
@@ -90,7 +110,14 @@ public class CategoryManagementController {
     }
 
     @PostMapping("/categorymanagement/deletecategory/{name}")
-    public String deleteCategory(@PathVariable String name, RedirectAttributes redirectAttributes) {
+    public String deleteCategory(@PathVariable String name, HttpSession httpSession,
+            RedirectAttributes redirectAttributes) {
+        User user = (User) httpSession.getAttribute("userLogin");
+
+        if (user == null || user.getRole() != Role.admin) {
+            return "redirect:/login";
+        }
+
         boolean deleteCategory = categoryManagementService.deleteCategory(name);
 
         if (deleteCategory) {
