@@ -525,7 +525,12 @@ input {
   color: var(--text-primary);
 }
 
-.dropdown-item.active {
+.dropdown-item > input[type="radio"] {
+	display: none;
+}
+
+.dropdown-item.active,
+.dropdown-item:has(:checked) {
   background-color: var(--accent-yellow);
   color: var(--text-primary);
   font-weight: 600;

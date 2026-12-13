@@ -37,14 +37,13 @@ public class RecipeController {
 
 	@GetMapping("/recipe/{id}")
 	public String showrecipepage(@PathVariable("id") int id, Model model, HttpSession session) {
-		String loggedinuser = (String) session.getAttribute("username");
-		VoteType vote = null;
-		Integer userID = (Integer) session.getAttribute("userID");
-		Recipe recipe = jdbcRecipeContentRepository.findbyId(id).orElseThrow();
-		if (userID == null) {
+		Integer userId = (Integer) session.getAttribute("userId");
+		if (userId == null) {
 			return "redirect:/login";
 		}
 
+		Recipe recipe = jdbcRecipeContentRepository.findbyId(id).orElseThrow();
+		VoteType vote = null;
 		List<String> step = new ArrayList<>();
 		if (recipe.getInstruction() != null) {
 			for (String item : recipe.getInstruction().split(",")) {
@@ -63,8 +62,9 @@ public class RecipeController {
 				}
 			}
 		}
-		if (userID != null) {
-			vote = jdbcVoteRepository.findVoteType(userID, id).orElse(null);
+
+		if (userId != null) {
+			vote = jdbcVoteRepository.findVoteType(userId, id).orElse(null);
 		}
 
 		model.addAttribute("recipe", recipe);
@@ -76,9 +76,8 @@ public class RecipeController {
 		model.addAttribute("category", jdbcCategoryrepository.findCategoriesByRecipeId(id));
 		model.addAttribute("upvoted", vote == VoteType.UPVOTE);
 		model.addAttribute("downvoted", vote == VoteType.DOWNVOTE);
-		model.addAttribute("bookmarked", userID != null && jdbcBookmarkRepository.isbookmark(userID, id));
-		return "Recipe";
-
+		model.addAttribute("bookmarked", userId != null && jdbcBookmarkRepository.isbookmark(userId, id));
+		return "recipe";
 	}
 
 	@PostMapping("/recipe/{id}/bookmark")

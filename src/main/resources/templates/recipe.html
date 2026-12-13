@@ -138,7 +138,7 @@
                   </div>
                   <div class="items-center gap-1">
                     <div class="user-avatar"></div>
-                    <div class="font-base text-sm" th:text="${recipe.authorname}">@Fwrrell</div>
+                    <div class="font-base text-sm" th:text="${recipe.username}">@Fwrrell</div>
                   </div>
                 </div>
 
@@ -272,10 +272,10 @@
                   <!-- User Profile -->
                   <div class="items-center gap-1">
                     <div class="user-avatar"></div>
-                    <div class="font-medium text-sm" th:text="${recipe.authorname}">@Fwrrell</div>
+                    <div class="font-medium text-sm" th:text="${recipe.username}">@Fwrrell</div>
                   </div>
                   <!-- Reply -->
-                  <span class="icon-stats pointer" th:text="|@{review.username}|"
+                  <span class="icon-stats pointer" th:text="${review.username}"
                     ><svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="16"
