@@ -110,7 +110,7 @@ public class ProfileController {
     model.addAttribute("search", search);
     model.addAttribute("chosenSortMethod", (chosenSortMethod != null) ? chosenSortMethod :  RecipeSortMethod.NEWEST);
     model.addAttribute("sortMethods", RecipeSortMethod.values());
-    model.addAttribute("recipe",recipes);
+    model.addAttribute("recipes", recipes);
     model.addAttribute("recipeCount", recipecount);
     model.addAttribute("bookmarkCount", jdbcBookmarkRepository.showallbookmark(user.getId()).size());
     model.addAttribute("showbookamrk",bookmark);
