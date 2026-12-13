@@ -83,7 +83,7 @@ public class RecipeController {
         model.addAttribute("upvoted", vote == VoteType.UPVOTE);
         model.addAttribute("downvoted", vote == VoteType.DOWNVOTE);
         model.addAttribute("bookmarked", userID != null && jdbcBookmarkRepository.isbookmark(userID, id));
-        return "Recipe";
+        return "recipe";
 
     }
 
@@ -115,11 +115,7 @@ public class RecipeController {
         return "redirect:/recipe/" + id;
     }
 
-    @GetMapping("/addrecipe")
-    public String showtambahresep(Model model) {
-        model.addAttribute("categories", jdbcCategoryrepository.findAll());
-        return "tambah-resep";
-    }
+
 
     // untuk menambah resep baru (html tambah-resep)
     @PostMapping("/addrecipe/add")

@@ -18,29 +18,29 @@ public class JdbcRecipeContentRepository implements RecipeContentRepo {
     private JdbcTemplate jdbcTemplate;
 
     private Recipe mapRowToRecipe(ResultSet resultSet, int rowNum) throws SQLException {
-		PGInterval interval = resultSet.getObject("duration", PGInterval.class);
+        PGInterval interval = resultSet.getObject("duration", PGInterval.class);
 
-		Duration duration = Duration.ofHours(interval.getHours())
-				.plusMinutes(interval.getMinutes());
+        Duration duration = Duration.ofHours(interval.getHours())
+                .plusMinutes(interval.getMinutes());
 
-		Recipe recipe = new Recipe();
-		recipe.setID(resultSet.getInt("ID"));
-		recipe.setTitle(resultSet.getString("title"));
-		recipe.setImagepath(resultSet.getString("imagepath"));
-		recipe.setDescription(resultSet.getString("description"));
-		recipe.setIngredients(resultSet.getString("ingredients"));
-		recipe.setInstruction(resultSet.getString("instructions"));
-		recipe.setDuration(duration);
-		recipe.setUserID(resultSet.getInt("userid"));
-		recipe.setUsername(resultSet.getString("authorname"));
+        Recipe recipe = new Recipe();
+        recipe.setID(resultSet.getInt("ID"));
+        recipe.setTitle(resultSet.getString("title"));
+        recipe.setImagepath(resultSet.getString("imagepath"));
+        recipe.setDescription(resultSet.getString("description"));
+        recipe.setIngredients(resultSet.getString("ingredients"));
+        recipe.setInstruction(resultSet.getString("instructions"));
+        recipe.setDuration(duration);
+        recipe.setUserID(resultSet.getInt("userid"));
+        recipe.setUsername(resultSet.getString("authorname"));
 
-		return recipe;
+        return recipe;
     }
 
     // HALAMAN DETAIL RESEP
     @Override
     public Optional<Recipe> findbyId(int id) {
-         String sql = """
+        String sql = """
                    SELECT r.*, u.Username AS AuthorName
                 FROM Recipes r
                 JOIN Users u ON r.UserID = u.ID
@@ -50,13 +50,13 @@ public class JdbcRecipeContentRepository implements RecipeContentRepo {
         return simpan.isEmpty() ? Optional.empty() : Optional.of(simpan.get(0));
     }
 
-  public  Integer count(int userID){
-        String sql="""
+    public Integer count(int userID) {
+        String sql = """
                 SELECT COUNT(*)
-                FROM Recipes 
+                FROM Recipes
                 WHERE UserID=?
                 """;
-                return  jdbcTemplate.queryForObject(sql, Integer.class,userID);
+        return jdbcTemplate.queryForObject(sql, Integer.class, userID);
     }
 
     // SAVE NEW RESEP
@@ -65,8 +65,9 @@ public class JdbcRecipeContentRepository implements RecipeContentRepo {
                 INSERT INTO Recipes ( Title, Imagepath,Description,Ingredients,InstructionS,Duration,UserID) VALUES(?,?,?,?,?,CAST(? AS INTERVAL),?)
                 RETURNING ID
                 """;
-        return jdbcTemplate.queryForObject(sql, Integer.class,recipe.getTitle(), recipe.getImagepath(), recipe.getDescription(),
-                recipe.getIngredients(), recipe.getInstruction(), recipe.getDuration(), recipe.getUserID());
+        return jdbcTemplate.queryForObject(sql, Integer.class, recipe.getTitle(), recipe.getImagepath(),
+                recipe.getDescription(),
+                recipe.getIngredients(), recipe.getInstruction(), recipe.getDuration().toString(), recipe.getUserID());
 
     }
 
@@ -91,20 +92,47 @@ public class JdbcRecipeContentRepository implements RecipeContentRepo {
                     duration = ?::INTERVAL
                 WHERE ID = ? AND UserID = ?
                     """;
-                return     jdbcTemplate.update(sql,recipe.getTitle(), recipe.getImagepath(), recipe.getDescription(),
-                recipe.getIngredients(), recipe.getInstruction(), recipe.getDuration(), recipe.getID(),recipe.getUserID() );
+        return jdbcTemplate.update(sql, recipe.getTitle(), recipe.getImagepath(), recipe.getDescription(),
+                recipe.getIngredients(), recipe.getInstruction(), recipe.getDuration(), recipe.getID(),
+                recipe.getUserID());
     }
 
-    public List<Recipe> findall(){
-        String sql="""
+    public List<Recipe> findall() {
+        String sql = """
                 SELECT r.*, u.Username AS authorname
                 FROM Recipes r
                 JOIN Users u ON u.ID=r.UserID
                 ORDER BY r.ID DESC
                 """;
-                return  jdbcTemplate.query(sql, this::mapRowToRecipe);
+        return jdbcTemplate.query(sql, this::mapRowToRecipe);
     }
 
-   
+public List<Recipe> findByUserId(int userId) {
+    String sql = """
+        SELECT r.*, u.Username AS authorname,
+            (
+                SELECT COUNT(*)
+                FROM Votes v
+                WHERE v.RecipeID = r.ID AND v.Vote = 'upvote'
+            ) AS upvotes,
+            (
+                SELECT COUNT(*)
+                FROM Votes v
+                WHERE v.RecipeID = r.ID AND v.Vote = 'downvote'
+            ) AS downvotes
+        FROM Recipes r
+        JOIN Users u ON u.ID = r.UserID
+        WHERE r.UserID = ?
+        ORDER BY r.ID DESC
+        """;
+
+    return jdbcTemplate.query(sql, (rs,rowNum)->{
+    Recipe  recipe=mapRowToRecipe(rs,rowNum);
+    recipe.setUpvotes(rs.getInt("upvotes"));
+    recipe.setDownvotes(rs.getInt("downvotes"));
+    return recipe;
+ },userId   );
+
+}
 
 }

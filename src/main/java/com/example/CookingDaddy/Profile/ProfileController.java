@@ -81,8 +81,20 @@ public class ProfileController {
     }
     User user = userService.getUser(username).orElseThrow();
     Integer recipecount = jdbcRecipeContentRepository.count(user.getId());
+
+    List<Recipe> recipes= jdbcRecipeContentRepository.findByUserId(user.getId());
+    for(Recipe recipe: recipes){
+      recipe.setCategories(jdbcCategoryRepository.findCategoriesByRecipeId(recipe.getID()));
+    }
+    List<Recipe> bookmark=jdbcBookmarkRepository.showallbookmark(user.getId());
+
+    for(Recipe recipe: bookmark){
+      recipe.setCategories(jdbcCategoryRepository.findCategoriesByRecipeId(recipe.getID()));
+    }
+    model.addAttribute("recipe",recipes);
     model.addAttribute("recipeCount", recipecount);
     model.addAttribute("bookmarkCount", jdbcBookmarkRepository.showallbookmark(user.getId()).size());
+    model.addAttribute("showbookamrk",bookmark);
     return "profile/my-recipes";
   }
 

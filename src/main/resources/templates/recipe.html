@@ -130,13 +130,13 @@
                       <circle cx="12" cy="12" r="10" />
                       <path d="M12 6v6l4 2" />
                     </svg>
-                    <span th:text="${recipe.Duration}"></span>
+                    <span th:text="${recipe.durationString()}"></span>
                   </span>
 >>>>>>> ce573d91c1073cf799d11b5a633c9c78fabe3529
                 </div>
                 <div class="items-center gap-1">
                   <div class="user-avatar"></div>
-                  <div class="font-base text-sm" th:text="${recipe.authorname}">@Fwrrell</div>
+                  <div class="font-base text-sm" th:text="${recipe.username}">@Fwrrell</div>
                 </div>
               </div>
 
