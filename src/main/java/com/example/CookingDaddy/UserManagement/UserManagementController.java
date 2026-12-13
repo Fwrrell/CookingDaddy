@@ -26,7 +26,7 @@ public class UserManagementController {
     @Autowired
     private UserManagementService userManagementService;
 
-    @GetMapping("/usermanagement")
+    @GetMapping("/user-management")
     public String usermanagement(@RequestParam(required = false) Integer page,
             @RequestParam(required = false) String filter,
             @RequestParam(required = false) String sort,
@@ -68,7 +68,7 @@ public class UserManagementController {
         return "Admin/UserManagement";
     }
 
-    @PostMapping("/usermanagement/deleteuser/{email}")
+    @PostMapping("/user-management/deleteuser/{email}")
     public String deleteUser(@PathVariable String email, HttpSession httpSession,
             RedirectAttributes redirectAttributes) {
         User user = (User) httpSession.getAttribute("userLogin");
@@ -79,7 +79,7 @@ public class UserManagementController {
 
         if (email.equals("admin@gmail.com")) {
             redirectAttributes.addFlashAttribute("error", "Tidak dapat menghapus data user yang dipilih");
-            return "redirect:/admin/usermanagement";
+            return "redirect:/admin/user-management";
         }
 
         boolean deleteUser = userManagementService.deleteUser(email);
@@ -90,10 +90,10 @@ public class UserManagementController {
             redirectAttributes.addFlashAttribute("error", "Data user tidak berhasil dihapus");
         }
 
-        return "redirect:/admin/usermanagement";
+        return "redirect:/admin/user-management";
     }
 
-    @PostMapping("/usermanagement/adduser")
+    @PostMapping("/user-management/adduser")
     public String addUser(@RequestParam String username,
             @RequestParam String email,
             @RequestParam String fullname,
@@ -114,6 +114,6 @@ public class UserManagementController {
             redirectAttributes.addFlashAttribute("error", "Data user tidak berhasil ditambahkan");
         }
 
-        return "redirect:/admin/usermanagement";
+        return "redirect:/admin/user-management";
     }
 }
