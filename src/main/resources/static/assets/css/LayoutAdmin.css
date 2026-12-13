@@ -1,11 +1,12 @@
 body {
-    margin: 0;
     background-color: white;
+    padding: 0;
 }
 
 #container {
     display: flex;
     height: 100vh;
+    overflow: hidden;
 }
 
 #main {

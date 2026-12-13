@@ -111,6 +111,8 @@
             <div class="box banner">
               <div class="content-banner">
                 <button
+                  type="button"
+                  id="open-add-recipe"
                   class="create-btn items-center gap-2 pointer font-medium"
                 >
                   <svg
@@ -365,5 +367,177 @@
         </div>
       </main>
     </div>
+
+    <!-- Modal Add Recipe -->
+    <dialog id="add-recipe-modal" class="recipe-modal">
+      <form
+        id="add-recipe-form"
+        class="recipe-modal-form"
+        th:action="@{/addrecipe/add}"
+        method="post"
+      >
+        <div class="modal-header justify-between items-center">
+          <h2 class="text-lg font-semibold">Tambah Resep Baru</h2>
+          <button
+            type="button"
+            id="close-add-recipe"
+            class="modal-close-btn pointer"
+            aria-label="Tutup modal"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="modal-body flex-col gap-4">
+          <div class="form-field flex-col gap-1">
+            <label for="recipe-title" class="text-xs font-semibold"
+              >Judul Resep <span style="color: red;">*</span></label
+            >
+            <input
+              type="text"
+              id="recipe-title"
+              name="title"
+              placeholder="Contoh: Sop Ayam"
+              required
+            />
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field flex-col gap-1">
+              <label for="cook-time" class="text-xs font-semibold"
+                >Lama Memasak (HH:MM) <span style="color: red;">*</span></label
+              >
+              <input
+                type="text"
+                id="cook-time"
+                name="cookTime"
+                maxlength="50"
+                placeholder="00:45"
+                pattern="\d{1,2}:[0-5]\d"
+                title="Format jam:menit, contoh 00:45 atau 01:30"
+                required
+              />
+            </div>
+
+            <div class="form-field flex-col gap-1">
+              <label for="recipe-image" class="text-xs font-semibold"
+                >Foto Masakan <span style="color: red;">*</span></label
+              >
+              <input
+                type="file"
+                id="recipe-image"
+                name="image"
+              />
+            </div>
+          </div>
+
+          <div class="form-field flex-col gap-1">
+            <label for="recipe-description" class="text-xs font-semibold"
+              >Deskripsi</label
+            >
+            <textarea
+              id="recipe-description"
+              name="description"
+              rows="2"
+              placeholder="Deskripsi masakan"
+            ></textarea>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field flex-col gap-2">
+              <div class="justify-between items-center">
+                <label class="text-xs font-semibold">Bahan-bahan <span style="color: red;">*</span></label>
+                <button
+                  type="button"
+                  id="add-ingredient"
+                  class="add-row-btn text-xs font-semibold pointer"
+                >
+                  + Bahan
+                </button>
+              </div>
+              <div id="ingredient-list" class="flex-col gap-2">
+                <div class="dynamic-row">
+                  <input
+                    type="text"
+                    name="ingredients"
+                    placeholder="Contoh: 1/2 ekor ayam"
+                    required
+                  />
+                </div>
+                <div class="dynamic-row">
+                  <input
+                    type="text"
+                    name="ingredients"
+                    placeholder="Contoh: 2 buah wortel"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-field flex-col gap-2">
+              <div class="justify-between items-center">
+                <label class="text-xs font-semibold">Langkah <span style="color: red;">*</span></label>
+                <button
+                  type="button"
+                  id="add-step"
+                  class="add-row-btn text-xs font-semibold pointer"
+                >
+                  + Langkah
+                </button>
+              </div>
+              <div id="steps-list" class="flex-col gap-2">
+                <div class="dynamic-row">
+                  <span class="step-number">1</span>
+                  <input
+                    type="text"
+                    name="steps"
+                    placeholder="Potong ayam menjadi beberapa bagian."
+                    required
+                  />
+                </div>
+                <div class="dynamic-row">
+                  <span class="step-number">2</span>
+                  <input
+                    type="text"
+                    name="steps"
+                    placeholder="Didihkan air, rebus ayam."
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-field flex-col gap-2">
+            <label class="text-xs font-semibold">Kategori</label>
+            <div class="category-chips">
+              <label class="chip" th:each="category : ${categories}">
+                <input
+                  type="checkbox"
+                  name="categories"
+                  th:value="${category.id}"
+                />
+                <span th:text="${category.name}"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer flex gap-2">
+          <button
+            type="button"
+            id="cancel-add-recipe"
+            class="btn btn-outline modal-action-btn text-sm font-medium pointer"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            class="btn btn-primary modal-action-btn text-sm font-semibold pointer"
+          >
+            Simpan Resep
+          </button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>
