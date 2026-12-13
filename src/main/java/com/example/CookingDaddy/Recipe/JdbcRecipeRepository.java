@@ -52,7 +52,7 @@ public class JdbcRecipeRepository implements RecipeRepository {
 		List<String> conditions = new ArrayList<>();
 		List<Object> params = new ArrayList<>();
 
-		if (recipeFilter.getSearch() != null) {
+		if (recipeFilter.getSearch() != null && !recipeFilter.getSearch().isBlank()) {
 			conditions.add("r.Title ILIKE ? OR r.Description ILIKE ?");
 			params.add('%' + recipeFilter.getSearch() + '%');
 			params.add('%' + recipeFilter.getSearch() + '%');
@@ -105,7 +105,7 @@ public class JdbcRecipeRepository implements RecipeRepository {
 		List<String> conditions = new ArrayList<>();
 		List<Object> params = new ArrayList<>();
 
-		if (recipeFilter.getSearch() != null) {
+		if (recipeFilter.getSearch() != null && !recipeFilter.getSearch().isEmpty()) {
 			conditions.add("r.Title ILIKE ? OR r.Description ILIKE ?");
 			params.add('%' + recipeFilter.getSearch() + '%');
 			params.add('%' + recipeFilter.getSearch() + '%');
