@@ -80,11 +80,14 @@ nav {
 }
 
 #logout {
-  background-color: #fff1f2;
-  color: #be123c;
-  border: 1px solid #fecdd3;
+  background-color: var(--badge-red-bg);
+  color: red;
+  border: 1px solid var(--badge-red-text);
   border-radius: 12px;
-  padding: 0 18px;
-  font-weight: 600;
-  transition: background-color 0.2s, border-color 0.2s;
+  padding: 12px 12px;
+  cursor: pointer;
+}
+
+#logout:hover {
+  color: darkred;
 }

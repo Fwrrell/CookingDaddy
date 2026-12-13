@@ -63,7 +63,10 @@
 
           <div class="content-body flex-col">
             <div class="items-center gap-4">
-              <div class="profile-image"></div>
+              <div
+                class="profile-image"
+                th:text="${#strings.toUpperCase(#strings.substring(currentUsername, 0, 1))}"
+              ></div>
               <div class="profile-data flex-col">
                 <div
                   class="user-fullname text-lg font-bold text-muted"
@@ -75,14 +78,6 @@
                   <span th:text="|@${user.username}|">@johndoe</span>
                   &middot;
                   <span th:text="|${recipeCount} Recipes|">12 Recipes</span>
-                </div>
-                <div class="data-modifier">
-                  <button type="button" class="btn btn-neutral pointer text-xs">
-                    Ubah Foto
-                  </button>
-                  <button type="button" class="btn btn-ghost pointer text-xs">
-                    Hapus
-                  </button>
                 </div>
               </div>
             </div>

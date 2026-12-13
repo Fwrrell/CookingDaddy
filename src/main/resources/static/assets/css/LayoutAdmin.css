@@ -58,6 +58,7 @@ main {
 .sidebar-profile-info {
   display: flex;
   flex-direction: column;
+  flex: 1;
   min-width: 0;
 }
 
@@ -80,12 +81,19 @@ main {
   white-space: nowrap;
 }
 
+.sidebar-profile-card form {
+  margin-left: auto;
+}
+
 #logout {
-  background-color: #fff1f2;
-  color: #be123c;
-  border: 1px solid #fecdd3;
+  background-color: transparent;
+  color: red;
+  border: 1px solid transparent;
   border-radius: 12px;
-  padding: 0 18px;
-  font-weight: 600;
-  transition: background-color 0.2s, border-color 0.2s;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+#logout:hover {
+  color: darkred;
 }
