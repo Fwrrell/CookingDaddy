@@ -131,7 +131,7 @@ public class UserController {
 			return "redirect:/login";
 		}
 		
-		session.setAttribute("userId", user.get().getId());
+		session.setAttribute("userID", user.get().getId());
 		session.setAttribute("username", user.get().getUsername());
 		session.setAttribute("userEmail", user.get().getEmail());
 		session.setAttribute("userRole", user.get().getRole());
