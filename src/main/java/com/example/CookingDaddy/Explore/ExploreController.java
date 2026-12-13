@@ -53,7 +53,7 @@ public class ExploreController {
 			model.addAttribute("recipes", recipes);
 
 			long totalRecipeCount = recipeService.getTotalCount(titleFilter, categoryFilters);
-			String nRecipeString = totalRecipeCount + " " + ((totalRecipeCount == 1) ? "Recipe" : "Recipes");
+			String nRecipeString = totalRecipeCount + "";
 			model.addAttribute("recipeAmountString", nRecipeString);
 			model.addAttribute("totalPages", (int) Math.ceil((double) totalRecipeCount / RECIPES_PER_PAGE));
 

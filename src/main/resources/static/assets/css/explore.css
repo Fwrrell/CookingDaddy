@@ -95,6 +95,7 @@ main {
 .label-content {
   padding-top: 24px;
   font-weight: 600;
+  margin-right: 8px;
 }
 
 .label-content svg {
@@ -212,11 +213,31 @@ ul {
   transform: translateY(0.12rem);
 }
 
-.vote-container {
+.footer-container {
   display: flex;
-  justify-content: end;
-  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
   margin-top: auto;
+}
+
+.duration-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+}
+
+.duration-badge::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
 }
 
 .vote-item {
@@ -237,11 +258,11 @@ ul {
   font-size: 12px;
 }
 
-.vote-container .vote-item:first-child.active {
+.footer-container .vote-item:first-child.active {
   color: blue;
 }
 
-.vote-container .vote-item:nth-child(2).active {
+.footer-container .vote-item:nth-child(2).active {
   color: red;
 }
 
