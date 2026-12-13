@@ -1,33 +1,35 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CookingDaddy - Explore</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CookingDaddy - Explore</title>
 
-  <!-- CSS Styling -->
-  <link rel="stylesheet" th:href="@{assets/css/globals.css}" />
-  <link rel="stylesheet" th:href="@{assets/css/navbar.css}" />
-  <link rel="stylesheet" th:href="@{assets/css/sidebar.css}" />
-  <link rel="stylesheet" th:href="@{assets/css/explore.css}" />
-  <link rel="stylesheet" th:href="@{assets/css/Pagination.css}" />
+    <!-- CSS Styling -->
+    <link rel="stylesheet" th:href="@{assets/css/globals.css}" />
+    <link rel="stylesheet" th:href="@{assets/css/navbar.css}" />
+    <link rel="stylesheet" th:href="@{assets/css/sidebar.css}" />
+    <link rel="stylesheet" th:href="@{assets/css/explore.css}" />
+    <link rel="stylesheet" th:href="@{assets/css/Pagination.css}" />
 
-  <!-- Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-    rel="stylesheet" />
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- JS Script -->
     <script src="assets/js/explore.js" defer></script>
   </head>
+
   <body>
     <div class="container">
       <!-- Header Section -->
       <nav th:replace="~{fragments/Navbar :: navbar('explore')}"></nav>
 
-      <!-- Main Section-->
+      <!-- Main Section -->
       <main class="gap-6">
         <!-- Sidebar Section -->
         <form
@@ -38,8 +40,8 @@
         >
           <!-- Search -->
           <div class="search gap-2">
-            <span class="icon"
-              ><svg
+            <span class="icon">
+              <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="16"
                 height="16"
@@ -52,8 +54,9 @@
                 class="lucide lucide-search preview-icon icon-grey"
               >
                 <path d="m21 21-4.34-4.34" />
-                <circle cx="11" cy="11" r="8" /></svg
-            ></span>
+                <circle cx="11" cy="11" r="8" />
+              </svg>
+            </span>
             <input
               type="text"
               id="search-input"
@@ -64,32 +67,45 @@
             />
           </div>
 
-        <!-- Category FItler-->
-        <div class="category-filter flex-col gap-3">
-          <div class="category-header justify-between items-center">
-            <div class="items-center gap-2">
-              <span class="text-sm font-semibold">Categories</span>
-              <span id="selected-count" class="badge-notif category-count" hidden>0</span>
+          <!-- Category Filter -->
+          <div class="category-filter flex-col gap-3">
+            <div class="category-header justify-between items-center">
+              <div class="items-center gap-2">
+                <span class="text-sm font-semibold">Categories</span>
+                <span
+                  id="selected-count"
+                  class="badge-notif category-count"
+                  hidden
+                >
+                  0
+                </span>
+              </div>
+              <button type="button" id="reset-filter" class="reset-btn" hidden>
+                Reset
+              </button>
             </div>
-            <button type="button" id="reset-filter" class="reset-btn" hidden>
-              Reset
-            </button>
+
+            <div id="category-list" class="category-list gap-1">
+              <label class="category-item" th:each="category : ${categories}">
+                <input
+                  type="checkbox"
+                  name="categoryFilters"
+                  th:value="*{category.id}"
+                  th:checked="${categoryFilters != null and #lists.contains(categoryFilters, category.id)}"
+                />
+                <span class="checkbox-box"></span>
+                <span class="category-name" th:text="*{category.name}"></span>
+              </label>
+            </div>
           </div>
 
-          <div id="category-list" class="category-list gap-1">
-            <label class="category-item" th:each="category : ${categories}">
-              <input type="checkbox" name="categoryFilters" th:value="*{category.id}"
-                th:checked="${categoryFilters != null and #lists.contains(categoryFilters, category.id)}" />
-              <span class="checkbox-box"></span>
-              <span class="category-name" th:text="*{category.name}"></span>
-            </label>
-          </div>
-        </div>
-
-        <button type="submit" class="btn btn-primary pointer text-sm font-semibold sidebar-submit-btn">
-          Apply Filter
-        </button>
-      </form>
+          <button
+            type="submit"
+            class="btn btn-primary pointer text-sm font-semibold sidebar-submit-btn"
+          >
+            Apply Filter
+          </button>
+        </form>
 
         <!-- Content Section -->
         <div class="content flex-col">
@@ -120,6 +136,7 @@
                 </button>
               </div>
             </div>
+
             <div class="box recipe-tracker pointer">
               <div class="tracker-header justify-between items-start">
                 <span class="text-sm font-semibold items-center gap-2">
@@ -140,22 +157,29 @@
                     <path
                       d="M6 12.65c0-.457-.316-.844-.727-1.041A4 4 0 0 1 7.52 4.034a1.53 1.53 0 0 0 1.367-.547 4 4 0 0 1 6.225 0 1.53 1.53 0 0 0 1.367.547 4 4 0 0 1 2.248 7.575c-.411.197-.727.584-.727 1.04V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"
                     />
-                    <path d="M6 16h12" /></svg
-                  >Your Recipes</span
+                    <path d="M6 16h12" />
+                  </svg>
+                  Your Recipes
+                </span>
+                <span
+                  class="tracker-pill text-xs text-secondary font-medium"
+                  th:onclick="|window.location.href='@{/profile/my-recipes}'|"
                 >
-                <span class="tracker-pill text-xs text-secondary font-medium"  th:onclick="|window.location.href='@{/profile/my-recipes}'|"
-                  >View More</span
-                >
+                  View More
+                </span>
               </div>
               <div class="items-center gap-2">
-                <span class="font-bold text-xl" th:text="${recipeCount}">12</span>
+                <span class="font-bold text-xl" th:text="${recipeCount}"
+                  >12</span
+                >
                 <span class="italic">Recipes</span>
               </div>
             </div>
           </div>
+
           <div class="body-content">
             <div id="highlight-sections">
-              <!-- All recipes-->
+              <!-- All Recipes -->
               <section id="all-recipes-grid" class="category-section">
                 <div class="section-header justify-between items-center">
                   <div class="items-center gap-2">
@@ -189,6 +213,7 @@
                       th:text="${recipeAmountString}"
                     ></span>
                   </div>
+
                   <div class="dropdown">
                     <button
                       type="button"
@@ -213,7 +238,10 @@
                         <path d="m3 8 4-4 4 4" />
                         <path d="M7 4v16" />
                       </svg>
-                      <span class="dropdown-label" th:text="${#strings.capitalize(#strings.toLowerCase(chosenSortMethod.name()))}"></span>
+                      <span
+                        class="dropdown-label"
+                        th:text="${#strings.capitalize(#strings.toLowerCase(chosenSortMethod.name()))}"
+                      ></span>
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="14"
@@ -229,32 +257,26 @@
                         <path d="m6 9 6 6 6-6" />
                       </svg>
                     </button>
+
                     <form
                       id="sort-form"
                       class="dropdown-menu"
                       th:action="@{/explore}"
                       method="get"
                     >
-                      <input
-                        type="hidden"
-                        name="search"
-                        th:value="${search}"
-                      />
-
+                      <input type="hidden" name="search" th:value="${search}" />
                       <input
                         type="hidden"
                         name="categoryFilters"
                         th:each="categoryID : ${categoryFilters}"
                         th:value="${categoryID}"
                       />
+                      <input type="hidden" name="page" value="1" />
 
-                      <input
-                        type="hidden"
-                        name="page"
-                        value="1"
-                      />
-
-                      <label class="dropdown-item" th:each="sortMethod : ${sortMethods}">
+                      <label
+                        class="dropdown-item"
+                        th:each="sortMethod : ${sortMethods}"
+                      >
                         <input
                           type="radio"
                           name="chosenSortMethod"
@@ -262,181 +284,297 @@
                           th:checked="${sortMethod == chosenSortMethod}"
                           onchange="this.form.submit()"
                         />
-                        <span th:text="${#strings.capitalize(#strings.toLowerCase(sortMethod.name()))}"></span>
+                        <span
+                          th:text="${#strings.capitalize(#strings.toLowerCase(sortMethod.name()))}"
+                        ></span>
                       </label>
                     </form>
                   </div>
                 </div>
 
-              <div class="frame-content">
-                <ul class="recipe-grid">
-                  <li class="card" th:each="recipe : ${recipes}" th:attr="data-url=@{/recipe/{id}(id=${recipe.ID})}"
-                    onclick="window.location.href = this.dataset.url" role="link" >
-                    <img class="wrapper-img" th:src="${recipe.imagepath}">
-                    <div class="recipe-information">
-                      <div class="text-base title" th:text="*{recipe.title}"></div>
-                      <div class="text-xs description" th:text="*{recipe.description}"></div>
-                    </div>
-                    <div class="badge-container">
-                      <div class="badge-item" th:each="category : *{recipe.categories}" th:text="*{category.name}">
+                <div class="frame-content">
+                  <ul class="recipe-grid">
+                    <li
+                      class="card"
+                      th:each="recipe : ${recipes}"
+                      th:attr="data-url=@{/recipe/{id}(id=${recipe.ID})}"
+                      onclick="window.location.href = this.dataset.url"
+                      role="link"
+                    >
+                      <img class="wrapper-img" th:src="${recipe.imagepath}" />
+                      <div class="recipe-information">
+                        <div
+                          class="text-base title"
+                          th:text="*{recipe.title}"
+                        ></div>
+                        <div
+                          class="text-xs description"
+                          th:text="*{recipe.description}"
+                        ></div>
                       </div>
-                    </div>
-                    <div class="footer-container">
-                      <!-- Duration Section -->
-                      <div class="badge-item duration-badge" th:text="*{recipe.durationString()}"></div>
-
-                      <!-- Vote Section -->
-                      <div class="flex gap-2">
-                        <button type="button" class="vote-item">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path
-                              d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" />
-                            <path d="M7 10v12" />
-                          </svg>
-                          <span class="vote-value" th:text="*{recipe.upvotes}"></span>
-                        </button>
-                        <button type="button" class="vote-item">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path
-                              d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z" />
-                            <path d="M17 14V2" />
-                          </svg>
-                          <span class="vote-value" th:text="*{recipe.downvotes}"></span>
-                        </button>
+                      <div class="badge-container">
+                        <div
+                          class="badge-item"
+                          th:each="category : *{recipe.categories}"
+                          th:text="*{category.name}"
+                        ></div>
                       </div>
-                    </div>
-                  </li>
-                </ul>
+                      <div class="footer-container">
+                        <!-- Duration Section -->
+                        <div
+                          class="badge-item duration-badge"
+                          th:text="*{recipe.durationString()}"
+                        ></div>
 
-                <div id="empty-state" class="empty-state" th:hidden="${recipes != null and !#lists.isEmpty(recipes)}">
-                  <p class="text-sm font-semibold">No recipes found</p>
-                  <p class="text-xs text-muted">
-                    Coba ubah kata kunci pencarian atau kurangi filter
-                    kategori.
-                  </p>
+                        <!-- Vote Section -->
+                        <div class="flex gap-2">
+                          <button type="button" class="vote-item">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            >
+                              <path
+                                d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"
+                              />
+                              <path d="M7 10v12" />
+                            </svg>
+                            <span
+                              class="vote-value"
+                              th:text="*{recipe.upvotes}"
+                            ></span>
+                          </button>
+
+                          <button type="button" class="vote-item">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            >
+                              <path
+                                d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"
+                              />
+                              <path d="M17 14V2" />
+                            </svg>
+                            <span
+                              class="vote-value"
+                              th:text="*{recipe.downvotes}"
+                            ></span>
+                          </button>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+
+                  <div
+                    id="empty-state"
+                    class="empty-state"
+                    th:hidden="${recipes != null and !#lists.isEmpty(recipes)}"
+                  >
+                    <p class="text-sm font-semibold">No recipes found</p>
+                    <p class="text-xs text-muted">
+                      Coba ubah kata kunci pencarian atau kurangi filter
+                      kategori.
+                    </p>
+                  </div>
+
+                  <!-- Pagination -->
+                  <div th:if="${totalPages > 1}">
+                    <div
+                      th:replace="~{fragments/ExplorePagination :: pagination}"
+                    ></div>
+                  </div>
                 </div>
-
-                <!-- pagination -->
-                <div th:if="${totalPages > 1}">
-                  <div th:replace="~{fragments/ExplorePagination :: pagination}"></div>
-                </div>
-              </div>
-            </section>
+              </section>
+            </div>
           </div>
         </div>
-        </section>
-      </div>
-  </div>
-  </div>
-  </main>
-  </div>
-  </div>
-  </section>
-  </div>
-  </div>
-  </div>
-  </main>
-  </div>
+      </main>
+    </div>
 
-  <!-- Modal Add Recipe -->
-  <dialog id="add-recipe-modal" class="recipe-modal">
-    <form id="add-recipe-form" class="recipe-modal-form" th:action="@{/addrecipe/add}" method="post"
-      enctype="multipart/form-data">
-      <div class="modal-header justify-between items-center">
-        <h2 class="text-lg font-semibold">Tambah Resep Baru</h2>
-        <button type="button" id="close-add-recipe" class="modal-close-btn pointer" aria-label="Tutup modal">
-          &times;
-        </button>
-      </div>
-
-      <div class="modal-body flex-col gap-4">
-        <div class="form-field flex-col gap-1">
-          <label for="recipe-title" class="text-xs font-semibold">Judul Resep <span style="color: red;">*</span></label>
-          <input type="text" id="recipe-title" name="title" placeholder="Contoh: Sop Ayam" required />
+    <!-- Modal Add Recipe -->
+    <dialog id="add-recipe-modal" class="recipe-modal">
+      <form
+        id="add-recipe-form"
+        class="recipe-modal-form"
+        th:action="@{/addrecipe/add}"
+        method="post"
+        enctype="multipart/form-data"
+      >
+        <div class="modal-header justify-between items-center">
+          <h2 class="text-lg font-semibold">Tambah Resep Baru</h2>
+          <button
+            type="button"
+            id="close-add-recipe"
+            class="modal-close-btn pointer"
+            aria-label="Tutup modal"
+          >
+            &times;
+          </button>
         </div>
 
-        <div class="form-grid">
+        <div class="modal-body flex-col gap-4">
           <div class="form-field flex-col gap-1">
-            <label for="cook-time" class="text-xs font-semibold">Lama Memasak (HH:MM) <span
-                style="color: red;">*</span></label>
-            <input type="text" id="cook-time" name="cookTime" maxlength="50" placeholder="00:45"
-              pattern="\d{1,2}:[0-5]\d" title="Format jam:menit, contoh 00:45 atau 01:30" required />
-          </div>
-
-          <div class="form-field flex-col gap-1">
-            <label for="recipe-image" class="text-xs font-semibold">Foto Masakan <span
-                style="color: red;">*</span></label>
-            <input type="file" id="recipe-image" name="image" required/>
-          </div>
-        </div>
-
-        <div class="form-field flex-col gap-1">
-          <label for="recipe-description" class="text-xs font-semibold">Deskripsi</label>
-          <textarea id="recipe-description" name="description" rows="2" placeholder="Deskripsi masakan"></textarea>
-        </div>
-
-        <div class="form-grid">
-          <div class="form-field flex-col gap-2">
-            <div class="justify-between items-center">
-              <label class="text-xs font-semibold">Bahan-bahan <span style="color: red;">*</span></label>
-              <button type="button" id="add-ingredient" class="add-row-btn text-xs font-semibold pointer">
-                + Bahan
-              </button>
-            </div>
-            <div id="ingredient-list" class="flex-col gap-2">
-              <div class="dynamic-row">
-                <input type="text" name="ingredients" placeholder="Contoh: 1/2 ekor ayam" required />
-              </div>
-              <div class="dynamic-row">
-                <input type="text" name="ingredients" placeholder="Contoh: 2 buah wortel" />
-              </div>
-            </div>
-          </div>
-
-          <div class="form-field flex-col gap-2">
-            <div class="justify-between items-center">
-              <label class="text-xs font-semibold">Langkah <span style="color: red;">*</span></label>
-              <button type="button" id="add-step" class="add-row-btn text-xs font-semibold pointer">
-                + Langkah
-              </button>
-            </div>
-            <div id="steps-list" class="flex-col gap-2">
-              <div class="dynamic-row">
-                <span class="step-number">1</span>
-                <input type="text" name="steps" placeholder="Potong ayam menjadi beberapa bagian." required />
-              </div>
-              <div class="dynamic-row">
-                <span class="step-number">2</span>
-                <input type="text" name="steps" placeholder="Didihkan air, rebus ayam." />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-field flex-col gap-2">
-          <label class="text-xs font-semibold">Kategori</label>
-          <div class="category-chips">
-            <label class="chip" th:each="category : ${categories}">
-              <input type="checkbox" name="categories" th:value="${category.id}" />
-              <span th:text="${category.name}"></span>
+            <label for="recipe-title" class="text-xs font-semibold">
+              Judul Resep <span style="color: red">*</span>
             </label>
+            <input
+              type="text"
+              id="recipe-title"
+              name="title"
+              placeholder="Contoh: Sop Ayam"
+              required
+            />
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field flex-col gap-1">
+              <label for="cook-time" class="text-xs font-semibold">
+                Lama Memasak (HH:MM) <span style="color: red">*</span>
+              </label>
+              <input
+                type="text"
+                id="cook-time"
+                name="cookTime"
+                maxlength="50"
+                placeholder="00:45"
+                pattern="\d{1,2}:[0-5]\d"
+                title="Format jam:menit, contoh 00:45 atau 01:30"
+                required
+              />
+            </div>
+
+            <div class="form-field flex-col gap-1">
+              <label for="recipe-image" class="text-xs font-semibold">
+                Foto Masakan <span style="color: red">*</span>
+              </label>
+              <input type="file" id="recipe-image" name="image" />
+            </div>
+          </div>
+
+          <div class="form-field flex-col gap-1">
+            <label for="recipe-description" class="text-xs font-semibold">
+              Deskripsi
+            </label>
+            <textarea
+              id="recipe-description"
+              name="description"
+              rows="2"
+              placeholder="Deskripsi masakan"
+            ></textarea>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field flex-col gap-2">
+              <div class="justify-between items-center">
+                <label class="text-xs font-semibold">
+                  Bahan-bahan <span style="color: red">*</span>
+                </label>
+                <button
+                  type="button"
+                  id="add-ingredient"
+                  class="add-row-btn text-xs font-semibold pointer"
+                >
+                  + Bahan
+                </button>
+              </div>
+              <div id="ingredient-list" class="flex-col gap-2">
+                <div class="dynamic-row">
+                  <input
+                    type="text"
+                    name="ingredients"
+                    placeholder="Contoh: 1/2 ekor ayam"
+                    required
+                  />
+                </div>
+                <div class="dynamic-row">
+                  <input
+                    type="text"
+                    name="ingredients"
+                    placeholder="Contoh: 2 buah wortel"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-field flex-col gap-2">
+              <div class="justify-between items-center">
+                <label class="text-xs font-semibold">
+                  Langkah <span style="color: red">*</span>
+                </label>
+                <button
+                  type="button"
+                  id="add-step"
+                  class="add-row-btn text-xs font-semibold pointer"
+                >
+                  + Langkah
+                </button>
+              </div>
+              <div id="steps-list" class="flex-col gap-2">
+                <div class="dynamic-row">
+                  <span class="step-number">1</span>
+                  <input
+                    type="text"
+                    name="steps"
+                    placeholder="Potong ayam menjadi beberapa bagian."
+                    required
+                  />
+                </div>
+                <div class="dynamic-row">
+                  <span class="step-number">2</span>
+                  <input
+                    type="text"
+                    name="steps"
+                    placeholder="Didihkan air, rebus ayam."
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-field flex-col gap-2">
+            <label class="text-xs font-semibold">Kategori</label>
+            <div class="category-chips">
+              <label class="chip" th:each="category : ${categories}">
+                <input
+                  type="checkbox"
+                  name="categories"
+                  th:value="${category.id}"
+                />
+                <span th:text="${category.name}"></span>
+              </label>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="modal-footer flex gap-2">
-        <button type="button" id="cancel-add-recipe"
-          class="btn btn-outline modal-action-btn text-sm font-medium pointer">
-          Batal
-        </button>
-        <button type="submit" class="btn btn-primary modal-action-btn text-sm font-semibold pointer">
-          Simpan Resep
-        </button>
-      </div>
-    </form>
-  </dialog>
-</body>
-
+        <div class="modal-footer flex gap-2">
+          <button
+            type="button"
+            id="cancel-add-recipe"
+            class="btn btn-outline modal-action-btn text-sm font-medium pointer"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            class="btn btn-primary modal-action-btn text-sm font-semibold pointer"
+          >
+            Simpan Resep
+          </button>
+        </div>
+      </form>
+    </dialog>
+  </body>
 </html>
