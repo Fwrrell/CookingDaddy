@@ -6,10 +6,12 @@ import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -18,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.example.CookingDaddy.Category.Category;
 import com.example.CookingDaddy.Category.JdbcCategoryRepository;
 import com.example.CookingDaddy.ReviewsandReplies.JdbcReviewRepliesRepository;
 
@@ -43,14 +46,14 @@ public class RecipeController {
     @Autowired
     private JdbcVoteRepository jdbcVoteRepository;
 
-	@GetMapping("/recipe/{id}")
-	public String showrecipepage(@PathVariable("id") int id, Model model, HttpSession session) {
-		Integer userID = (Integer) session.getAttribute("userID");
-		if (userID == null) {
-			return "redirect:/login";
-		}
+    @GetMapping("/recipe/{id}")
+    public String showrecipepage(@PathVariable("id") int id, Model model, HttpSession session) {
+        Integer userID = (Integer) session.getAttribute("userID");
+        if (userID == null) {
+            return "redirect:/login";
+        }
 
-		Recipe recipe = jdbcRecipeContentRepository.findbyId(id).orElseThrow();
+        Recipe recipe = jdbcRecipeContentRepository.findbyId(id).orElseThrow();
         List<String> step = new ArrayList<>();
         if (recipe.getInstruction() != null) {
             for (String item : recipe.getInstruction().split(",")) {
@@ -70,7 +73,7 @@ public class RecipeController {
             }
         }
 
-		VoteType vote = jdbcVoteRepository.findVoteType(userID, id).orElse(null);
+        VoteType vote = jdbcVoteRepository.findVoteType(userID, id).orElse(null);
 
         model.addAttribute("recipe", recipe);
         model.addAttribute("comment", jdbcReviewRepliesRepository.showReviewsandRepliesbyID(id));
@@ -114,8 +117,6 @@ public class RecipeController {
         jdbcVoteRepository.saveorupdate(userID, id, type);
         return "redirect:/recipe/" + id;
     }
-
-
 
     // untuk menambah resep baru (html tambah-resep)
     @PostMapping("/addrecipe/add")
@@ -163,23 +164,22 @@ public class RecipeController {
             Files.copy(file.getInputStream(), tujuan); // pemrosesan transfer file biner ke folder
             pathurl = "/uploads/" + namaFile;
         }
-      String[] timeSplit = lamamemasak.split(":");
-		int hours = Integer.parseInt(timeSplit[0]);
-		int minutes = Integer.parseInt(timeSplit[1]);
-		Duration duration = Duration.ofHours(hours).plusMinutes(minutes);
+        String[] timeSplit = lamamemasak.split(":");
+        int hours = Integer.parseInt(timeSplit[0]);
+        int minutes = Integer.parseInt(timeSplit[1]);
+        Duration duration = Duration.ofHours(hours).plusMinutes(minutes);
 
-		Recipe recipe = new Recipe();
-		recipe.setTitle(title);
-		recipe.setImagepath(pathurl);
-		recipe.setDescription(description);
-		recipe.setIngredients(gabunganbahan);
-		recipe.setInstruction(gabunganstep);
-		recipe.setDuration(duration);
-		recipe.setUserID(loggedinID);
-		recipe.setUsername(usernameloggedin);
+        Recipe recipe = new Recipe();
+        recipe.setTitle(title);
+        recipe.setImagepath(pathurl);
+        recipe.setDescription(description);
+        recipe.setIngredients(gabunganbahan);
+        recipe.setInstruction(gabunganstep);
+        recipe.setDuration(duration);
+        recipe.setUserID(loggedinID);
+        recipe.setUsername(usernameloggedin);
 
-
-		Integer recipeid = jdbcRecipeContentRepository.save(recipe);
+        Integer recipeid = jdbcRecipeContentRepository.save(recipe);
         if (categoryID != null) {
             for (Integer selectedcategoryid : categoryID) {
                 Integer category = jdbcCategoryrepository.addCategoryToRecipe(recipeid, selectedcategoryid);
@@ -201,7 +201,7 @@ public class RecipeController {
         if (text.isEmpty() || text.length() > 250) {
             redirectAttributes.addFlashAttribute("commenterror",
                     "Komentar tidak boleh kosong atau lebih dari 250 karakter");
-                     return "redirect:/recipe/" + id;
+            return "redirect:/recipe/" + id;
         }
 
         jdbcReviewRepliesRepository.addReview(id, userID, text);
@@ -222,17 +222,124 @@ public class RecipeController {
         if (text.isEmpty() || text.length() > 250) {
             redirectAttributes.addFlashAttribute("commenterror",
                     "Balasan tidak valid");
-                     return "redirect:/recipe/" + recipeId + "#review-" + reviewId;
+            return "redirect:/recipe/" + recipeId + "#review-" + reviewId;
         }
 
-        int diubah=jdbcReviewRepliesRepository.addReply(recipeId, reviewId, userID, comment);
-        if(diubah==0){
-            redirectAttributes.addFlashAttribute("commentnotfound","Komentar tidak ditemukan");
-             return "redirect:/recipe/" + recipeId;
+        int diubah = jdbcReviewRepliesRepository.addReply(recipeId, reviewId, userID, comment);
+        if (diubah == 0) {
+            redirectAttributes.addFlashAttribute("commentnotfound", "Komentar tidak ditemukan");
+            return "redirect:/recipe/" + recipeId;
         }
 
-        
-          return "redirect:/recipe/" + recipeId + "#review-" + reviewId;
+        return "redirect:/recipe/" + recipeId + "#review-" + reviewId;
     }
 
+    @GetMapping("/recipe/{id}/edit")
+    public String editPage(@PathVariable int id, Model model, HttpSession httpSession) {
+        Integer userID = (Integer) httpSession.getAttribute("userID");
+
+        if (userID == null) {
+            return "redirect:/login";
+        }
+
+        Recipe recipe = jdbcRecipeContentRepository.findbyId(id).orElseThrow();
+
+        if (!Objects.equals(recipe.getUserID(), userID))
+            return "redirect:/profile/my-recipes";
+
+        model.addAttribute("recipe", recipe);
+        model.addAttribute("ingredients", splitInput(recipe.getIngredients()));
+        model.addAttribute("steps", splitInput(recipe.getInstruction()));
+        model.addAttribute("categories", jdbcCategoryrepository.findAll());
+        model.addAttribute("selectedCategoryIds",
+                jdbcCategoryrepository.findCategoriesByRecipeId(id).stream().map(Category::getId).toList());
+        return "edit-recipes";
+    }
+
+    private List<String> splitInput(String input) {
+        List<String> result = new ArrayList<>();
+        if (input != null) {
+            for (String text : input.split(",")) {
+                String temp = text.strip();
+                if (!temp.isEmpty()) {
+                    result.add(temp);
+                }
+            }
+        }
+
+        return result;
+    }
+
+    @PostMapping("/recipe/{id}/edit")
+    public String updateRecipe(@PathVariable int id,
+            @RequestParam(value = "image", required = false) MultipartFile file,
+            @RequestParam("title") String title,
+            @RequestParam(value = "description", defaultValue = "") String description,
+            @RequestParam("ingredients") List<String> ingredient,
+            @RequestParam("cookTime") String lamamemasak,
+            @RequestParam("steps") List<String> step,
+            @RequestParam(name = "categories", required = false) List<Integer> categoryID,
+            HttpSession session) throws IOException {
+
+        Integer userID = (Integer) session.getAttribute("userID");
+        if (userID == null) {
+            return "redirect:/login";
+        }
+
+        Recipe recipe = jdbcRecipeContentRepository.findbyId(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        // wajib: orang bisa mengirim POST langsung tanpa membuka halaman edit
+        if (!Objects.equals(recipe.getUserID(), userID)) {
+            return "redirect:/profile/my-recipes";
+        }
+
+        List<String> stepBersih = new ArrayList<>();
+        for (String item : step) {
+            String bersih = item.strip();
+            if (!bersih.isEmpty()) {
+                stepBersih.add(bersih);
+            }
+        }
+
+        List<String> bahanBersih = new ArrayList<>();
+        for (String item : ingredient) {
+            String bersih = item.strip();
+            if (!bersih.isEmpty()) {
+                bahanBersih.add(bersih);
+            }
+        }
+
+        String[] timeSplit = lamamemasak.split(":");
+        int hours = Integer.parseInt(timeSplit[0]);
+        int minutes = Integer.parseInt(timeSplit[1]);
+        Duration duration = Duration.ofHours(hours).plusMinutes(minutes);
+
+        // foto diganti hanya kalau ada file baru
+        if (file != null && !file.isEmpty()) {
+            Path folder = Path.of("src/main/resources/static/uploads");
+            Files.createDirectories(folder);
+            String namaFile = UUID.randomUUID().toString() + ".jpg";
+            Path tujuan = folder.resolve(namaFile);
+            Files.copy(file.getInputStream(), tujuan);
+            recipe.setImagepath("/uploads/" + namaFile);
+        }
+
+        recipe.setTitle(title);
+        recipe.setDescription(description);
+        recipe.setIngredients(String.join(", ", bahanBersih));
+        recipe.setInstruction(String.join(", ", stepBersih));
+        recipe.setDuration(duration);
+
+        jdbcRecipeContentRepository.updaterecipe(recipe);
+
+        jdbcCategoryrepository.deleteCategoriesFromRecipe(id);
+        if (categoryID != null) {
+            for (Integer selectedcategoryid : categoryID) {
+                jdbcCategoryrepository.addCategoryToRecipe(id, selectedcategoryid);
+            }
+        }
+
+        return "redirect:/recipe/" + id;
+    }
 }

@@ -93,7 +93,7 @@ public class JdbcRecipeContentRepository implements RecipeContentRepo {
                 WHERE ID = ? AND UserID = ?
                     """;
         return jdbcTemplate.update(sql, recipe.getTitle(), recipe.getImagepath(), recipe.getDescription(),
-                recipe.getIngredients(), recipe.getInstruction(), recipe.getDuration(), recipe.getID(),
+                recipe.getIngredients(), recipe.getInstruction(), recipe.getDuration().toString(), recipe.getID(),
                 recipe.getUserID());
     }
 
@@ -107,32 +107,30 @@ public class JdbcRecipeContentRepository implements RecipeContentRepo {
         return jdbcTemplate.query(sql, this::mapRowToRecipe);
     }
 
-public List<Recipe> findByUserId(int userId) {
-    String sql = """
-        SELECT r.*, u.Username AS authorname,
-            (
-                SELECT COUNT(*)
-                FROM Votes v
-                WHERE v.RecipeID = r.ID AND v.Vote = 'upvote'
-            ) AS upvotes,
-            (
-                SELECT COUNT(*)
-                FROM Votes v
-                WHERE v.RecipeID = r.ID AND v.Vote = 'downvote'
-            ) AS downvotes
-        FROM Recipes r
-        JOIN Users u ON u.ID = r.UserID
-        WHERE r.UserID = ?
-        ORDER BY r.ID DESC
-        """;
+    public List<Recipe> findByUserId(int userId) {
+        String sql = """
+                SELECT r.*, u.Username AS authorname,
+                    (
+                        SELECT COUNT(*)
+                        FROM Votes v
+                        WHERE v.RecipeID = r.ID AND v.Vote = 'upvote'
+                    ) AS upvotes,
+                    (
+                        SELECT COUNT(*)
+                        FROM Votes v
+                        WHERE v.RecipeID = r.ID AND v.Vote = 'downvote'
+                    ) AS downvotes
+                FROM Recipes r
+                JOIN Users u ON u.ID = r.UserID
+                WHERE r.UserID = ?
+                ORDER BY r.ID DESC
+                """;
 
-    return jdbcTemplate.query(sql, (rs,rowNum)->{
-    Recipe  recipe=mapRowToRecipe(rs,rowNum);
-    recipe.setUpvotes(rs.getInt("upvotes"));
-    recipe.setDownvotes(rs.getInt("downvotes"));
-    return recipe;
- },userId   );
-
-}
-
+        return jdbcTemplate.query(sql, (rs, rowNum) -> {
+            Recipe recipe = mapRowToRecipe(rs, rowNum);
+            recipe.setUpvotes(rs.getInt("upvotes"));
+            recipe.setDownvotes(rs.getInt("downvotes"));
+            return recipe;
+        }, userId);
+    }
 }
