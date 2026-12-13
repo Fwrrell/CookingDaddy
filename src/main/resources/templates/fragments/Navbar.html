@@ -107,6 +107,9 @@
             class="nav-avatar"
             th:text="${#strings.toUpperCase(#strings.substring(currentUsername, 0, 1))}"
           ></div>
+            <form th:action="@{/logout}" method="post" class="list-menu">
+            <button type="submit" class="pill" id="logout">Logout</button>
+          </form>
         </div>
         <!-- if belum login = button login / register -->
         <div

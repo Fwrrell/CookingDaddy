@@ -143,12 +143,9 @@ public class UserController {
 		}
 	}
 
-	@GetMapping("/logout")
+	@PostMapping("/logout")
 	public String logout(HttpSession session) {
-		session.removeAttribute("userID");
-		session.removeAttribute("username");
-		session.removeAttribute("userEmail");
-		session.removeAttribute("userRole");
+		session.invalidate();
 		return "redirect:/login";
 	}
 }
