@@ -1,5 +1,8 @@
 package com.example.CookingDaddy.CategoryManagement;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -21,7 +24,10 @@ public class CategoryManagementController {
 
     @Autowired
     private CategoryManagementService categoryManagementService;
-    
+
+    @Autowired
+    private JdbcCategoryTotalRecipeRepository jdbcCategoryTotalRecipeRepository;
+
     @GetMapping("/categorymanagement")
     public String categorymanagementView(@RequestParam(required = false) Integer page,
             @RequestParam(required = false) String filter,
@@ -43,15 +49,33 @@ public class CategoryManagementController {
         int currentPage = (page < 1 || page > totalPage) ? 1 : page;
         int start = (currentPage - 1) * 4;
 
+        List<CategoryTotalRecipe> categories = jdbcCategoryTotalRecipeRepository.countCategoryTotalRecipe();
+
+        List<CategoryBar> categoriesBar = new ArrayList<>();
+
+        int totalRecipeWithCategoty = jdbcCategoryTotalRecipeRepository.countAllRecipesWithCategory();
+
+        for (CategoryTotalRecipe categoryTotalRecipe : categories) {
+            int height = (int) (Math
+                    .round((double) categoryTotalRecipe.getTotalRecipe() * 100 / (double) totalRecipeWithCategoty));
+            CategoryBar categoryBar = new CategoryBar(categoryTotalRecipe.getName(), 
+                                                      categoryTotalRecipe.getTotalRecipe(), 
+                                                      height);
+                                                  
+            categoriesBar.add(categoryBar);
+        }
+
         model.addAttribute("categories", jdbcCategoryRepository.show(key, sort, start, 4));
+
         model.addAttribute("currentPage", currentPage);
         model.addAttribute("totalPage", totalPage);
         model.addAttribute("filter", key);
         model.addAttribute("sort", sort);
+        model.addAttribute("categoriesData", categoriesBar);
 
         return "Admin/CategoryManagement";
     }
-    
+
     @PostMapping("/categorymanagement/addcategory")
     public String addCategory(@RequestParam(required = false) String name, RedirectAttributes redirectAttributes) {
         boolean addCategorySuccess = categoryManagementService.addCategory(name);

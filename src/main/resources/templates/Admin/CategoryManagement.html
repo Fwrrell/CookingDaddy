@@ -31,8 +31,11 @@
                     </div>
                     <div class="chart-wrapper">
                         <div class="chart">
-                            <div class="categories">
-                                t
+                            <div class="category" th:each="category : ${categoriesData}">
+                                <div class="bar-area">
+                                    <div class="totalData" th:style="'min-height:' + ${category.height} + '%'"></div>
+                                </div>
+                                <span th:text="${category.namaCategory}" class="nama-category">name</span>
                             </div>
                         </div>
                     </div>
@@ -52,7 +55,6 @@
                                             Ascending By Categories</option>
                                         <option value="Desc name" th:selected="${sort == 'Desc name'}">Sort
                                             Descending By Categories</option>
-
                                     </select>
                                 </div>
                             </form>
@@ -79,7 +81,9 @@
                                     <th th:text="${category.id}">id</th>
                                     <th th:text="${category.name}">name</th>
                                     <th>
-                                        <form th:action="@{/admin/categorymanagement/deletecategory/{name}(name=${category.name})}" method="post">
+                                        <form
+                                            th:action="@{/admin/categorymanagement/deletecategory/{name}(name=${category.name})}"
+                                            method="post">
                                             <button type="submit" class="btn-delete_user" style="cursor: pointer;">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                                     viewBox="0 0 24 24" fill="none" stroke="currentColor"
