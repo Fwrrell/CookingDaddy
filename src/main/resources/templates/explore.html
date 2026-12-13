@@ -128,12 +128,12 @@
                     <path d="M6 16h12" /></svg
                   >Your Recipes</span
                 >
-                <span class="tracker-pill text-xs text-secondary font-medium"
+                <span class="tracker-pill text-xs text-secondary font-medium"  th:onclick="|window.location.href='@{/profile/my-recipe}'|"
                   >View More</span
                 >
               </div>
               <div class="items-center gap-2">
-                <span class="font-bold text-xl">12</span>
+                <span class="font-bold text-xl" th:text="${recipeCount}">12</span>
                 <span class="italic">Recipes</span>
               </div>
             </div>

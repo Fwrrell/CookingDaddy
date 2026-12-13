@@ -423,3 +423,16 @@ main {
   background: var(--bg-subtle);
   border-radius: var(--radius-md);
 }
+
+.back-to-explore {
+  align-self: flex-start;
+  margin: 16px 24px 0;
+  color: #555;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.back-to-explore:hover {
+  color: #222;
+  text-decoration: underline;
+}

@@ -12,6 +12,7 @@ import com.example.CookingDaddy.Category.CategoryService;
 import com.example.CookingDaddy.Recipe.JdbcRecipeContentRepository;
 import com.example.CookingDaddy.Recipe.Recipe;
 import com.example.CookingDaddy.Recipe.RecipeService;
+import com.example.CookingDaddy.Recipe.RecipeSortMethod;
 import com.example.CookingDaddy.User.User;
 import com.example.CookingDaddy.User.UserService;
 

@@ -104,8 +104,15 @@ public class ProfileController {
     if (username == null) {
       return "redirect:/login";
     }
+
     User user = userService.getUser(username).orElseThrow();
     List<Recipe> bookmark = jdbcBookmarkRepository.showallbookmark(user.getId());
+
+    for (Recipe recipe : bookmark) {
+    recipe.setCategories(
+        jdbcCategoryRepository.findCategoriesByRecipeId(recipe.getID())
+    );
+}
     model.addAttribute("bookmarkCount", bookmark.size());
     model.addAttribute("recipeCount", jdbcRecipeContentRepository.count(user.getId()));
     model.addAttribute("showbookmark", bookmark);
