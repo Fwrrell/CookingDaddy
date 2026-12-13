@@ -12,6 +12,7 @@ import com.example.CookingDaddy.Category.CategoryService;
 import com.example.CookingDaddy.Recipe.Recipe;
 import com.example.CookingDaddy.Recipe.RecipeService;
 import com.example.CookingDaddy.Recipe.RecipeSortMethod;
+import com.example.CookingDaddy.User.Role;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -32,17 +33,20 @@ public class ExploreController {
 			@RequestParam(name = "categoryFilters", required = false) List<Integer> categoryFilters,
 			@RequestParam(name = "chosenSortMethod", required = false) RecipeSortMethod chosenSortMethod,
 			@RequestParam(name = "page", required = false, defaultValue = "1") Integer page,
-			HttpSession session) {
+			HttpSession httpSession) {
+        Integer userID = (Integer) httpSession.getAttribute("userID");
+        Role userRole = (Role) httpSession.getAttribute("userRole");
+
+		if (userID == null || userRole != Role.user) {
+			return "redirect:/login";
+		}
+
 		try {
 			model.addAttribute("categories", categoryService.findAll());
 		} catch (Exception e) {
 			model.addAttribute("categories", null);
 		}
 
-		String username = (String) session.getAttribute("username");
-		if (username == null) {
-			return "redirect:/login";
-		}
 
 		page = Math.max(page, 1);
 		model.addAttribute("currentPage", page);
