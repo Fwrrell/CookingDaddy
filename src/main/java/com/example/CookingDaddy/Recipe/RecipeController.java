@@ -45,7 +45,7 @@ public class RecipeController {
 
 	@GetMapping("/recipe/{id}")
 	public String showrecipepage(@PathVariable("id") int id, Model model, HttpSession session) {
-		Integer userID = (Integer) session.getAttribute("userId");
+		Integer userID = (Integer) session.getAttribute("userID");
 		if (userID == null) {
 			return "redirect:/login";
 		}

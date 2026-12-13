@@ -1,22 +1,16 @@
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CookingDaddy - Explore</title>
 
   <!-- CSS Styling -->
-  <link rel="stylesheet" href="assets/css/globals.css" />
-  <link rel="stylesheet" href="assets/css/navbar.css" />
-  <link rel="stylesheet" href="assets/css/sidebar.css" />
-  <link rel="stylesheet" href="assets/css/explore.css" />
-    <!-- CSS Styling -->
-    <link rel="stylesheet" th:href="@{assets/css/globals.css}" />
-    <link rel="stylesheet" th:href="@{assets/css/navbar.css}" />
-    <link rel="stylesheet" th:href="@{assets/css/sidebar.css}" />
-    <link rel="stylesheet" th:href="@{assets/css/explore.css}" />
-    <link rel="stylesheet" th:href="@{assets/css/Pagination.css}" />
+  <link rel="stylesheet" th:href="@{assets/css/globals.css}" />
+  <link rel="stylesheet" th:href="@{assets/css/navbar.css}" />
+  <link rel="stylesheet" th:href="@{assets/css/sidebar.css}" />
+  <link rel="stylesheet" th:href="@{assets/css/explore.css}" />
+  <link rel="stylesheet" th:href="@{assets/css/Pagination.css}" />
 
   <!-- Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -63,9 +57,9 @@
             <input
               type="text"
               id="search-input"
-              name="titleFilter"
-              th:value="${titleFilter}"
-              placeholder="Search title..."
+              name="search"
+              th:value="${search}"
+              placeholder="Search..."
               autocomplete="off"
             />
           </div>
@@ -265,7 +259,9 @@
                 <div class="frame-content">
                   <ul class="recipe-grid">
                     <li class="card" th:each="recipe : ${recipes}">
-                      <div class="wrapper-img"></div>
+                      <div class="wrapper-img">
+                        <img alt="Recipe Image" th:src="@{*{recipe.imagepath}}"/>
+                      </div>
                       <div class="recipe-information">
                         <div
                           class="text-base title"

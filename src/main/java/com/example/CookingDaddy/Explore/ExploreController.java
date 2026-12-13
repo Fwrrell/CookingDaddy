@@ -29,7 +29,7 @@ public class ExploreController {
 	@GetMapping("/explore")
 	public String exploreView(
 			Model model,
-			@RequestParam(name = "titleFilter", required = false) String titleFilter,
+			@RequestParam(name = "search", required = false) String search,
 			@RequestParam(name = "categoryFilters", required = false) List<Integer> categoryFilters,
 			@RequestParam(name = "chosenSortMethod", required = false) RecipeSortMethod chosenSortMethod,
 			@RequestParam(name = "page", required = false, defaultValue = "1") Integer page,
@@ -50,21 +50,21 @@ public class ExploreController {
 
 		page = Math.max(page, 1);
 		model.addAttribute("currentPage", page);
-		model.addAttribute("titleFilter", titleFilter);
+		model.addAttribute("search", search);
 		model.addAttribute("categoryFilters", categoryFilters);
 		model.addAttribute("chosenSortMethod", (chosenSortMethod != null) ? chosenSortMethod :  RecipeSortMethod.NEWEST);
 		model.addAttribute("sortMethods", RecipeSortMethod.values());
 
 		try {
 			List<Recipe> recipes = recipeService.findAll(
-					titleFilter,
+					search,
 					categoryFilters,
 					RECIPES_PER_PAGE,
 					(page - 1) * RECIPES_PER_PAGE,
 					chosenSortMethod);
 			model.addAttribute("recipes", recipes);
 
-			long totalRecipeCount = recipeService.getTotalCount(titleFilter, categoryFilters);
+			long totalRecipeCount = recipeService.getTotalCount(search, categoryFilters);
 			String nRecipeString = totalRecipeCount + "";
 			model.addAttribute("recipeAmountString", nRecipeString);
 			model.addAttribute("totalPages", (int) Math.ceil((double) totalRecipeCount / RECIPES_PER_PAGE));

@@ -52,9 +52,10 @@ public class JdbcRecipeRepository implements RecipeRepository {
 		List<String> conditions = new ArrayList<>();
 		List<Object> params = new ArrayList<>();
 
-		if (recipeFilter.getTitle() != null) {
-			conditions.add("r.Title ILIKE ?");
-			params.add('%' + recipeFilter.getTitle() + '%');
+		if (recipeFilter.getSearch() != null) {
+			conditions.add("r.Title ILIKE ? OR r.Description ILIKE ?");
+			params.add('%' + recipeFilter.getSearch() + '%');
+			params.add('%' + recipeFilter.getSearch() + '%');
 		}
 
 		if (recipeFilter.getCategoryIDs() != null && !recipeFilter.getCategoryIDs().isEmpty()) {
@@ -104,9 +105,10 @@ public class JdbcRecipeRepository implements RecipeRepository {
 		List<String> conditions = new ArrayList<>();
 		List<Object> params = new ArrayList<>();
 
-		if (recipeFilter.getTitle() != null) {
-			conditions.add("r.Title ILIKE ?");
-			params.add('%' + recipeFilter.getTitle() + '%');
+		if (recipeFilter.getSearch() != null) {
+			conditions.add("r.Title ILIKE ? OR r.Description ILIKE ?");
+			params.add('%' + recipeFilter.getSearch() + '%');
+			params.add('%' + recipeFilter.getSearch() + '%');
 		}
 
 		if (recipeFilter.getCategoryIDs() != null && !recipeFilter.getCategoryIDs().isEmpty()) {

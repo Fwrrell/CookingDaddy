@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class RecipeFilter {
-	private String title;
+	private String search;
 	private List<Integer> categoryIDs;
 	private Integer limit;
 	private Integer offset;
