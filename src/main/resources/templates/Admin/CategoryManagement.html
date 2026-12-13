@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" th:href="@{/assets/css/globals.css}">
+    <link rel="stylesheet" th:href="@{/assets/css/Pagination.css}">
+    <link rel="stylesheet" th:href="@{/assets/css/LayoutAdmin.css}">
+    <link rel="stylesheet" th:href="@{/assets/css/CategoryManagement.css}">
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet" />
+
+    <title>Category Management</title>
+</head>
+
+<body>
+    <div id="container">
+        <div th:replace="~{fragments/LayoutAdmin :: sidebar}"></div>
+        <div id="main">
+            <div th:replace="~{fragments/LayoutAdmin :: topbar}"> </div>
+            <div class="content-area">
+                <div class="chart-area">
+                    <div class="title-text-wrapper">
+                        <h2>Categories Chart</h2>
+                    </div>
+                    <div class="chart-wrapper">
+                        <div class="chart">
+                            <div class="category" th:each="category : ${categoriesData}">
+                                <div class="bar-area">
+                                    <div class="totalData" th:style="'min-height:' + ${category.height} + '%'"></div>
+                                </div>
+                                <span th:text="${category.namaCategory}" class="nama-category">name</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="data-wrapper">
+                    <div class="title-text-wrapper">
+                        <h3>Categories Data</h3>
+                    </div>
+                    <div class="search-bar">
+                        <div class="input-user-wrapper">
+                            <form class="filter-input" th:action="@{/admin/categorymanagement}" method="get">
+                                <input type="text" class="search" placeholder="Search Categories" name="filter"
+                                    th:value="${filter}">
+                                <div class="dropdown-wrapper">
+                                    <select name="sort" class="btn-sort" onchange="this.form.submit()">
+                                        <option value="Asc name" th:selected="${sort == 'Asc name'}">Sort
+                                            Ascending By Categories</option>
+                                        <option value="Desc name" th:selected="${sort == 'Desc name'}">Sort
+                                            Descending By Categories</option>
+                                    </select>
+                                </div>
+                            </form>
+                            <div class="addcategory-wrapper">
+                                <form th:action="@{/admin/categorymanagement/addcategory}" method="post">
+                                    <label for="">Tambah Kategori</label>
+                                    <input type="text" id="add-categories" placeholder="Masukkan category baru"
+                                        name="name">
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Categories</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="category :${categories}">
+                                    <th th:text="${category.id}">id</th>
+                                    <th th:text="${category.name}">name</th>
+                                    <th>
+                                        <form
+                                            th:action="@{/admin/categorymanagement/deletecategory/{name}(name=${category.name})}"
+                                            method="post">
+                                            <button type="submit" class="btn-delete_user" style="cursor: pointer;">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                    class="lucide lucide-trash preview-icon">
+                                                    <path d="M10 11v6" />
+                                                    <path d="M14 11v6" />
+                                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                                                    <path d="M3 6h18" />
+                                                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                                </svg>
+                                            </button>
+                                        </form>
+                                    </th>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div th:replace="~{fragments/Pagination :: pagination('/admin/categorymanagement')}"></div>
+                </div>
+            </div>
+        </div>
+</body>
+
+</html>

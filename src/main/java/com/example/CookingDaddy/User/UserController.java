@@ -12,8 +12,6 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-
-import java.util.Optional;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 
@@ -132,8 +130,16 @@ public class UserController {
 
 			return "redirect:/login";
 		}
-
+		
+		session.setAttribute("userID", user.get().getId());
 		session.setAttribute("username", user.get().getUsername());
-		return "redirect:/explore";
+		session.setAttribute("userEmail", user.get().getEmail());
+		session.setAttribute("userRole", user.get().getRole());
+
+		if (user.get().getRole() == Role.admin) {
+			return "redirect:/admin/usermanagement";
+		} else {
+			return "redirect:/explore";
+		}
 	}
 }

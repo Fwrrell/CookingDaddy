@@ -36,43 +36,41 @@ CREATE TABLE Recipes (
 	Ingredients VARCHAR(500) NOT NULL,
 	Instructions VARCHAR(1000) NOT NULL,
 	Duration INTERVAL NOT NULL,
-	UserID INT REFERENCES Users (ID) NOT NULL,
+	UserID INT NOT NULl REFERENCES Users (ID) ON DELETE CASCADE,
 	CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE RecipeCategories (
-	RecipeID INT  NOT NULL REFERENCES Recipes (ID)  ON DELETE CASCADE,
-	CategoryID INT  REFERENCES Categories (ID) NOT NULL
+	RecipeID INT NOT NULL REFERENCES Recipes (ID) ON DELETE CASCADE,
+	CategoryID INT  NOT NULL REFERENCES Categories (ID) ON DELETE CASCADE
 );
 
 CREATE TABLE Bookmarks (
-	UserID INT REFERENCES Users (ID) NOT NULL,
-    RecipeID INT NOT NULL  REFERENCES Recipes (ID) ON DELETE CASCADE,
-    PRIMARY KEY(UserID,RecipeID)
-
+	UserID INT NOT NULL REFERENCES Users (ID) ON DELETE CASCADE,
+    RecipeID INT NOT NULL REFERENCES Recipes (ID) ON DELETE CASCADE
 );
 
 CREATE TABLE Reviews (
       ID SERIAL PRIMARY KEY,
-      UserID INT REFERENCES Users (ID) NOT NULL,
-      RecipeID INT  NOT NULL REFERENCES Recipes (ID) ON DELETE CASCADE,
+      UserID INT NOT NULL REFERENCES Users (ID) ON DELETE CASCADE,
+      RecipeID INT NOT NULL  REFERENCES Recipes (ID) ON DELETE CASCADE,
       Comment varchar(250) NOT NULL
 );
 
 CREATE TABLE Replies (
-     ID SERIAL PRIMARY KEY,
-     UserID INT REFERENCES Users (ID) NOT NULL,
-     RecipeID INT NOT NULL REFERENCES Recipes (ID) ON DELETE CASCADE,
-     Comment varchar(250) NOT NULL,
-    ReviewID INT REFERENCES Reviews(ID) NOT NULL
+	ID SERIAL PRIMARY KEY,
+	UserID INT NOT NULL REFERENCES Users (ID) ON DELETE CASCADE,
+	RecipeID INT NOT NULL REFERENCES Recipes (ID) ON DELETE CASCADE,
+	Comment varchar(250) NOT NULL,
+	ReviewID INT NOT NULL REFERENCES Reviews(ID) ON DELETE CASCADE
 );
 
 CREATE TABLE Votes (
-     UserID INT   REFERENCES Users (ID) NOT NULL, 
-     RecipeID INT   NOT NULL REFERENCES Recipes (ID)  ON DELETE CASCADE,
+     UserID INT REFERENCES Users (ID) NOT NULL,
+     RecipeID INT NOT NULL REFERENCES Recipes (ID)  ON DELETE CASCADE,
      Vote vote NOT NULL,
     --  supaya 1 orang hanya bisa melakukan vote / downvote
-     PRIMARY KEY(UserID, RecipeID) 
+     PRIMARY KEY(UserID, RecipeID)
 );
 
 --dummy data users
@@ -235,7 +233,7 @@ VALUES
 
 
 INSERT INTO Replies (UserID, RecipeID,ReviewID, Comment)
-VALUES 
+VALUES
     -- User 2 (pembuat resep 1) membalas ulasan di Nasi Goreng Kampung Spesial
     (2, 1, 2,'Terima kasih sudah mencoba resepnya! Senang banget kalau cocok di lidah keluarga.'),
     (2, 1,1,'Sama-sama kak, boleh banget ditambah irisan pete atau bakso biar makin spesial.'),

@@ -20,19 +20,18 @@
     />
 
     <!-- JS Script -->
-    <script th:src="@{/assets/js/navbar.js}" defer></script>
     <script th:src="@{/assets/js/sidebar-profile.js}" defer></script>
     <script th:src="@{/assets/js/my-recipes.js}" defer></script>
   </head>
   <body>
     <div class="container">
       <!-- Header Section -->
-      <app-navbar active="profile"></app-navbar>
+      <nav th:replace="~{fragments/Navbar :: navbar('profile')}"></nav>
 
       <!-- Main Section-->
       <main class="gap-6">
         <!-- Sidebar Section -->
-        <sidebar-profile active="my-recipes"></sidebar-profile>
+        <sidebar-profile active="my-recipes" th:attr="recipe-count=${recipeCount}, bookmark-count=${bookmarkCount}"></sidebar-profile>
 
         <div class="content flex-col">
           <div class="content-header justify-between items-center">
@@ -47,6 +46,7 @@
               <button
                 type="submit"
                 class="btn btn-primary btn-action-changes pointer font-semibold gap-2"
+                  th:onclick="|window.location.href='@{/addrecipe}'|"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -173,11 +173,12 @@
             </div>
             <div class="frame-content">
               <ul id="Popular" class="recipe-list">
-                <li class="card">
-                  <div class="wrapper-img"></div>
+                <li class="card" th:each="recipes : ${recipe}" th:attr="data-url=@{/recipe/{id}(id=${recipes.ID})}"
+                    onclick="window.location.href = this.dataset.url" role="link">
+                  <img class="wrapper-img" th:src="${recipes.imagepath}">
                   <div class="recipe-information">
-                    <div class="text-base title">Fried Rice</div>
-                    <div class="text-xs description">
+                    <div class="text-base title" th:text="${recipes.title}">Fried Rice</div>
+                    <div class="text-xs description" th:text="${recipes.description}">
                       Lorem ipsum dolor sit amet consectetur adipiscing
                       elit. Quisque faucibus ex sapien vitae pellentesque
                       sem placerat. In id cursus mi pretium tellus duis
@@ -190,9 +191,8 @@
                     </div>
                   </div>
                   <div class="badge-container">
-                    <div class="badge-item">lorem</div>
-                    <div class="badge-item">lorem</div>
-                    <div class="badge-item">
+                    <div class="badge-item" th:each="category : ${recipes.categories}" th:text="${category.name}">lorem</div>
+                    <div class="badge-item" th:text="${recipes.durationString()}">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="12"
@@ -230,7 +230,7 @@
                         />
                         <path d="M7 10v12" />
                       </svg>
-                      <span class="vote-value">3</span>
+                      <span class="vote-value" th:text="${recipes.upvotes}">3</span>
                     </button>
                     <button class="vote-item">
                       <svg
@@ -250,7 +250,7 @@
                         />
                         <path d="M17 14V2" />
                       </svg>
-                      <span class="vote-value">1</span>
+                      <span class="vote-value" th:text="${recipes.downvotes}">1</span>
                     </button>
                   </div>
                 </li>
