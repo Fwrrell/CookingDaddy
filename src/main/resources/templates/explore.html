@@ -1,16 +1,10 @@
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CookingDaddy - Explore</title>
 
-  <!-- CSS Styling -->
-  <link rel="stylesheet" href="assets/css/globals.css" />
-  <link rel="stylesheet" href="assets/css/navbar.css" />
-  <link rel="stylesheet" href="assets/css/sidebar.css" />
-  <link rel="stylesheet" href="assets/css/explore.css" />
   <!-- CSS Styling -->
   <link rel="stylesheet" th:href="@{assets/css/globals.css}" />
   <link rel="stylesheet" th:href="@{assets/css/navbar.css}" />
@@ -33,21 +27,42 @@
       <!-- Header Section -->
       <nav th:replace="~{fragments/Navbar :: navbar('explore')}"></nav>
 
-    <!-- Main Section-->
-    <main class="gap-6">
-      <!-- Sidebar Section -->
-      <form id="filter-form" class="sidebar gap-5" th:action="@{/explore}" method="get">
-        <!-- Search -->
-        <div class="search gap-2">
-          <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-              class="lucide lucide-search preview-icon icon-grey">
-              <path d="m21 21-4.34-4.34" />
-              <circle cx="11" cy="11" r="8" />
-            </svg></span>
-          <input type="text" id="search-input" name="titleFilter" th:value="${titleFilter}"
-            placeholder="Search title..." autocomplete="off" />
-        </div>
+      <!-- Main Section-->
+      <main class="gap-6">
+        <!-- Sidebar Section -->
+        <form
+          id="filter-form"
+          class="sidebar gap-5"
+          th:action="@{/explore}"
+          method="get"
+        >
+          <!-- Search -->
+          <div class="search gap-2">
+            <span class="icon"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-search preview-icon icon-grey"
+              >
+                <path d="m21 21-4.34-4.34" />
+                <circle cx="11" cy="11" r="8" /></svg
+            ></span>
+            <input
+              type="text"
+              id="search-input"
+              name="search"
+              th:value="${search}"
+              placeholder="Search..."
+              autocomplete="off"
+            />
+          </div>
 
         <!-- Category FItler-->
         <div class="category-filter flex-col gap-3">
