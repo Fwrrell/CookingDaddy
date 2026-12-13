@@ -25,15 +25,15 @@ public class Recipe {
 	private String imagepath;
 
 	@NotNull
-	@Size(min=1, max=700, message="Description must be between 1 - 700 characters")
+	@Size(min=1, max=100, message="Description must be between 1 - 100 characters")
 	private String description;
 
 	@NotNull
-	@Size(min=1, max=500, message="Ingredients must be between 1 - 500 characters")
+	@Size(min=1, max=250, message="Ingredients must be between 1 - 250 characters")
 	private String ingredients;
 
 	@NotNull
-	@Size(min=1, max=500, message="Ingredients must be between 1 - 500 characters")
+	@Size(min=1, max=250, message="Ingredients must be between 1 - 250 characters")
 	private String instruction;
 
 	@NotNull
