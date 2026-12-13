@@ -10,8 +10,8 @@ public class RecipeService {
 	@Autowired
 	private RecipeRepository recipeRepository;
 
-	public List<Recipe> findAll(String search, List<Integer> categoryFilters, int limit, int offset, RecipeSortMethod recipeSortMethod) {
-		return recipeRepository.findAll(new RecipeFilter(search, categoryFilters, limit, offset, recipeSortMethod));
+	public List<Recipe> findAll(RecipeFilter recipeFilter) {
+		return recipeRepository.findAll(recipeFilter);
 	}
 
 	public Long getTotalCount(String search, List<Integer> categoryFilters) {

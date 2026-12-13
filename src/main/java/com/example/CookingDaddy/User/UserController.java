@@ -142,4 +142,13 @@ public class UserController {
 			return "redirect:/explore";
 		}
 	}
+
+	@GetMapping("/logout")
+	public String logout(HttpSession session) {
+		session.removeAttribute("userID");
+		session.removeAttribute("username");
+		session.removeAttribute("userEmail");
+		session.removeAttribute("userRole");
+		return "redirect:/login";
+	}
 }
