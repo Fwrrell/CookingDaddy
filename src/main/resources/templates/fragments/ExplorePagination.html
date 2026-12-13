@@ -1,16 +1,17 @@
-<div th:fragment="pagination" class="wrapper-pagination">
+<div th:fragment="pagination(url, totalPages)" class="wrapper-pagination">
   <nav class="pagination">
     <ul
       class="pagination-container"
       th:with="endPage=${currentPage + 1 > totalPages ? totalPages : currentPage + 1},
-                     startPage=${endPage - 2 < 1 ? 1 : endPage - 2}"
+               startPage=${endPage - 2 < 1 ? 1 : endPage - 2}"
     >
       <!-- Previous Button -->
-      <li th:if="${currentPage > 1}">
+      <li>
         <a
           th:if="${currentPage > 1}"
-          th:href="@{/explore(page=${currentPage - 1}, search=${search}, categoryFilters=${categoryFilters}, chosenSortMethod=${chosenSortMethod})}"
+          th:href="@{${url}(page=${currentPage - 1}, filter=${filter}, sort=${sort}, titleFilter=${titleFilter}, categoryFilters=${categoryFilters}, chosenSortMethod=${chosenSortMethod})}"
           class="page-btn"
+          aria-label="Previous"
         >
           Prev
         </a>
@@ -27,7 +28,7 @@
       <!-- Page Numbers -->
       <li th:each="i : ${#numbers.sequence(startPage, endPage)}">
         <a
-          th:href="@{/explore(page=${i}, search=${search}, categoryFilters=${categoryFilters}, chosenSortMethod=${chosenSortMethod})}"
+          th:href="@{${url}(page=${i}, filter=${filter}, sort=${sort}, titleFilter=${titleFilter}, categoryFilters=${categoryFilters}, chosenSortMethod=${chosenSortMethod})}"
           th:text="${i}"
           class="page-btn"
           th:classappend="${currentPage == i ? 'active' : ''}"
@@ -36,11 +37,12 @@
       </li>
 
       <!-- Next Button -->
-      <li th:if="${currentPage < totalPages}">
+      <li>
         <a
           th:if="${currentPage < totalPages}"
-          th:href="@{/explore(page=${currentPage + 1}, search=${search}, categoryFilters=${categoryFilters}, chosenSortMethod=${chosenSortMethod})}"
+          th:href="@{${url}(page=${currentPage + 1}, filter=${filter}, sort=${sort}, titleFilter=${titleFilter}, categoryFilters=${categoryFilters}, chosenSortMethod=${chosenSortMethod})}"
           class="page-btn"
+          aria-label="Next"
         >
           Next
         </a>

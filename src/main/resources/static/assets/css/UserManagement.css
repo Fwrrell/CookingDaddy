@@ -1,207 +1,182 @@
-.search-bar {
-    display: flex;
-    align-items: center;
-    width: 80vw;
-    margin-bottom: 16px;
+.content-header {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
 }
 
-.wrapper-text-user_details {
-    font-size: x-large;
-    width: 40%;
+.header-title {
+  color: var(--text-primary);
 }
 
-.wrapper-input_user {
-    display: flex;
-    justify-content: flex-end;
-    gap: 16px;
-    width: 60%;
+.header-description {
+  color: var(--text-muted);
 }
 
-.wrapper-input_user form{
-    display: contents;
+.header-actions {
+  flex-shrink: 0;
 }
 
-.search {
-    padding-left: 16px;
-    width: 40%;
-    border-radius: 8px;
-    border: 2px solid #ddd;
+.header-actions button {
+  padding: 10px 18px;
 }
 
-.dropdown-wrapper{
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    width: 35%;
-    height: 1;
+.content-body {
+  padding-top: 20px;
+  width: 100%;
 }
 
-.dropdown-wrapper form{
-    display: contents;
+.filter-form {
+  flex-wrap: wrap;
 }
 
-.btn-sort {
-    cursor: pointer;
-    padding-left: 8px;
-    width: 100%;
-    height: 100%;
-    border-radius: 8px;
-    border: 2px solid #ddd;
+.filter-form .search {
+  flex: 1;
+  min-width: 240px;
+  max-width: 340px;
 }
 
-#btn-add_user {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: medium;
-    cursor: pointer;
-    border: 2px solid #ddd;
-    border-radius: 8px;
-    gap: 8px;
-    width: 25%;
-    padding-left: 0px;
-    padding-top: 4px;
-    padding-bottom: 4px;
+.sort-select {
+  padding: 10px 14px;
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
 }
 
-.message-notif {
-    display: flex;
-    justify-content: center;
-    font-size: large;
-    font-weight: bold;
-    width: 80vw;
-    margin-bottom: 16px;
+.sort-select:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
 }
 
-.error-message {
-    color: red;
+.alert {
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
 }
 
-.success-message {
-    color: green;
+.alert-error {
+  background-color: var(--badge-red-bg);
+  color: var(--badge-red-text);
+}
+
+.alert-success {
+  background-color: var(--badge-green-bg);
+  color: var(--badge-green-text);
 }
 
 .table-wrapper {
-    min-height: 65%;
+  width: 100%;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
 }
 
 table {
-    width: 80vw;
-    border-radius: 16px;
-    border-spacing: 0;
+  width: 100%;
+  border-collapse: collapse;
 }
 
 thead {
-    background-color: #f5f5f5;
+  background-color: var(--bg-subtle);
+}
+
+th,
+td {
+  padding: 14px 20px;
+  text-align: left;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border-color);
 }
 
 th {
-    font-weight: normal;
-    text-align: left;
-    padding-left: 32px;
-    padding-right: 32px;
-    padding-bottom: 16px;
-    padding-top: 16px;
-    border-bottom: 2px solid #ddd;
+  font-weight: 600;
+  color: var(--text-secondary);
 }
 
-.btn-delete_user {
-    box-sizing: border-box;
-    align-items: center;
-    background-color: white;
-    border: 2px solid #ddd;
-    padding: 4px;
+tbody tr:last-child td {
+  border-bottom: none;
 }
 
-tr :nth-child(4) {
-    text-align: center;
-    width: 15%;
+tbody tr:hover {
+  background-color: var(--bg-subtle);
 }
 
-tr :nth-child(5) {
-    text-align: center;
-    width: 10%;
+.col-center {
+  text-align: center;
 }
 
-.overlay{
-    position: fixed;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    inset: 0;
-    background-color: rgba(0, 0, 0, 0.5);
-    z-index: 1000;
-    opacity: 1;
-    visibility: hidden;
+.empty-state {
+  text-align: center;
+  padding: 32px 20px;
 }
 
-.overlay.active{
-    visibility: visible;
+.role-admin {
+  background-color: var(--accent-yellow);
+  color: var(--text-primary);
+  font-weight: 600;
 }
 
-.popup-input {
-    display: flex;
-    flex-direction: column;
-    position: absolute;
-    background-color: #ddd;
-    box-sizing: border-box;
-    left: 60%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    padding: 16px 32px;
-    width: 280px;
-    min-height: 425px;
-    border-radius: 16px;
-    gap: 8px;
+.btn-delete {
+  padding: 6px;
+  border-radius: var(--radius-sm);
 }
 
-.wrapper-title-input {
-    display: flex;
-    align-items: center;
-    gap: 55px;
-    margin-bottom: 16px;
+.btn-delete:hover {
+  background-color: var(--badge-red-bg);
 }
 
-.title-input {
-    font-size: large;
-    width: 75%;
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(17, 24, 39, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--transition-fast),
+    visibility var(--transition-fast);
 }
 
-.btn-wrapper {
-    display: flex;
-    justify-content: flex-end;
-    width: 25%;
+.overlay.active {
+  opacity: 1;
+  visibility: visible;
 }
 
-#close-btn {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    box-sizing: border-box;
-    padding: 4px;
-    border-radius: 8px;
+.modal-card {
+  width: min(420px, calc(100% - 32px));
+  padding: 24px;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-xl);
 }
 
-.wrapper-input {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 8px;
-    gap: 4px;
+.btn-close {
+  padding: 6px;
+  border-radius: var(--radius-sm);
 }
 
-.input-user {
-    border: 2px solid #ddd;
-    padding: 8px;
-    border-radius: 8px;
+.modal-input {
+  width: 100%;
+  padding: 10px 12px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
 }
 
-.wrapper-btn-submit {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 32px;
+.modal-input:focus {
+  border-color: var(--accent-dark);
 }
 
 .btn-submit {
-    border-radius: 8px;
-    padding: 4px;
+  margin-top: 8px;
+  padding: 10px 16px;
 }
