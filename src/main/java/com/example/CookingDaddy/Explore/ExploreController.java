@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.example.CookingDaddy.Category.CategoryService;
 import com.example.CookingDaddy.Recipe.JdbcRecipeContentRepository;
 import com.example.CookingDaddy.Recipe.Recipe;
+import com.example.CookingDaddy.Recipe.RecipeFilter;
 import com.example.CookingDaddy.Recipe.RecipeService;
 import com.example.CookingDaddy.Recipe.RecipeSortMethod;
 import com.example.CookingDaddy.User.Role;
@@ -35,7 +36,7 @@ public class ExploreController {
 			Model model,
 			@RequestParam(name = "search", required = false) String search,
 			@RequestParam(name = "categoryFilters", required = false) List<Integer> categoryFilters,
-			@RequestParam(name = "chosenSortMethod", required = false) RecipeSortMethod chosenSortMethod,
+			@RequestParam(name = "chosenSortMethod", required = false, defaultValue = "NEWEST") RecipeSortMethod chosenSortMethod,
 			@RequestParam(name = "page", required = false, defaultValue = "1") Integer page,
 			HttpSession httpSession) {
         Integer userID = (Integer) httpSession.getAttribute("userID");
@@ -60,12 +61,13 @@ public class ExploreController {
 		model.addAttribute("recipeCount", jdbcRecipeContentRepository.count(userID));
 
 		try {
-			List<Recipe> recipes = recipeService.findAll(
-					search,
-					categoryFilters,
-					RECIPES_PER_PAGE,
-					(page - 1) * RECIPES_PER_PAGE,
-					chosenSortMethod);
+			RecipeFilter recipeFilter = new RecipeFilter();
+			recipeFilter.setSearch(search);
+			recipeFilter.setCategoryIDs(categoryFilters);
+			recipeFilter.setLimit(RECIPES_PER_PAGE);
+			recipeFilter.setOffset((page - 1) * RECIPES_PER_PAGE);
+			recipeFilter.setRecipeSortMethod(chosenSortMethod);
+			List<Recipe> recipes = recipeService.findAll(recipeFilter);
 			model.addAttribute("recipes", recipes);
 
 			long totalRecipeCount = recipeService.getTotalCount(search, categoryFilters);
