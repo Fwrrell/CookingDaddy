@@ -393,7 +393,7 @@
                   <!-- Pagination -->
                   <div th:if="${totalPages > 1}">
                     <div
-                      th:replace="~{fragments/ExplorePagination :: pagination}"
+                      th:replace="~{fragments/ExplorePagination :: pagination('/explore', ${totalPages})}"
                     ></div>
                   </div>
                 </div>

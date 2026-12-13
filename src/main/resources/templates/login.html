@@ -30,15 +30,39 @@
       </div>
       <div class="login-content items-center w-full">
         <div class="card">
-          <!--TODO: ganti ini-->
-          <div class="brand-logo">Logo</div>
+          <div class="logo">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-chef-hat preview-icon"
+            >
+              <path d="M10 11v5" />
+              <path d="M14 11v5" />
+              <path
+                d="M6 12.65c0-.457-.316-.844-.727-1.041A4 4 0 0 1 7.52 4.034a1.53 1.53 0 0 0 1.367-.547 4 4 0 0 1 6.225 0 1.53 1.53 0 0 0 1.367.547 4 4 0 0 1 2.248 7.575c-.411.197-.727.584-.727 1.04V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"
+              />
+              <path d="M6 16h12" />
+            </svg>
+          </div>
 
           <div class="headline-login">Masuk ke Akunmu! 👋🏻</div>
           <div class="headline-desc text-sm">
             Akses banyak resep & bagikan kreasi dapurmu.
           </div>
 
-          <form class="form-container" th:action="@{/login}" th:object="${loginForm}" method="POST">
+          <form
+            class="form-container"
+            th:action="@{/login}"
+            th:object="${loginForm}"
+            method="POST"
+          >
             <div class="form-items">
               <input
                 id="username-input"
@@ -95,19 +119,31 @@
                     stroke-linejoin="round"
                     class="lucide lucide-eye-off preview-icon"
                   >
-                    <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"/>
-                    <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/>
-                    <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/>
-                    <path d="m2 2 20 20"/>
+                    <path
+                      d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"
+                    />
+                    <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+                    <path
+                      d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"
+                    />
+                    <path d="m2 2 20 20" />
                   </svg>
                 </button>
               </div>
             </div>
 
-            <div class="error" th:if="${error != null}" th:text="${error}"></div>
-            <span class="error" th:if="${#fields.hasErrors('identifier')}" th:errors="*{identifier}">Identifier error</span>
+            <div
+              class="error"
+              th:if="${error != null}"
+              th:text="${error}"
+            ></div>
+            <span
+              class="error"
+              th:if="${#fields.hasErrors('identifier')}"
+              th:errors="*{identifier}"
+              >Identifier error</span
+            >
 
-            <!--TODO: abis implement backend nya, jangan lupa integrate ke /explore-->
             <button type="submit" class="btn-submit">Masuk</button>
 
             <div class="card-footer">
@@ -136,15 +172,20 @@
               stroke-linejoin="round"
               class="lucide lucide-x preview-icon"
             >
-              <path d="M18 6 6 18"/>
-              <path d="m6 6 12 12"/>
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
             </svg>
           </a>
         </div>
         <div class="headline-desc text-sm">
           Akses banyak resep & bagikan kreasi dapurmu.
         </div>
-        <form class="form-container" th:action="@{/register}" th:object="${registerForm}" method="POST">
+        <form
+          class="form-container"
+          th:action="@{/register}"
+          th:object="${registerForm}"
+          method="POST"
+        >
           <div class="form-items">
             <input
               id="register-username-input"
@@ -153,7 +194,12 @@
               placeholder="Username"
               required
             />
-            <span class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}">Username error</span>
+            <span
+              class="error"
+              th:if="${#fields.hasErrors('username')}"
+              th:errors="*{username}"
+              >Username error</span
+            >
 
             <input
               id="register-email-input"
@@ -162,7 +208,12 @@
               placeholder="Email"
               required
             />
-            <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Email error</span>
+            <span
+              class="error"
+              th:if="${#fields.hasErrors('email')}"
+              th:errors="*{email}"
+              >Email error</span
+            >
 
             <input
               id="register-fullname-input"
@@ -171,7 +222,12 @@
               placeholder="Full Name"
               required
             />
-            <span class="error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}">Full name error</span>
+            <span
+              class="error"
+              th:if="${#fields.hasErrors('fullName')}"
+              th:errors="*{fullName}"
+              >Full name error</span
+            >
 
             <input
               id="register-password-input"
@@ -180,7 +236,12 @@
               placeholder="Password"
               required
             />
-            <span class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Password error</span>
+            <span
+              class="error"
+              th:if="${#fields.hasErrors('password')}"
+              th:errors="*{password}"
+              >Password error</span
+            >
 
             <input
               id="register-confirm-password-input"
@@ -189,7 +250,12 @@
               placeholder="Confirm Password"
               required
             />
-            <span class="error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}">Confirm password error</span>
+            <span
+              class="error"
+              th:if="${#fields.hasErrors('confirmPassword')}"
+              th:errors="*{confirmPassword}"
+              >Confirm password error</span
+            >
 
             <button type="submit" class="btn-submit">Daftar</button>
           </div>
@@ -197,9 +263,9 @@
       </div>
     </div>
 
-	<script th:if="${registered == true}">
-	  createToast("successRegisterToast", "success", "Successfully registered");
-	  showToast("successRegisterToast");
+    <script th:if="${registered == true}">
+      createToast("successRegisterToast", "success", "Successfully registered");
+      showToast("successRegisterToast");
     </script>
   </body>
 </html>
