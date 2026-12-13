@@ -33,11 +33,4 @@ if (dropdown) {
       setOpen(false);
     }
   });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && dropdown.classList.contains("open")) {
-      setOpen(false);
-      trigger.focus();
-    }
-  });
 }

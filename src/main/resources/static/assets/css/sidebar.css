@@ -90,6 +90,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
   padding: 9px 12px;
   border-radius: var(--radius-md);
   font-size: 13px;
@@ -203,4 +204,12 @@
   color: var(--text-secondary);
   font-size: 10px;
   font-weight: 600;
+}
+
+.sidebar-submit-btn {
+  width: 100%;
+  padding: 10px 14px;
+  flex-shrink: 0;
+  position: sticky;
+  bottom: 0;
 }
