@@ -20,7 +20,7 @@ CREATE TABLE Users (
 	Password VARCHAR(60) NOT NULL,
 	Location VARCHAR(255) NULL,
 	Bio TEXT  NULL,
-	Role role NOT NULL,
+	Role role NOT NULL
 );
 
 CREATE TABLE Categories (
@@ -66,11 +66,11 @@ CREATE TABLE Replies (
 );
 
 CREATE TABLE Votes (
-     UserID INT REFERENCES Users (ID) NOT NULL, 
+     UserID INT REFERENCES Users (ID) NOT NULL,
      RecipeID INT NOT NULL REFERENCES Recipes (ID)  ON DELETE CASCADE,
      Vote vote NOT NULL,
     --  supaya 1 orang hanya bisa melakukan vote / downvote
-     PRIMARY KEY(UserID, RecipeID) 
+     PRIMARY KEY(UserID, RecipeID)
 );
 
 --dummy data users
@@ -233,7 +233,7 @@ VALUES
 
 
 INSERT INTO Replies (UserID, RecipeID,ReviewID, Comment)
-VALUES 
+VALUES
     -- User 2 (pembuat resep 1) membalas ulasan di Nasi Goreng Kampung Spesial
     (2, 1, 2,'Terima kasih sudah mencoba resepnya! Senang banget kalau cocok di lidah keluarga.'),
     (2, 1,1,'Sama-sama kak, boleh banget ditambah irisan pete atau bakso biar makin spesial.'),
