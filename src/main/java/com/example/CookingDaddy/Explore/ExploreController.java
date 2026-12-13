@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.CookingDaddy.Category.CategoryService;
+import com.example.CookingDaddy.Recipe.JdbcRecipeContentRepository;
 import com.example.CookingDaddy.Recipe.Recipe;
 import com.example.CookingDaddy.Recipe.RecipeService;
 import com.example.CookingDaddy.Recipe.RecipeSortMethod;
@@ -23,6 +24,9 @@ public class ExploreController {
 
 	@Autowired
 	private RecipeService recipeService;
+
+	@Autowired
+	private  JdbcRecipeContentRepository jdbcRecipeContentRepository;
 
 	private static final int RECIPES_PER_PAGE = 6;
 
@@ -47,13 +51,13 @@ public class ExploreController {
 			model.addAttribute("categories", null);
 		}
 
-
 		page = Math.max(page, 1);
 		model.addAttribute("currentPage", page);
 		model.addAttribute("search", search);
 		model.addAttribute("categoryFilters", categoryFilters);
 		model.addAttribute("chosenSortMethod", (chosenSortMethod != null) ? chosenSortMethod :  RecipeSortMethod.NEWEST);
 		model.addAttribute("sortMethods", RecipeSortMethod.values());
+		model.addAttribute("recipeCount", jdbcRecipeContentRepository.count(userID));
 
 		try {
 			List<Recipe> recipes = recipeService.findAll(
@@ -68,7 +72,7 @@ public class ExploreController {
 			String nRecipeString = totalRecipeCount + "";
 			model.addAttribute("recipeAmountString", nRecipeString);
 			model.addAttribute("totalPages", (int) Math.ceil((double) totalRecipeCount / RECIPES_PER_PAGE));
-
+			
 		} catch (Exception e) {
 			System.err.println(e.getMessage());
 			model.addAttribute("recipes", null);
