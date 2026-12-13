@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Edit Resep</title>
+    <link rel="stylesheet" th:href="@{/assets/css/globals.css}" />
+    <link rel="stylesheet" th:href="@{/assets/css/navbar.css}" />
+    <link rel="stylesheet" th:href="@{/assets/css/my-recipes.css}" />
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap"
+        rel="stylesheet" />
+
+    <script th:src="@{/assets/js/edit-recipe.js}" defer></script>
+</head>
+
+<body>
+    <div class="container">
+        <nav th:replace="~{fragments/Navbar :: navbar('profile')}"></nav>
+        <main>
+            <div id="add-recipe-modal" class="recipe-modal">
+                <form id="add-recipe-form" class="recipe-modal-form" method="post"
+                    th:action="@{/recipe/{id}/edit(id=${recipe.ID})}" enctype="multipart/form-data">
+                    <div class="modal-header justify-between items-center">
+                        <h2 class="text-lg font-semibold">Edit Resep</h2>
+                        <a th:href="@{/profile/my-recipes}" class="modal-close-btn" aria-label="Kembali">&times;</a>
+                    </div>
+
+                    <div class="modal-body flex-col gap-4">
+                        <div class="form-field flex-col gap-1">
+                            <label for="recipe-title" class="text-xs font-semibold">
+                                Judul Resep <span style="color: red">*</span>
+                            </label>
+                            <input type="text" id="recipe-title" name="title" required th:value="${recipe.title}" />
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-field flex-col gap-1">
+                                <label for="cook-time" class="text-xs font-semibold">
+                                    Lama Memasak (HH:MM) <span style="color: red">*</span>
+                                </label>
+                                <input type="text" id="cook-time" name="cookTime" maxlength="50" placeholder="00:45"
+                                    pattern="\d{1,2}:[0-5]\d" title="Format jam:menit, contoh 00:45 atau 01:30"
+                                    th:value="${recipe.durationString()}" required />
+                            </div>
+
+                            <div class="form-field flex-col gap-1">
+                                <label for="recipe-image" class="text-xs font-semibold">
+                                    Foto Masakan <span style="color: red">*</span>
+                                </label>
+                                <input type="file" id="recipe-image" name="image" />
+                            </div>
+                        </div>
+
+                        <div class="form-field flex-col gap-1">
+                            <label for="recipe-description" class="text-xs font-semibold">
+                                Deskripsi
+                            </label>
+                            <textarea id="recipe-description" name="description" rows="2"
+                                th:text="${recipe.description}"></textarea>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-field flex-col gap-2">
+                                <div class="justify-between items-center">
+                                    <label class="text-xs font-semibold">
+                                        Bahan-bahan <span style="color: red">*</span>
+                                    </label>
+                                    <button type="button" id="add-ingredient"
+                                        class="add-row-btn text-xs font-semibold pointer">
+                                        + Bahan
+                                    </button>
+                                </div>
+                                <div id="ingredient-list" class="flex-col gap-2">
+                                    <div class="dynamic-row" th:each="ingredient : ${ingredients}">
+                                        <input type="text" name="ingredients" th:value="${ingredient}" required />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-field flex-col gap-2">
+                                <div class="justify-between items-center">
+                                    <label class="text-xs font-semibold">
+                                        Langkah <span style="color: red">*</span>
+                                    </label>
+                                    <button type="button" id="add-step"
+                                        class="add-row-btn text-xs font-semibold pointer">
+                                        + Langkah
+                                    </button>
+                                </div>
+                                <div id="steps-list" class="flex-col gap-2">
+                                    <div class="dynamic-row" th:each="step, stat : ${steps}">
+                                        <span class="step-number" th:text="${stat.count}">1</span>
+                                        <input type="text" name="steps" th:value="${step}" required />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-field flex-col gap-2">
+                            <label class="text-xs font-semibold">Kategori</label>
+                            <div class="category-chips">
+                                <label class="chip" th:each="category : ${categories}">
+                                    <input type="checkbox" name="categories" th:value="${category.id}" th:checked="${selectedCategoryIds.contains(category.id)}"/>
+                                    <span th:text="${category.name}"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer flex gap-2">
+                        <a th:href="@{/profile/my-recipes}"
+                            class="btn btn-outline modal-action-btn text-sm font-medium">Batal</a>
+                        <button type="submit" class="btn btn-primary modal-action-btn text-sm font-semibold pointer">
+                            Simpan Resep
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

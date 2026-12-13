@@ -16,51 +16,50 @@ import com.example.CookingDaddy.Recipe.Recipe;
 
 @Repository
 public class JdbcCategoryRepository implements CategoryRepository {
-	@Autowired
-	private JdbcTemplate jdbcTemplate;
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
 
-	// tampilkan semua kategori
-	public List<Category> findAll() {
-		String sql = "SELECT ID, Name FROM Categories ORDER BY Name ASC";
-		return jdbcTemplate.query(sql, this::mapRowToCategory);
-	}
+    // tampilkan semua kategori
+    public List<Category> findAll() {
+        String sql = "SELECT ID, Name FROM Categories ORDER BY Name ASC";
+        return jdbcTemplate.query(sql, this::mapRowToCategory);
+    }
 
-	// mengsave ke category saat (save resep baru)
-	public int addCategoryToRecipe(int recipeId, int categoryId) {
-		String sql = """
-				INSERT INTO RecipeCategories (RecipeID,CategoryID)
-				VALUES (?, ?)
-				""";
-		return jdbcTemplate.update(sql, recipeId, categoryId);
-	}
+    // mengsave ke category saat (save resep baru)
+    public int addCategoryToRecipe(int recipeId, int categoryId) {
+        String sql = """
+                INSERT INTO RecipeCategories (RecipeID,CategoryID)
+                VALUES (?, ?)
+                """;
+        return jdbcTemplate.update(sql, recipeId, categoryId);
+    }
 
-	// filter resep by category (saat user klik kategori)
-	public List<Recipe> findRecipesByCategoryId(int categoryId) {
-		String sql = """
-				SELECT r.*, u.Username as authorname
-				FROM Recipes r
-				JOIN RecipeCategories rc ON r.ID = rc.RecipeID
-				JOIN Users u ON u.ID=r.UserID
-				WHERE rc.CategoryID = ?
-				""";
-		return jdbcTemplate.query(sql, this::mapRowToRecipe, categoryId);
-	}
+    // filter resep by category (saat user klik kategori)
+    public List<Recipe> findRecipesByCategoryId(int categoryId) {
+        String sql = """
+                SELECT r.*, u.Username as authorname
+                FROM Recipes r
+                JOIN RecipeCategories rc ON r.ID = rc.RecipeID
+                JOIN Users u ON u.ID=r.UserID
+                WHERE rc.CategoryID = ?
+                """;
+        return jdbcTemplate.query(sql, this::mapRowToRecipe, categoryId);
+    }
 
-	// menampilkan satu resep punya berapa kategori
-	public List<Category> findCategoriesByRecipeId(int recipeId) {
-		String sql = """
-				SELECT c.ID, c.Name
-				FROM Categories c
-				JOIN RecipeCategories rc ON c.ID = rc.CategoryID
-				WHERE rc.RecipeID = ?
-				""";
-		return jdbcTemplate.query(sql, this::mapRowToCategory, recipeId);
-	}
+    // menampilkan satu resep punya berapa kategori
+    public List<Category> findCategoriesByRecipeId(int recipeId) {
+        String sql = """
+                SELECT c.ID, c.Name
+                FROM Categories c
+                JOIN RecipeCategories rc ON c.ID = rc.CategoryID
+                WHERE rc.RecipeID = ?
+                """;
+        return jdbcTemplate.query(sql, this::mapRowToCategory, recipeId);
+    }
 
-	private Category mapRowToCategory(ResultSet resultSet, int rowNum) throws SQLException {
-		return new Category(resultSet.getInt("id"), resultSet.getString("name"));
-	}
-
+    private Category mapRowToCategory(ResultSet resultSet, int rowNum) throws SQLException {
+        return new Category(resultSet.getInt("id"), resultSet.getString("name"));
+    }
 
     @Override
     public List<Category> show(String filter, String sort, int start, int show) {
@@ -114,6 +113,10 @@ public class JdbcCategoryRepository implements CategoryRepository {
         }
     }
 
+    public int deleteCategoriesFromRecipe(int recipeId) {
+        return jdbcTemplate.update("DELETE FROM RecipeCategories WHERE RecipeID = ?", recipeId);
+    }
+
     private Recipe mapRowToRecipe(ResultSet resultSet, int rowNum) throws SQLException {
         PGInterval interval = resultSet.getObject("duration", PGInterval.class);
 
@@ -136,7 +139,7 @@ public class JdbcCategoryRepository implements CategoryRepository {
 
     @Override
     public int countTotalCategory(String filter) {
-         // TODO Auto-generated method stub
+        // TODO Auto-generated method stub
         String sql = "SELECT COUNT(*) FROM categories WHERE name ILIKE ?";
         String key = "%" + filter + "%";
 
@@ -149,16 +152,16 @@ public class JdbcCategoryRepository implements CategoryRepository {
         }
     }
 
-    public List<Category> findCategoriesTOP(int userID){
-          String sql = """
-        SELECT c.ID, c.Name
-        FROM Categories c
-        JOIN RecipeCategories rc ON c.ID = rc.CategoryID
-        JOIN Recipes r ON r.ID = rc.RecipeID
-        WHERE r.UserID = ?
-        GROUP BY c.ID, c.Name
-        ORDER BY COUNT(r.ID) DESC, c.Name ASC
-        """;
-         return jdbcTemplate.query(sql, this::mapRowToCategory, userID);
+    public List<Category> findCategoriesTOP(int userID) {
+        String sql = """
+                SELECT c.ID, c.Name
+                FROM Categories c
+                JOIN RecipeCategories rc ON c.ID = rc.CategoryID
+                JOIN Recipes r ON r.ID = rc.RecipeID
+                WHERE r.UserID = ?
+                GROUP BY c.ID, c.Name
+                ORDER BY COUNT(r.ID) DESC, c.Name ASC
+                """;
+        return jdbcTemplate.query(sql, this::mapRowToCategory, userID);
     }
 }

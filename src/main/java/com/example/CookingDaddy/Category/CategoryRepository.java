@@ -23,4 +23,6 @@ public interface CategoryRepository {
     void addNewCategory(String name);
 
     void deleteCategory(String name);
-} 
+
+    int deleteCategoriesFromRecipe(int recipeId);
+}
