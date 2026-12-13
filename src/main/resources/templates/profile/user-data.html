@@ -104,15 +104,6 @@
                 <textarea class="form-textarea" name="bio" required></textarea>
               </div>
           </form>
-          <div class="flex-col full-width">
-            <label class="form-label">Favorite Categories</label>
-            <div class="flex gap-2">
-              <div  th:each="category,stat :${favoriteCategories}" class="favorite-category"
-                th:classappend="${stat.index < 3} ? 'favorite-category-highlight' : ''" th:text="${category.name}">Cat 1
-              </div>
-             
-            </div>
-          </div>
         </div>
       </div>
   </div>
