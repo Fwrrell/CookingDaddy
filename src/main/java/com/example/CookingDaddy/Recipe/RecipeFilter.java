@@ -14,4 +14,5 @@ public class RecipeFilter {
 	private List<Integer> categoryIDs;
 	private Integer limit;
 	private Integer offset;
+	private RecipeSortMethod recipeSortMethod;
 }

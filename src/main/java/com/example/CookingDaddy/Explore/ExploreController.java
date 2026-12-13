@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.example.CookingDaddy.Category.CategoryService;
 import com.example.CookingDaddy.Recipe.Recipe;
 import com.example.CookingDaddy.Recipe.RecipeService;
+import com.example.CookingDaddy.Recipe.RecipeSortMethod;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -29,6 +30,7 @@ public class ExploreController {
 			Model model,
 			@RequestParam(name = "titleFilter", required = false) String titleFilter,
 			@RequestParam(name = "categoryFilters", required = false) List<Integer> categoryFilters,
+			@RequestParam(name = "chosenSortMethod", required = false) RecipeSortMethod chosenSortMethod,
 			@RequestParam(name = "page", required = false, defaultValue = "1") Integer page,
 			HttpSession session) {
 		try {
@@ -46,10 +48,16 @@ public class ExploreController {
 		model.addAttribute("currentPage", page);
 		model.addAttribute("titleFilter", titleFilter);
 		model.addAttribute("categoryFilters", categoryFilters);
+		model.addAttribute("chosenSortMethod", (chosenSortMethod != null) ? chosenSortMethod :  RecipeSortMethod.NEWEST);
+		model.addAttribute("sortMethods", RecipeSortMethod.values());
 
 		try {
-			List<Recipe> recipes = recipeService.findAll(titleFilter, categoryFilters, RECIPES_PER_PAGE,
-					(page - 1) * RECIPES_PER_PAGE);
+			List<Recipe> recipes = recipeService.findAll(
+					titleFilter,
+					categoryFilters,
+					RECIPES_PER_PAGE,
+					(page - 1) * RECIPES_PER_PAGE,
+					chosenSortMethod);
 			model.addAttribute("recipes", recipes);
 
 			long totalRecipeCount = recipeService.getTotalCount(titleFilter, categoryFilters);

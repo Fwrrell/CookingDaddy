@@ -28,8 +28,8 @@ public class JdbcRecipeRepository implements RecipeRepository {
 				"    r.*, " +
 				"    u.username, " +
 				"    cat.categories, " +
-				"    v.upvotes, " +
-				"    v.downvotes " +
+				"    COALESCE(v.upvotes, 0) as upvotes, " +
+				"    COALESCE(v.downvotes, 0) as downvotes " +
 				"FROM Recipes r " +
 				"JOIN Users u ON r.UserID = u.ID " +
 				"LEFT JOIN ( " +
@@ -43,9 +43,9 @@ public class JdbcRecipeRepository implements RecipeRepository {
 				"LEFT JOIN ( " +
 				"    SELECT " +
 				"        recipeid, " +
-				"        COUNT(*) FILTER (WHERE vote = 'upvote') AS upvotes, " +
-				"        COUNT(*) FILTER (WHERE vote = 'downvote') AS downvotes " +
-				"    FROM Votes " +
+				"        COUNT(*) FILTER (WHERE v.vote = 'upvote') AS upvotes, " +
+				"        COUNT(*) FILTER (WHERE v.vote = 'downvote') AS downvotes " +
+				"    FROM Votes v" +
 				"    GROUP BY recipeid " +
 				") v ON r.ID = v.recipeid ";
 
@@ -75,6 +75,10 @@ public class JdbcRecipeRepository implements RecipeRepository {
 
 		if (!conditions.isEmpty()) {
 			sql += " WHERE " + String.join(" AND ", conditions) + " ";
+		}
+
+		if (recipeFilter.getRecipeSortMethod() != null) {
+			sql += " " + recipeFilter.getRecipeSortMethod().toSQLString() + " ";
 		}
 
 		if (recipeFilter.getLimit() != null) {

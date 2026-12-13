@@ -90,6 +90,35 @@
                 </div>
               </div>
 
+<<<<<<< HEAD
+                <div class="justify-between items-center">
+                  <div class="categories text-secondary font-semibold gap-2" >
+                    <span class="badge" th:each="category : ${category}" th:text="${category.name}">Cat 1</span>
+                  
+                    <span class="badge items-center gap-1">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="lucide lucide-clock preview-icon"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 6v6l4 2" />
+                      </svg>
+                      <span th:text="${recipe.Duration}"></span>
+                    </span>
+                  </div>
+                  <div class="items-center gap-1">
+                    <div class="user-avatar"></div>
+                    <div class="font-base text-sm" th:text="${recipe.username}">@Fwrrell</div>
+                  </div>
+=======
               <div class="justify-between items-center">
                 <div class="categories text-secondary font-semibold gap-2">
                   <span class="badge" th:each="category : ${category}" th:text="${category.name}">Cat 1</span>
@@ -103,6 +132,7 @@
                     </svg>
                     <span th:text="${recipe.Duration}"></span>
                   </span>
+>>>>>>> ce573d91c1073cf799d11b5a633c9c78fabe3529
                 </div>
                 <div class="items-center gap-1">
                   <div class="user-avatar"></div>
@@ -217,8 +247,7 @@
                 <p th:text="${review.comment}">Isi komentar</p>
                 <div class="reply-composer">
                   <div>↩ Balas</div>
-                  <form method="post" th:action="@{/recipe/{recipeId}/reviews/{reviewId}/replies(
-          recipeId=${recipe.ID}, reviewId=${review.ID})}">
+                  <form method="post" th:action="@{/recipe/{recipeId}/reviews/{reviewId}/replies(recipeId=${recipe.ID}, reviewId=${review.ID})}">
                     <textarea name="comment" maxlength="250" placeholder="Tulis balasan..." required></textarea>
                     <button type="submit" class="btn btn-primary">Kirim balasan</button>
 

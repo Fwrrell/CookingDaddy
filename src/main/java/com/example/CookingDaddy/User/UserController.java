@@ -131,13 +131,12 @@ public class UserController {
 			return "redirect:/login";
 		}
 		
-		User userLogin = user.get();
-
-		session.setAttribute("username", user.get().getUsername());
 		session.setAttribute("userID", user.get().getId());
-		session.setAttribute("userLogin", userLogin);
+		session.setAttribute("username", user.get().getUsername());
+		session.setAttribute("userEmail", user.get().getEmail());
+		session.setAttribute("userRole", user.get().getRole());
 
-		if (userLogin.getRole() == Role.admin) {
+		if (user.get().getRole() == Role.admin) {
 			return "redirect:/admin/usermanagement";
 		} else {
 			return "redirect:/explore";

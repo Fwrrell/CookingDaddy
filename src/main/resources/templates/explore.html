@@ -226,7 +226,7 @@
                         <path d="m3 8 4-4 4 4" />
                         <path d="M7 4v16" />
                       </svg>
-                      <span class="dropdown-label">Newest</span>
+                      <span class="dropdown-label" th:text="${#strings.capitalize(#strings.toLowerCase(chosenSortMethod.name()))}"></span>
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="14"
@@ -242,32 +242,23 @@
                         <path d="m6 9 6 6 6-6" />
                       </svg>
                     </button>
-                    <div
+                    <form
+                      id="sort-form"
                       class="dropdown-menu"
-                      role="listbox"
+                      th:action="@{/explore}"
+                      method="get"
                     >
-                      <button
-                        type="button"
-                        class="dropdown-item active"
-                        role="option"
-                      >
-                        Newest
-                      </button>
-                      <button
-                        type="button"
-                        class="dropdown-item"
-                        role="option"
-                      >
-                        Oldest
-                      </button>
-                      <button
-                        type="button"
-                        class="dropdown-item"
-                        role="option"
-                      >
-                        Popular
-                      </button>
-                    </div>
+                      <label class="dropdown-item" th:each="sortMethod : ${sortMethods}">
+                        <input
+                          type="radio"
+                          name="chosenSortMethod"
+                          th:value="${sortMethod}"
+                          th:checked="${sortMethod == chosenSortMethod}"
+                          onchange="this.form.submit()"
+                        />
+                        <span th:text="${#strings.capitalize(#strings.toLowerCase(sortMethod.name()))}"></span>
+                      </label>
+                    </form>
                   </div>
                 </div>
 

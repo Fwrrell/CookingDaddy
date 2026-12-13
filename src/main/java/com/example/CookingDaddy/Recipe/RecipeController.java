@@ -45,14 +45,12 @@ public class RecipeController {
 
 	@GetMapping("/recipe/{id}")
 	public String showrecipepage(@PathVariable("id") int id, Model model, HttpSession session) {
-		String loggedinuser = (String) session.getAttribute("username");
-		VoteType vote = null;
-		Integer userID = (Integer) session.getAttribute("userID");
-		Recipe recipe = jdbcRecipeContentRepository.findbyId(id).orElseThrow();
+		Integer userID = (Integer) session.getAttribute("userId");
 		if (userID == null) {
 			return "redirect:/login";
 		}
 
+		Recipe recipe = jdbcRecipeContentRepository.findbyId(id).orElseThrow();
         List<String> step = new ArrayList<>();
         if (recipe.getInstruction() != null) {
             for (String item : recipe.getInstruction().split(",")) {
@@ -71,9 +69,8 @@ public class RecipeController {
                 }
             }
         }
-        if (userID != null) {
-            vote = jdbcVoteRepository.findVoteType(userID, id).orElse(null);
-        }
+
+		VoteType vote = jdbcVoteRepository.findVoteType(userID, id).get();
 
         model.addAttribute("recipe", recipe);
         model.addAttribute("comment", jdbcReviewRepliesRepository.showReviewsandRepliesbyID(id));
