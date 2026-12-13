@@ -23,6 +23,11 @@ public class JdbcRecipeRepository implements RecipeRepository {
 
 	@Override
 	public List<Recipe> findAll(RecipeFilter recipeFilter) {
+		String bookmarkJoinStr = "";
+		if (recipeFilter.getBookmarkedBy() != null) {
+			bookmarkJoinStr = "JOIN Bookmarks b ON r.ID = b.RecipeID ";
+		}
+
 		String sql = "" +
 				"SELECT " +
 				"    r.*, " +
@@ -32,6 +37,7 @@ public class JdbcRecipeRepository implements RecipeRepository {
 				"    COALESCE(v.downvotes, 0) as downvotes " +
 				"FROM Recipes r " +
 				"JOIN Users u ON r.UserID = u.ID " +
+				bookmarkJoinStr +
 				"LEFT JOIN ( " +
 				"    SELECT " +
 				"        rc.recipeid, " +
@@ -53,7 +59,7 @@ public class JdbcRecipeRepository implements RecipeRepository {
 		List<Object> params = new ArrayList<>();
 
 		if (recipeFilter.getSearch() != null && !recipeFilter.getSearch().isBlank()) {
-			conditions.add("r.Title ILIKE ? OR r.Description ILIKE ?");
+			conditions.add("(r.Title ILIKE ? OR r.Description ILIKE ?)");
 			params.add('%' + recipeFilter.getSearch() + '%');
 			params.add('%' + recipeFilter.getSearch() + '%');
 		}
@@ -77,6 +83,11 @@ public class JdbcRecipeRepository implements RecipeRepository {
 		if (recipeFilter.getUserID() != null) {
 			conditions.add("r.UserID = ?");
 			params.add(recipeFilter.getUserID());
+		}
+
+		if (recipeFilter.getBookmarkedBy() != null) {
+			conditions.add("b.UserID = ?");
+			params.add(recipeFilter.getBookmarkedBy());
 		}
 
 		if (!conditions.isEmpty()) {

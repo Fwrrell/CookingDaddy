@@ -118,23 +118,30 @@ public class ProfileController {
   }
 
   @GetMapping("/profile/bookmark")
-  public String bookmark(Model model, HttpSession session) {
+  public String bookmark(
+            Model model,
+            @RequestParam(name = "search", required = false) String search,
+            @RequestParam(name = "chosenSortMethod", required = false, defaultValue = "NEWEST") RecipeSortMethod chosenSortMethod,
+            HttpSession session) {
     String username = (String) session.getAttribute("username");
+	Integer userID = (Integer) session.getAttribute("userID");
     if (username == null) {
       return "redirect:/login";
     }
 
     User user = userService.getUser(username).orElseThrow();
-    List<Recipe> bookmark = jdbcBookmarkRepository.showallbookmark(user.getId());
+	RecipeFilter recipeFilter = new RecipeFilter();
+	recipeFilter.setSearch(search);
+	recipeFilter.setRecipeSortMethod(chosenSortMethod);
+	recipeFilter.setBookmarkedBy(userID);
+    List<Recipe> recipes = recipeService.findAll(recipeFilter);
 
-    for (Recipe recipe : bookmark) {
-    recipe.setCategories(
-        jdbcCategoryRepository.findCategoriesByRecipeId(recipe.getID())
-    );
-}
-    model.addAttribute("bookmarkCount", bookmark.size());
+    model.addAttribute("search", search);
+    model.addAttribute("chosenSortMethod", (chosenSortMethod != null) ? chosenSortMethod :  RecipeSortMethod.NEWEST);
+    model.addAttribute("sortMethods", RecipeSortMethod.values());
+    model.addAttribute("bookmarkCount", recipes.size());
     model.addAttribute("recipeCount", jdbcRecipeContentRepository.count(user.getId()));
-    model.addAttribute("showbookmark", bookmark);
+    model.addAttribute("showbookmark", recipes);
 
     return "profile/bookmark";
 
