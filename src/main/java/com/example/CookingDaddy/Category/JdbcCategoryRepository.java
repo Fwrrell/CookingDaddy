@@ -4,6 +4,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.Duration;
 import java.util.List;
+import java.util.Optional;
 
 import org.postgresql.util.PGInterval;
 import org.springframework.beans.factory.annotation.Autowired;
