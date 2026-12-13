@@ -20,14 +20,13 @@
     />
 
     <!-- JS Script -->
-    <script th:src="@{/assets/js/navbar.js}" defer></script>
     <script th:src="@{/assets/js/sidebar-profile.js}" defer></script>
     <script th:src="@{/assets/js/my-recipes.js}" defer></script>
   </head>
   <body>
     <div class="container">
       <!-- Header Section -->
-      <app-navbar active="profile"></app-navbar>
+      <nav th:replace="~{fragments/Navbar :: navbar('profile')}"></nav>
 
       <!-- Main Section-->
       <main class="gap-6">

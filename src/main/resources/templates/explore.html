@@ -21,13 +21,12 @@
     />
 
     <!-- JS Script -->
-    <script src="assets/js/navbar.js" defer></script>
     <script src="assets/js/explore.js" defer></script>
   </head>
   <body>
     <div class="container">
       <!-- Header Section -->
-      <app-navbar active="Explore"></app-navbar>
+      <nav th:replace="~{fragments/Navbar :: navbar('explore')}"></nav>
 
       <!-- Main Section-->
       <main class="gap-6">

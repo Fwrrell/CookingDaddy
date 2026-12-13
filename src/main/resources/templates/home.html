@@ -22,13 +22,12 @@
     />
 
     <!-- JS Script -->
-    <script th:src="@{/assets/js/navbar.js}" defer></script>
     <script th:src="@{/assets/js/home.js}" defer></script>
   </head>
   <body>
     <div class="container">
       <!-- Header Section -->
-      <app-navbar active="home"></app-navbar>
+      <nav th:replace="~{fragments/Navbar :: navbar('home')}"></nav>
 
       <!-- Main Section-->
       <main>
@@ -132,14 +131,14 @@
 
               <div class="about-description">
                 <p>
-                  CookingDaddy merupakan platform berbagi resep untuk
-                  memudahkan siapa saja, terutama mahasiswa dan bapak dirumah,
-                  menemukan inspirasi masakan harian yang praktis.
+                  CookingDaddy merupakan platform berbagi resep untuk memudahkan
+                  siapa saja, terutama mahasiswa dan bapak dirumah, menemukan
+                  inspirasi masakan harian yang praktis.
                 </p>
 
                 <p>
-                  Simpan ide masakan favoritmu, bagikan resep andalan, dan
-                  cari menu baru setiap hari.
+                  Simpan ide masakan favoritmu, bagikan resep andalan, dan cari
+                  menu baru setiap hari.
                 </p>
               </div>
 
@@ -222,13 +221,16 @@
                     stroke-linecap="round"
                     stroke-linejoin="round"
                   >
-                    <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+                    <path
+                      d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"
+                    />
                   </svg>
                 </div>
                 <div class="about-feature-text">
                   <h3>Bookmark, Vote &amp; Komentar</h3>
                   <p>
-                    Simpan resep favorit, kasi vote, dan kasih review di comment.
+                    Simpan resep favorit, kasi vote, dan kasih review di
+                    comment.
                   </p>
                 </div>
               </div>
@@ -326,7 +328,9 @@
               <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
               <circle cx="12" cy="7" r="4" />
             </svg>
-            <span class="tooltiptext">Muhammad Farrel Putra Rifani (6812401025)</span>
+            <span class="tooltiptext"
+              >Muhammad Farrel Putra Rifani (6812401025)</span
+            >
           </div>
           <div class="profile-box pointer">
             <svg
@@ -344,7 +348,9 @@
               <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
               <circle cx="12" cy="7" r="4" />
             </svg>
-            <span class="tooltiptext">Kendrick Hansel Setiawan (6182401049)</span>
+            <span class="tooltiptext"
+              >Kendrick Hansel Setiawan (6182401049)</span
+            >
           </div>
         </div>
       </div>
