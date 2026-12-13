@@ -132,4 +132,10 @@ public class CategoryManagementController {
 
         return "redirect:/admin/category-management";
     }
+
+    @PostMapping("/logout")
+    public String logout(HttpSession session) {
+        session.invalidate();
+		return "redirect:/login";
+    }
 }

@@ -101,6 +101,11 @@
           <span class="sidebar-profile-email" th:text="${email}"></span>
         </div>
       </div>
+      <div>
+        <form th:action="@{/admin/logout}" method="post" class="list-menu">
+            <button type="submit" class="pill" id="logout">Logout</button>
+          </form>
+      </div>
     </aside>
   </body>
 </html>
