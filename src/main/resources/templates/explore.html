@@ -112,6 +112,12 @@
           <div class="header-content">
             <div class="box banner">
               <div class="content-banner">
+                <div class="banner-copy">
+                  <h1 class="banner-title">Punya Resep Andalan?</h1>
+                  <p class="banner-subtitle">
+                    Jelajahi menu baru atau bagikan kreasi masakanmu ke Daddy lain.
+                  </p>
+                </div>
                 <button
                   type="button"
                   id="open-add-recipe"
@@ -137,7 +143,10 @@
               </div>
             </div>
 
-            <div class="box recipe-tracker pointer">
+            <a
+              th:href="@{/profile/my-recipes}"
+              class="box recipe-tracker pointer"
+            >
               <div class="tracker-header justify-between items-start">
                 <span class="text-sm font-semibold items-center gap-2">
                   <svg
@@ -161,20 +170,15 @@
                   </svg>
                   Your Recipes
                 </span>
-                <span
-                  class="tracker-pill text-xs text-secondary font-medium"
-                  th:onclick="|window.location.href='@{/profile/my-recipes}'|"
-                >
+                <span class="tracker-pill text-xs text-secondary font-medium">
                   View More
                 </span>
               </div>
-              <div class="items-center gap-2">
-                <span class="font-bold text-xl" th:text="${recipeCount}"
-                  >12</span
-                >
-                <span class="italic">Recipes</span>
+              <div class="tracker-count">
+                <span class="tracker-number" th:text="${recipeCount}">12</span>
+                <span class="tracker-unit">Recipes</span>
               </div>
-            </div>
+            </a>
           </div>
 
           <div class="body-content">

@@ -78,10 +78,36 @@ main {
 
 .recipe-tracker {
   grid-column: span 4 / span 4;
-  padding: 12px;
+  padding: 16px 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow var(--transition-fast);
+}
+
+.recipe-tracker:hover {
+  box-shadow: inset 0 0 0 1.5px var(--accent-yellow);
+}
+
+.tracker-count {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.tracker-number {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.tracker-unit {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--text-secondary);
 }
 
 .box {
@@ -359,9 +385,33 @@ ul {
 }
 
 .content-banner {
+  height: 100%;
   display: flex;
-  justify-content: end;
-  padding: 16px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+}
+
+.banner-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.banner-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.banner-subtitle {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-secondary);
 }
 
 .create-btn {
@@ -371,6 +421,7 @@ ul {
   border-radius: var(--radius-lg);
   padding: 2px 12px;
   border: none;
+  flex-shrink: 0;
 }
 
 /* ===== Add Recipe Modal ===== */
