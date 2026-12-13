@@ -71,14 +71,28 @@ public class JdbcBookmarkRepository {
 	// tampilkan semua list bookmark dari user
 	public List<Recipe> showallbookmark(int userID) {
 		String sql = """
-				    SELECT r.*, u.Username authorname
+				SELECT r.*, u.Username AS authorname,
+				    (
+				        SELECT COUNT(*)
+				        FROM Votes v
+				        WHERE v.RecipeID = r.ID AND v.Vote = 'upvote'
+				    ) AS upvotes,
+				    (
+				        SELECT COUNT(*)
+				        FROM Votes v
+				        WHERE v.RecipeID = r.ID AND v.Vote = 'downvote'
+				    ) AS downvotes
 				FROM Recipes r
 				JOIN Bookmarks b ON r.ID = b.RecipeID
-				JOIN Users u ON u.ID=r.UserID
+				JOIN Users u ON u.ID = r.UserID
 				WHERE b.UserID = ?
-				    """;
-		List<Recipe> simpan = jdbcTemplate.query(sql, this::mapRowToRecipe, userID);
-		return simpan;
-
+				ORDER BY r.ID DESC
+				""";
+		return  jdbcTemplate.query(sql, (rs,rowNum)->{
+    Recipe  recipe=mapRowToRecipe(rs,rowNum);
+    recipe.setUpvotes(rs.getInt("upvotes"));
+    recipe.setDownvotes(rs.getInt("downvotes"));
+    return recipe;
+ },userID  );
 	}
 }

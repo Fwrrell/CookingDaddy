@@ -5,6 +5,7 @@ import java.sql.SQLException;
 import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
+import java.util.Optional;
 
 import org.postgresql.util.PGInterval;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,7 +37,7 @@ public class JdbcCategoryRepository implements CategoryRepository {
 	// filter resep by category (saat user klik kategori)
 	public List<Recipe> findRecipesByCategoryId(int categoryId) {
 		String sql = """
-				SELECT r*, u.Username as authorname
+				SELECT r.*, u.Username as authorname
 				FROM Recipes r
 				JOIN RecipeCategories rc ON r.ID = rc.RecipeID
 				JOIN Users u ON u.ID=r.UserID
@@ -59,6 +60,7 @@ public class JdbcCategoryRepository implements CategoryRepository {
 	private Category mapRowToCategory(ResultSet resultSet, int rowNum) throws SQLException {
 		return new Category(resultSet.getInt("id"), resultSet.getString("name"));
 	}
+
 
     @Override
     public List<Category> show(String filter, String sort, int start, int show) {

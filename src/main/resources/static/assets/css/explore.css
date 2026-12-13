@@ -167,7 +167,10 @@ ul {
   border-radius: 12px;
   width: 100%;
   aspect-ratio: 16 / 9;
+
 }
+
+
 
 .recipe-information {
   width: 100%;
@@ -288,6 +291,7 @@ ul {
   width: 100%;
   min-width: 0;
   height: 100%;
+  cursor: pointer;
 }
 
 .badge-container {
