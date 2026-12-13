@@ -57,24 +57,23 @@
                 <div class="title-row">
                   <h2 th:text="${recipe.title}">Nasi Goreng Kampung Spesial</h2>
                   <div class="recipe-actions">
-                    <form class="recipe-actions" method="post" th:action="@{/recipe/{id}/vote(id=${recipe.getID()})}">
-                      <button type="submit" name="type" value="upvote" aria-label="Upvote"
-                        th:classappend="${upvoted} ? 'is-active' : ''">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    <form class="action-group" method="post" th:action="@{/recipe/{id}/vote(id=${recipe.getID()})}">
+                      <button type="submit" name="type" value="upvote" aria-label="Upvote" title="Upvote"
+                        class="btn-upvote" th:classappend="${upvoted} ? 'is-active' : ''">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
                           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                          class="lucide lucide-thumbs-up preview-icon">
+                          class="lucide lucide-thumbs-up">
                           <path
                             d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" />
                           <path d="M7 10v12" />
                         </svg>
                       </button>
 
-
-                      <button type="submit" name="type" value="downvote" aria-label="Downvote"
-                        th:classappend="${downvoted} ? 'is-active' : ''">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                      <button type="submit" name="type" value="downvote" aria-label="Downvote" title="Downvote"
+                        class="btn-downvote" th:classappend="${downvoted} ? 'is-active' : ''">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
                           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                          class="lucide lucide-thumbs-down preview-icon">
+                          class="lucide lucide-thumbs-down">
                           <path
                             d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z" />
                           <path d="M17 14V2" />
@@ -82,10 +81,11 @@
                       </button>
                     </form>
                     <form method="post" th:action="@{/recipe/{id}/bookmark(id=${recipe.getID()})}">
-                      <button type="submit" aria-label="Bookmark" th:classappend="${bookmarked} ? 'is-active' : ''">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                      <button type="submit" aria-label="Bookmark" title="Bookmark"
+                        class="btn-bookmark" th:classappend="${bookmarked} ? 'is-active' : ''">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
                           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                          class="lucide lucide-bookmark preview-icon">
+                          class="lucide lucide-bookmark">
                           <path
                             d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
                         </svg>
@@ -94,24 +94,27 @@
                   </div>
                 </div>
 
-                <div class="justify-between items-center">
-                  <div class="categories text-secondary font-semibold gap-2">
-                    <span class="badge" th:each="category : ${category}" th:text="${category.name}">Cat 1</span>
+                <div class="recipe-author">
+                  <div class="user-avatar"
+                    th:text="${recipe.username != null and !#strings.isEmpty(recipe.username) ? #strings.toUpperCase(#strings.substring(recipe.username, 0, 1)) : 'U'}">
+                    F
+                  </div>
+                  <span class="author-name text-sm font-medium text-secondary"
+                    th:text="|@${recipe.username}|">@Fwrrell</span>
+                </div>
 
-                    <span class="badge items-center gap-1">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="lucide lucide-clock preview-icon">
-                        <circle cx="12" cy="12" r="10" />
-                        <path d="M12 6v6l4 2" />
-                      </svg>
-                      <span th:text="${recipe.durationString()}"></span>
-                    </span>
-                  </div>
-                  <div class="items-center gap-1">
-                    <div class="user-avatar"></div>
-                    <div class="font-base text-sm" th:text="${recipe.username}">@Fwrrell</div>
-                  </div>
+                <div class="categories">
+                  <span class="badge" th:each="category : ${category}" th:text="${category.name}">Cat 1</span>
+
+                  <span class="badge badge-duration">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      class="lucide lucide-clock">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="M12 6v6l4 2" />
+                    </svg>
+                    <span th:text="${recipe.durationString()}"></span>
+                  </span>
                 </div>
 
                 <section class="description gap-1">

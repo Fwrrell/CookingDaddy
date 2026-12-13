@@ -36,10 +36,12 @@ public class JdbcBookmarkRepository {
 	}
 
 	public int addbookmark(int userID, int recipeID) {
+		if (isbookmark(userID, recipeID)) {
+			return 0;
+		}
 		String sql = """
-				INSERT INTO Bookmarks (UserID ,RecipeID)
-				VALUES (?,?)
-				ON CONFLICT (UserID,RecipeID) DO NOTHING
+				INSERT INTO Bookmarks (UserID, RecipeID)
+				VALUES (?, ?)
 				""";
 		return jdbcTemplate.update(sql, userID, recipeID);
 	}
