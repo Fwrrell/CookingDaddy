@@ -20,5 +20,4 @@ public class RecipeService {
 		recipeFilter.setCategoryIDs(categoryFilters);
 		return recipeRepository.getTotalCount(recipeFilter);
 	}
-	
 }

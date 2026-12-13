@@ -46,72 +46,50 @@
             </p>
           </div>
           <!-- Carousel -->
-          <div class="carousel-wrapper">
+          <div
+            class="carousel-wrapper"
+            th:if="${featuredRecipes != null and !#lists.isEmpty(featuredRecipes)}"
+          >
             <div class="carousel-stage">
-              <article class="carousel-card">
-                <div class="wrapper-img"></div>
-                <div class="carousel-body flex-col gap-2">
-                  <h3 class="carousel-title">Nasi Goreng Gila Level #1</h3>
-                  <p class="carousel-desc text-sm">
-                    Nasi goreng pedas melimpah dengan sosis, bakso, dan telur
-                    acak. Murah & ramah anak kos!
-                  </p>
-                  <div class="carousel-footer">
-                    <div class="flex gap-2">
-                      <span class="pill">Pedas</span>
-                      <span class="pill">15m</span>
-                    </div>
-                    <button
-                      href="/recipes/1"
-                      class="btn btn-primary pointer font-medium"
-                    >
-                      Lihat Resep
-                    </button>
-                  </div>
+              <article
+                class="carousel-card"
+                th:each="recipe : ${featuredRecipes}"
+              >
+                <div class="wrapper-img">
+                  <img
+                    th:if="${recipe.imagepath != null and !#strings.isEmpty(recipe.imagepath)}"
+                    th:src="${recipe.imagepath}"
+                    th:alt="${recipe.title}"
+                  />
                 </div>
-              </article>
-              <article class="carousel-card">
-                <div class="wrapper-img"></div>
                 <div class="carousel-body flex-col gap-2">
-                  <h3 class="carousel-title">Nasi Goreng Gila Level #2</h3>
-                  <p class="carousel-desc text-sm">
-                    Nasi goreng pedas melimpah dengan sosis, bakso, dan telur
-                    acak. Murah & ramah anak kos!
+                  <h3 class="carousel-title" th:text="${recipe.title}">
+                    Judul Resep
+                  </h3>
+                  <p
+                    class="carousel-desc text-sm"
+                    th:text="${recipe.description}"
+                  >
+                    Deskripsi resep
                   </p>
                   <div class="carousel-footer">
-                    <div class="flex gap-2">
-                      <span class="pill">Pedas</span>
-                      <span class="pill">15m</span>
+                    <div class="flex gap-2 carousel-pills">
+                      <span
+                        class="pill"
+                        th:each="category : ${recipe.categories}"
+                        th:text="${category.name}"
+                      ></span>
+                      <span
+                        class="pill"
+                        th:text="${recipe.durationString()}"
+                      ></span>
                     </div>
-                    <button
-                      href="/recipes/1"
+                    <a
+                      th:href="@{/recipe/{id}(id=${recipe.ID})}"
                       class="btn btn-primary pointer font-medium"
                     >
                       Lihat Resep
-                    </button>
-                  </div>
-                </div>
-              </article>
-              <article class="carousel-card">
-                <div class="wrapper-img"></div>
-                <div class="carousel-body flex-col gap-2">
-                  <h3 class="carousel-title">Nasi Goreng Gila Level #3</h3>
-                  <p class="carousel-desc text-sm">
-                    Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                    Accusamus quidem repellendus, quam reprehenderit inventore
-                    iste aut?
-                  </p>
-                  <div class="carousel-footer">
-                    <div class="flex gap-2">
-                      <span class="pill">Pedas</span>
-                      <span class="pill">15m</span>
-                    </div>
-                    <button
-                      href="/recipes/1"
-                      class="btn btn-primary pointer font-medium"
-                    >
-                      Lihat Resep
-                    </button>
+                    </a>
                   </div>
                 </div>
               </article>
@@ -120,6 +98,12 @@
               <div class="carousel-dots flex gap-2" id="carouselDots"></div>
             </div>
           </div>
+          <p
+            class="hero-subtitle"
+            th:if="${featuredRecipes == null or #lists.isEmpty(featuredRecipes)}"
+          >
+            Belum ada resep yang tersedia saat ini.
+          </p>
         </section>
 
         <section class="about">

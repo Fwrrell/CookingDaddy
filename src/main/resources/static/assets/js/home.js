@@ -5,16 +5,7 @@ const dotsContainer = document.getElementById("carouselDots");
 let currentIndex = 0;
 let autoSlideTimer = null;
 const SLIDE_INTERVAL = 4000;
-
 const dots = [];
-cards.forEach((_, index) => {
-  const dot = document.createElement("button");
-  dot.type = "button";
-  dot.className = "carousel-dot";
-  dot.addEventListener("click", () => goToSlide(index));
-  dotsContainer.appendChild(dot);
-  dots.push(dot);
-});
 
 function updateCarousel() {
   const total = cards.length;
@@ -58,7 +49,9 @@ function goToSlide(index) {
 
 function startAutoSlide() {
   stopAutoSlide();
-  autoSlideTimer = setInterval(nextSlide, SLIDE_INTERVAL);
+  if (cards.length > 1) {
+    autoSlideTimer = setInterval(nextSlide, SLIDE_INTERVAL);
+  }
 }
 
 function stopAutoSlide() {
@@ -73,22 +66,33 @@ function resetAutoSlide() {
   startAutoSlide();
 }
 
-cards.forEach((card) => {
-  card.addEventListener("click", (e) => {
-    if (card.classList.contains("prev")) {
-      e.preventDefault();
-      prevSlide();
-      resetAutoSlide();
-    } else if (card.classList.contains("next")) {
-      e.preventDefault();
-      nextSlide();
-      resetAutoSlide();
-    }
+if (wrapper && cards.length > 0) {
+  cards.forEach((_, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "carousel-dot";
+    dot.addEventListener("click", () => goToSlide(index));
+    dotsContainer.appendChild(dot);
+    dots.push(dot);
   });
-});
 
-wrapper.addEventListener("mouseenter", stopAutoSlide);
-wrapper.addEventListener("mouseleave", startAutoSlide);
+  cards.forEach((card) => {
+    card.addEventListener("click", (e) => {
+      if (card.classList.contains("prev")) {
+        e.preventDefault();
+        prevSlide();
+        resetAutoSlide();
+      } else if (card.classList.contains("next")) {
+        e.preventDefault();
+        nextSlide();
+        resetAutoSlide();
+      }
+    });
+  });
 
-updateCarousel();
-startAutoSlide();
+  wrapper.addEventListener("mouseenter", stopAutoSlide);
+  wrapper.addEventListener("mouseleave", startAutoSlide);
+
+  updateCarousel();
+  startAutoSlide();
+}
