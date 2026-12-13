@@ -132,6 +132,21 @@ public class JdbcCategoryRepository implements CategoryRepository {
         return recipe;
     }
 
+    @Override
+    public int countTotalCategory(String filter) {
+         // TODO Auto-generated method stub
+        String sql = "SELECT COUNT(*) FROM categories WHERE name ILIKE ?";
+        String key = "%" + filter + "%";
+
+        try {
+            int totalCategory = jdbcTemplate.queryForObject(sql, Integer.class, key);
+            return totalCategory;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return -1;
+        }
+    }
+
     public List<Category> findCategoriesTOP(int userID){
           String sql = """
         SELECT c.ID, c.Name
