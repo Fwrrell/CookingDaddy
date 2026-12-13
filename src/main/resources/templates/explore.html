@@ -235,6 +235,25 @@
                       th:action="@{/explore}"
                       method="get"
                     >
+                      <input
+                        type="hidden"
+                        name="search"
+                        th:value="${search}"
+                      />
+
+                      <input
+                        type="hidden"
+                        name="categoryFilters"
+                        th:each="categoryID : ${categoryFilters}"
+                        th:value="${categoryID}"
+                      />
+
+                      <input
+                        type="hidden"
+                        name="page"
+                        value="1"
+                      />
+
                       <label class="dropdown-item" th:each="sortMethod : ${sortMethods}">
                         <input
                           type="radio"
