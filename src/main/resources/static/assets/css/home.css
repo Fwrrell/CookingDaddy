@@ -162,6 +162,109 @@ main {
   justify-content: center;
 }
 
+.about {
+  width: 100%;
+  max-width: 1120px;
+  padding-inline: 24px;
+}
+
+.about-content {
+  width: 100%;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  padding: 36px 40px;
+}
+
+.about-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.about-kicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.about-left h2 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--text-primary);
+  font-size: clamp(24px, 2.5vw, 30px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.about-description {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-description p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.about-tags {
+  margin-top: 4px;
+}
+
+.about-right {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+.about-feature-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-yellow);
+  color: var(--accent-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.about-feature-text h3 {
+  margin: 0 0 2px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.about-feature-text p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 footer {
   background-color: var(--accent-dark);
   width: 100%;
@@ -236,4 +339,53 @@ footer {
   color: white;
   text-decoration: none;
   transition: 0.3s ease;
+  position: relative;
+}
+
+.profile-box .tooltiptext {
+  visibility: hidden;
+  width: max-content;
+  max-width: 220px;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  text-align: center;
+  font-size: 12px;
+  padding: 6px 0;
+  border-radius: 6px;
+  position: absolute;
+  z-index: 1;
+  top: 120%;
+  left: 50%;
+  margin-left: -50px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  padding: 0 16px;
+}
+
+.profile-box:hover .tooltiptext {
+  visibility: visible;
+  opacity: 1;
+}
+
+.separator {
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-color);
+  margin: 16px 0;
+  padding: 0 16px;
+  opacity: 0.1;
+}
+
+.watermark {
+  width: 100%;
+  height: 10px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  color: var(--text-muted);
+}
+
+.watermark-right {
+  text-align: right;
 }
