@@ -60,24 +60,92 @@ public class JdbcCategoryRepository implements CategoryRepository {
 		return new Category(resultSet.getInt("id"), resultSet.getString("name"));
 	}
 
-	private Recipe mapRowToRecipe(ResultSet resultSet, int rowNum) throws SQLException {
-		PGInterval interval = resultSet.getObject("duration", PGInterval.class);
+    @Override
+    public List<Category> show(String filter, String sort, int start, int show) {
+        // TODO Auto-generated method stub
+        String key = "%" + filter + "%";
+        String sortBy = "";
 
-		Duration duration = Duration.ofHours(interval.getHours())
-				.plusMinutes(interval.getMinutes());
+        if (sort.equals("Desc name")) {
+            sortBy = "name DESC";
+        } else {
+            sortBy = "name ASC";
+        }
 
-		Recipe recipe = new Recipe();
-		recipe.setID(resultSet.getInt("ID"));
-		recipe.setTitle(resultSet.getString("title"));
-		recipe.setImagepath(resultSet.getString("imagepath"));
-		recipe.setDescription(resultSet.getString("description"));
-		recipe.setIngredients(resultSet.getString("ingredients"));
-		recipe.setInstruction(resultSet.getString("instructions"));
-		recipe.setDuration(duration);
-		recipe.setUserID(resultSet.getInt("userid"));
-		recipe.setUsername(resultSet.getString("authorname"));
-		return  recipe;
-	}
+        String sql = "SELECT * FROM categories WHERE name ILIKE ? ORDER BY " + sortBy + " LIMIT ? OFFSET ?";
+
+        try {
+            List<Category> categories = jdbcTemplate.query(sql, this::mapRowToCategory, key, show, start);
+            return categories;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    @Override
+    public void addNewCategory(String name) {
+        // TODO Auto-generated method stub
+        String sql = "INSERT INTO categories (name) VALUES(?)";
+        jdbcTemplate.update(sql, name);
+    }
+
+    @Override
+    public void deleteCategory(String name) {
+        // TODO Auto-generated method stub
+        String sql = "DELETE FROM categories WHERE name = ?";
+        jdbcTemplate.update(sql, name);
+    }
+
+    @Override
+    public Optional<Category> findCategoriesByName(String name) {
+        // TODO Auto-generated method stub
+        String sql = "SELECT * FROM categories WHERE name = ?";
+
+        try {
+            List<Category> category = jdbcTemplate.query(sql, this::mapRowToCategory, name);
+            return Optional.of(category.get(0));
+        } catch (Exception e) {
+            // TODO: handle exception
+            e.printStackTrace();
+            return Optional.empty();
+        }
+    }
+
+    private Recipe mapRowToRecipe(ResultSet resultSet, int rowNum) throws SQLException {
+        PGInterval interval = resultSet.getObject("duration", PGInterval.class);
+
+        Duration duration = Duration.ofHours(interval.getHours())
+                .plusMinutes(interval.getMinutes());
+
+        Recipe recipe = new Recipe();
+        recipe.setID(resultSet.getInt("ID"));
+        recipe.setTitle(resultSet.getString("title"));
+        recipe.setImagepath(resultSet.getString("imagepath"));
+        recipe.setDescription(resultSet.getString("description"));
+        recipe.setIngredients(resultSet.getString("ingredients"));
+        recipe.setInstruction(resultSet.getString("instructions"));
+        recipe.setDuration(duration);
+        recipe.setUserID(resultSet.getInt("userid"));
+        recipe.setUsername(resultSet.getString("authorname"));
+
+        return recipe;
+    }
+
+    @Override
+    public int countTotalCategory(String filter) {
+         // TODO Auto-generated method stub
+        String sql = "SELECT COUNT(*) FROM categories WHERE name ILIKE ?";
+        String key = "%" + filter + "%";
+
+        try {
+            int totalCategory = jdbcTemplate.queryForObject(sql, Integer.class, key);
+            return totalCategory;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return -1;
+        }
+    }
 
     public List<Category> findCategoriesTOP(int userID){
           String sql = """
