@@ -50,6 +50,15 @@ public class JdbcRecipeContentRepository implements RecipeContentRepo {
         return simpan.isEmpty() ? Optional.empty() : Optional.of(simpan.get(0));
     }
 
+  public  Integer count(int userID){
+        String sql="""
+                SELECT COUNT(*)
+                FROM Recipes 
+                WHERE UserID=?
+                """;
+                return  jdbcTemplate.queryForObject(sql, Integer.class,userID);
+    }
+
     // SAVE NEW RESEP
     public Integer save(Recipe recipe) {
         String sql = """
@@ -84,6 +93,16 @@ public class JdbcRecipeContentRepository implements RecipeContentRepo {
                     """;
                 return     jdbcTemplate.update(sql,recipe.getTitle(), recipe.getImagepath(), recipe.getDescription(),
                 recipe.getIngredients(), recipe.getInstruction(), recipe.getDuration(), recipe.getID(),recipe.getUserID() );
+    }
+
+    public List<Recipe> findall(){
+        String sql="""
+                SELECT r.*, u.Username AS authorname
+                FROM Recipes r
+                JOIN Users u ON u.ID=r.UserID
+                ORDER BY r.ID DESC
+                """;
+                return  jdbcTemplate.query(sql, this::mapRowToRecipe);
     }
 
    

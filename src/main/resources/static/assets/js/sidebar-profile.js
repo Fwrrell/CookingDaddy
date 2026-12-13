@@ -1,5 +1,7 @@
 class SidebarProfile extends HTMLElement {
   connectedCallback() {
+    const recipeCount = this.getAttribute("recipe-count") || "0";
+    const bookmarkCount=this.getAttribute("bookmark-count") || "0";
     this.innerHTML = `
       <div class="sidebar gap-4">
         <!-- Header -->
@@ -64,8 +66,24 @@ class SidebarProfile extends HTMLElement {
               />
               <path d="M6 16h12" />
             </svg>
-            My Recipes <div class="badge-notif">12</div></a
-          >
+            My Recipes <div class="badge-notif">${recipeCount}</div>
+          </a>
+          <a href="/profile/bookmark" data-page="bookmark" class="menu-item items-center gap-2 font-semibold">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+            </svg>
+            Bookmarks  <div class="badge-notif">${bookmarkCount}</div>
+          </a>
         </div>
       </div>
       `;
@@ -76,4 +94,5 @@ class SidebarProfile extends HTMLElement {
     });
   }
 }
+
 customElements.define("sidebar-profile", SidebarProfile);
