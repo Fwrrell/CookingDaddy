@@ -35,7 +35,7 @@ public class ExploreController {
 			Model model,
 			@RequestParam(name = "search", required = false) String search,
 			@RequestParam(name = "categoryFilters", required = false) List<Integer> categoryFilters,
-			@RequestParam(name = "chosenSortMethod", required = false) RecipeSortMethod chosenSortMethod,
+			@RequestParam(name = "chosenSortMethod", required = false, defaultValue = "NEWEST") RecipeSortMethod chosenSortMethod,
 			@RequestParam(name = "page", required = false, defaultValue = "1") Integer page,
 			HttpSession httpSession) {
         Integer userID = (Integer) httpSession.getAttribute("userID");

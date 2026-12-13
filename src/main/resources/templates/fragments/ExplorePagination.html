@@ -9,7 +9,7 @@
       <li th:if="${currentPage > 1}">
         <a
           th:if="${currentPage > 1}"
-          th:href="@{/explore(page=${currentPage - 1}, titleFilter=${titleFilter}, categoryFilters=${categoryFilters}, chosenSortMethod=${chosenSortMethod})}"
+          th:href="@{/explore(page=${currentPage - 1}, search=${search}, categoryFilters=${categoryFilters}, chosenSortMethod=${chosenSortMethod})}"
           class="page-btn"
         >
           Prev
@@ -27,7 +27,7 @@
       <!-- Page Numbers -->
       <li th:each="i : ${#numbers.sequence(startPage, endPage)}">
         <a
-          th:href="@{/explore(page=${i}, titleFilter=${titleFilter}, categoryFilters=${categoryFilters}, chosenSortMethod=${chosenSortMethod})}"
+          th:href="@{/explore(page=${i}, search=${search}, categoryFilters=${categoryFilters}, chosenSortMethod=${chosenSortMethod})}"
           th:text="${i}"
           class="page-btn"
           th:classappend="${currentPage == i ? 'active' : ''}"
@@ -39,7 +39,7 @@
       <li th:if="${currentPage < totalPages}">
         <a
           th:if="${currentPage < totalPages}"
-          th:href="@{/explore(page=${currentPage + 1}, titleFilter=${titleFilter}, categoryFilters=${categoryFilters}, chosenSortMethod=${chosenSortMethod})}"
+          th:href="@{/explore(page=${currentPage + 1}, search=${search}, categoryFilters=${categoryFilters}, chosenSortMethod=${chosenSortMethod})}"
           class="page-btn"
         >
           Next
