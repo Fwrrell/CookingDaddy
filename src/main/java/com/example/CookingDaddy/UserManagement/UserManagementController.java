@@ -1,7 +1,5 @@
 package com.example.CookingDaddy.UserManagement;
 
-import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -34,14 +32,17 @@ public class UserManagementController {
             @RequestParam(required = false) String sort,
             HttpSession httpSession,
             Model model) {
-        User user = (User) httpSession.getAttribute("userLogin");
+        Integer userID = (Integer) httpSession.getAttribute("userID");
+        String username = (String) httpSession.getAttribute("username");
+        String userEmail = (String) httpSession.getAttribute("userEmail");
+        Role userRole = (Role) httpSession.getAttribute("userRole");
 
-        if (user == null || user.getRole() != Role.admin) {
+        if (userID == null || userRole != Role.admin) {
             return "redirect:/login";
         }
 
-        model.addAttribute("username", user.getUsername());
-        model.addAttribute("email", user.getEmail());
+        model.addAttribute("username", username);
+        model.addAttribute("email", userEmail);
 
         String key = (filter == null) ? "" : filter;
 
