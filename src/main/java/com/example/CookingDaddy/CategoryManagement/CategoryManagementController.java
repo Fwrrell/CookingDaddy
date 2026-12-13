@@ -96,9 +96,10 @@ public class CategoryManagementController {
     @PostMapping("/category-management/addcategory")
     public String addCategory(@RequestParam(required = false) String name, HttpSession httpSession,
             RedirectAttributes redirectAttributes) {
-        User user = (User) httpSession.getAttribute("userLogin");
+        Integer userID = (Integer) httpSession.getAttribute("userID");
+        Role userRole = (Role) httpSession.getAttribute("userRole");
 
-        if (user == null || user.getRole() != Role.admin) {
+        if (userID == null || userRole != Role.admin) {
             return "redirect:/login";
         }
 
@@ -115,12 +116,12 @@ public class CategoryManagementController {
     @PostMapping("/category-management/deletecategory/{name}")
     public String deleteCategory(@PathVariable String name, HttpSession httpSession,
             RedirectAttributes redirectAttributes) {
-        User user = (User) httpSession.getAttribute("userLogin");
+        Integer userID = (Integer) httpSession.getAttribute("userID");
+        Role userRole = (Role) httpSession.getAttribute("userRole");
 
-        if (user == null || user.getRole() != Role.admin) {
+        if (userID == null || userRole != Role.admin) {
             return "redirect:/login";
         }
-
         boolean deleteCategory = categoryManagementService.deleteCategory(name);
 
         if (deleteCategory) {
@@ -129,6 +130,6 @@ public class CategoryManagementController {
             redirectAttributes.addFlashAttribute("error", "Data Category gagal dihapus");
         }
 
-        return "redirect:/admin/categorymanagement";
+        return "redirect:/admin/category-management";
     }
 }

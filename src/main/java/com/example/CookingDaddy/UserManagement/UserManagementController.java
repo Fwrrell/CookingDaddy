@@ -71,9 +71,10 @@ public class UserManagementController {
     @PostMapping("/user-management/deleteuser/{email}")
     public String deleteUser(@PathVariable String email, HttpSession httpSession,
             RedirectAttributes redirectAttributes) {
-        User user = (User) httpSession.getAttribute("userLogin");
+        Integer userID = (Integer) httpSession.getAttribute("userID");
+        Role userRole = (Role) httpSession.getAttribute("userRole");
 
-        if (user == null || user.getRole() != Role.admin) {
+        if (userID == null || userRole != Role.admin) {
             return "redirect:/login";
         }
 
@@ -100,12 +101,12 @@ public class UserManagementController {
             @RequestParam String role,
             HttpSession httpSession,
             RedirectAttributes redirectAttributes) {
-        User user = (User) httpSession.getAttribute("userLogin");
+        Integer userID = (Integer) httpSession.getAttribute("userID");
+        Role userRole = (Role) httpSession.getAttribute("userRole");
 
-        if (user == null || user.getRole() != Role.admin) {
+        if (userID == null || userRole != Role.admin) {
             return "redirect:/login";
         }
-
         boolean addUserSuccess = userManagementService.addUser(username, email, fullname, role);
 
         if (addUserSuccess) {
