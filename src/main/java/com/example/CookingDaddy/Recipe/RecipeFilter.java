@@ -15,4 +15,5 @@ public class RecipeFilter {
 	private Integer limit;
 	private Integer offset;
 	private RecipeSortMethod recipeSortMethod;
+	private Integer userID;
 }

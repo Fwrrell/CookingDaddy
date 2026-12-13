@@ -74,6 +74,11 @@ public class JdbcRecipeRepository implements RecipeRepository {
 			params.add(recipeFilter.getCategoryIDs().size());
 		}
 
+		if (recipeFilter.getUserID() != null) {
+			conditions.add("r.UserID = ?");
+			params.add(recipeFilter.getUserID());
+		}
+
 		if (!conditions.isEmpty()) {
 			sql += " WHERE " + String.join(" AND ", conditions) + " ";
 		}

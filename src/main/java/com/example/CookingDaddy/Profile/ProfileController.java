@@ -14,9 +14,12 @@ import com.example.CookingDaddy.Category.JdbcCategoryRepository;
 import com.example.CookingDaddy.Recipe.JdbcBookmarkRepository;
 import com.example.CookingDaddy.Recipe.JdbcRecipeContentRepository;
 import com.example.CookingDaddy.Recipe.Recipe;
+import com.example.CookingDaddy.Recipe.RecipeFilter;
 import com.example.CookingDaddy.User.JdbcUserRepository;
 import com.example.CookingDaddy.User.User;
 import com.example.CookingDaddy.User.UserService;
+import com.example.CookingDaddy.Recipe.RecipeService;
+import com.example.CookingDaddy.Recipe.RecipeSortMethod;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -25,6 +28,10 @@ public class ProfileController {
 
   @Autowired
   UserService userService;
+
+
+  @Autowired
+  private RecipeService recipeService;
 
   @Autowired
   JdbcRecipeContentRepository jdbcRecipeContentRepository;
@@ -74,15 +81,24 @@ public class ProfileController {
   }
 
   @GetMapping("/profile/my-recipes")
-  public String myRecipesView(Model model, HttpSession session) {
+  public String myRecipesView(
+            Model model,
+            @RequestParam(name = "search", required = false) String search,
+            @RequestParam(name = "chosenSortMethod", required = false, defaultValue = "NEWEST") RecipeSortMethod chosenSortMethod,
+            HttpSession session) {
     String username = (String) session.getAttribute("username");
+	Integer userID = (Integer) session.getAttribute("userID");
     if (username == null) {
       return "redirect:/login";
     }
     User user = userService.getUser(username).orElseThrow();
     Integer recipecount = jdbcRecipeContentRepository.count(user.getId());
 
-    List<Recipe> recipes= jdbcRecipeContentRepository.findByUserId(user.getId());
+	RecipeFilter recipeFilter = new RecipeFilter();
+	recipeFilter.setSearch(search);
+	recipeFilter.setRecipeSortMethod(chosenSortMethod);
+	recipeFilter.setUserID(userID);
+    List<Recipe> recipes = recipeService.findAll(recipeFilter);
     for(Recipe recipe: recipes){
       recipe.setCategories(jdbcCategoryRepository.findCategoriesByRecipeId(recipe.getID()));
     }
@@ -91,6 +107,9 @@ public class ProfileController {
     for(Recipe recipe: bookmark){
       recipe.setCategories(jdbcCategoryRepository.findCategoriesByRecipeId(recipe.getID()));
     }
+    model.addAttribute("search", search);
+    model.addAttribute("chosenSortMethod", (chosenSortMethod != null) ? chosenSortMethod :  RecipeSortMethod.NEWEST);
+    model.addAttribute("sortMethods", RecipeSortMethod.values());
     model.addAttribute("recipe",recipes);
     model.addAttribute("recipeCount", recipecount);
     model.addAttribute("bookmarkCount", jdbcBookmarkRepository.showallbookmark(user.getId()).size());
