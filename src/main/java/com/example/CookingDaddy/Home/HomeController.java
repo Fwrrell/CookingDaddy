@@ -31,4 +31,9 @@ public class HomeController {
     }
     return "home";
   }
+
+  @GetMapping("/")
+  public String rootRedirect() {
+    return "redirect:/home";
+  }
 }
