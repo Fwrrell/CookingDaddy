@@ -133,6 +133,8 @@ public class UserController {
 		
 		User userLogin = user.get();
 
+		session.setAttribute("username", user.get().getUsername());
+		session.setAttribute("userID", user.get().getId());
 		session.setAttribute("userLogin", userLogin);
 
 		if (userLogin.getRole() == Role.admin) {
